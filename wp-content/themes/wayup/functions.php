@@ -51,7 +51,8 @@ function wayup_setup()
 	// This theme uses wp_nav_menu() in one location.
 	register_nav_menus(
 		array(
-			'menu-1' => esc_html__('Primary', 'wayup'),
+			'menu-header' => esc_html__('Header navigation', 'wayup'),
+			'menu-footer' => esc_html__('Footer navigation', 'wayup'),
 		)
 	);
 
@@ -183,9 +184,50 @@ function wayup_scripts()
 
 	wp_enqueue_script('wayup-common', get_template_directory_uri() . '/assets/js/common.min.js', array(), '1.0', true);
 	wp_enqueue_script('wayup-vendor', get_template_directory_uri() . '/assets/js/vendor.min.js', array(), '1.0', true);
+	wp_enqueue_script('wayup-svg-sprite', get_template_directory_uri() . '/assets/img/svg-sprite/svg-sprite.js', array(), '', false);
 
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
 		wp_enqueue_script('comment-reply');
 	}
 }
 add_action('wp_enqueue_scripts', 'wayup_scripts');
+
+// Классы body для различных страниц
+function wayup_custom_body_class($classes)
+{
+	// Главная страница
+	if (is_front_page()) {
+		$classes[] = 'is-home';
+	} else {
+		$classes[] = 'inner-page';
+	}
+
+	// Страница с последними постами
+	// if (is_home()) {
+	// 	$classes[] = 'bla-bla';
+	// 	echo 'В условии';
+	// }
+
+	// Example condition 2: Add class for single posts
+	// if (is_single()) {
+	// 	$classes[] = 'single-post';
+	// }
+
+	// Add class for pages using a specific template
+	// if (is_page_template('template-contact.php')) {
+	// 	$classes[] = 'template-contact';
+	// }
+
+	// Example condition 4: Add class for logged-in users
+	// if (is_user_logged_in()) {
+	// 	$classes[] = 'logged-in';
+	// }
+
+	// Example condition 5: Add class based on user role
+	// if (current_user_can('administrator')) {
+	// 	$classes[] = 'admin-user';
+	// }
+
+	return $classes;
+}
+add_filter('body_class', 'wayup_custom_body_class', 10, 2);
