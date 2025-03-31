@@ -169,6 +169,11 @@ if (defined('JETPACK__VERSION')) {
 // By WebSanta:
 
 /**
+ * Настройки для Options panel Redux.
+ */
+require get_template_directory() . '/inc/options-panel-redux.php';
+
+/**
  * Enqueue scripts and styles.
  */
 function wayup_scripts()

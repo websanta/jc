@@ -30,6 +30,7 @@
 
 <body <?php body_class(); ?>>
 	<?php
+	global $wayup_options;
 	$class_header = '';
 	$style_for_header = '';
 	if (is_front_page()) {
@@ -45,37 +46,55 @@
 
 		<div class="heading">
 			<ul class="social">
-				<li class="social__item">
-					<span>Vk</span>
-					<a class="social__icon social__icon_vk" href="#">
-						<svg width="21" height="18">
-							<use xlink:href="#vk" />
-						</svg>
-					</a>
-				</li>
-				<li class="social__item">
-					<span>Fb</span>
-					<a class="social__icon social__icon_fb" href="#">
-						<svg width="14" height="17">
-							<use xlink:href="#facebook" />
-						</svg>
-					</a>
-				</li>
-				<li class="social__item">
-					<span>Tw</span>
-					<a class="social__icon social__icon_tw" href="#">
-						<svg width="18" height="15">
-							<use xlink:href="#twitter" />
-						</svg>
-					</a>
-				</li>
-				<li class="social__item">
-					<a class="social__icon social__icon_inst" href="#">
-						<svg width="16" height="16">
-							<use xlink:href="#instagram" />
-						</svg>
-					</a>
-				</li>
+				<?php
+				$social_links = $wayup_options['social_links'];
+				foreach ($social_links as $social => $link) {
+					$label = '';
+					$class = '';
+					$svg = '';
+					if ($social == 'VK link') {
+						$label = '<span>Vk</span>';
+						$class = 'social__icon_vk';
+						$svg = '
+							<svg width="21" height="18">
+								<use xlink:href="#vk"/>
+							</svg>
+						';
+					} else if ($social == 'FB link') {
+						$label = '<span>Fb</span>';
+						$class = 'social__icon_fb';
+						$svg = '
+							<svg width="14" height="17">
+								<use xlink:href="#facebook"/>
+							</svg>
+						';
+					} else if ($social == 'TW link') {
+						$label = '<span>Tw</span>';
+						$class = 'social__icon_tw';
+						$svg = '
+							<svg width="18" height="15">
+								<use xlink:href="#twitter"/>
+							</svg>
+						';
+					} else if ($social == 'IG link') {
+						$label = '';
+						$class = 'social__icon_inst';
+						$svg = '
+							<svg width="16" height="16">
+								<use xlink:href="#instagram"/>
+							</svg>
+						';
+					}
+				?>
+					<?php if (!empty($link)) { ?>
+						<li class="social__item">
+							<?php echo $label ?>
+							<a class="social__icon <?php esc_attr_e($class, 'wayup') ?>" target='_blank' href="<?php esc_html_e($link, 'wayup') ?>">
+								<?php echo $svg ?>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
 			</ul>
 			<div class="heading__block">
 				<a href="cart.html" class="heading__bag">
@@ -118,17 +137,19 @@
 			</div>
 
 			<div class="navigation__wrap">
-				<a href="#call" class="call popup-link-1">
-					<div class="call__icon btn">
-						<svg width="22" height="22">
-							<use xlink:href="#phone-solid" />
-						</svg>
-					</div>
-					<div class="call__block">
-						<p class="call__text">Заказать звонок</p>
-						<p class="call__number">+ 7 (495) 567-28-15</p>
-					</div>
-				</a>
+				<?php if (!empty($wayup_options['header_phone'])) { ?>
+					<a href="tel:<?php esc_html_e($wayup_options['header_phone'], 'wayup'); ?>" class="call popup-link-1">
+						<div class="call__icon btn">
+							<svg width="22" height="22">
+								<use xlink:href="#phone-solid" />
+							</svg>
+						</div>
+						<div class="call__block">
+							<p class="call__text"><?php esc_html_e($wayup_options['header_phone_label'], 'wayup'); ?></p>
+							<p class="call__number"><?php esc_html_e($wayup_options['header_phone'], 'wayup'); ?></p>
+						</div>
+					</a>
+				<?php } ?>
 
 				<!-- Main menu -->
 				<nav id="nav-wrap" class="menu">
