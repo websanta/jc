@@ -363,6 +363,12 @@ Redux::set_section(
 		'desc'             => esc_html__('Add Contact Data for Header and Footer', 'wayup'),
 		'fields'           => array(
 			array(
+				'id'       => 'header-start',
+				'type'     => 'section',
+				'title'    => esc_html__('Header Data', 'wayup'),
+				'indent'   => true,
+			),
+			array(
 				'id'       => 'header_phone_label',
 				'type'     => 'text',
 				'title'    => esc_html__('Header Phone Label', 'wayup'),
@@ -374,6 +380,48 @@ Redux::set_section(
 				'type'     => 'text',
 				'title'    => esc_html__('Header Phone', 'wayup'),
 				'subtitle' => esc_html__('Insert Phone Number', 'wayup'),
+			),
+			array(
+				'id'       => 'header-end',
+				'type'     => 'section',
+				'indent'   => false,
+			),
+
+			array(
+				'id'       => 'footer-start',
+				'type'     => 'section',
+				'title'    => esc_html__('Footer Data', 'wayup'),
+				'indent'   => true,
+			),
+			array(
+				'id'       => 'footer_address',
+				'type'     => 'text',
+				'title'    => esc_html__('Address', 'wayup'),
+				'subtitle' => esc_html__('Type here your Address', 'wayup'),
+				'desc'     => esc_html__('Your Address', 'wayup'),
+				'default'  => '',
+			),
+			array(
+				'id'       => 'footer_phone',
+				'type'     => 'multi_text',
+				'title'    => esc_html__('Contact Phone', 'wayup'),
+				'subtitle' => esc_html__('Add your Phones', 'wayup'),
+				'desc'     => esc_html__('Add or remove items', 'wayup'),
+			),
+			array(
+				'id'       => 'footer_email',
+				'type'     => 'text',
+				'validate' => 'email',
+				'msg'      => esc_html__('Wrong email', 'wayup'),
+				'title'    => esc_html__('Email', 'wayup'),
+				'subtitle' => esc_html__('Type here your email', 'wayup'),
+				'desc'     => esc_html__('Your email', 'wayup'),
+				'default'  => '',
+			),
+			array(
+				'id'       => 'footer-end',
+				'type'     => 'section',
+				'indent'   => false,
 			),
 		),
 	)
