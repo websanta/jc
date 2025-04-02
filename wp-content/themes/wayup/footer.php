@@ -7,67 +7,94 @@ global $wayup_options;
 	<div class="wrapper">
 		<div class="footer__block">
 			<a href="index.html" class="logo noise">
-				<p class="logo__icon">JC</p>
-				<p class="logo__desc">legal Advisory Services</p>
+				<p class="logo__icon"><?php esc_html_e(bloginfo('name'), 'wayup'); ?></p>
+				<p class="logo__desc"><?php esc_html_e(bloginfo('description'), 'wayup'); ?></p>
 			</a>
 			<ul class="social">
-				<li class="social__item">
-					<span>Vk</span>
-					<a class="social__icon social__icon_vk" href="#">
-						<svg width="21" height="18">
-							<use xlink:href="#vk" />
-						</svg>
-					</a>
-				</li>
-				<li class="social__item">
-					<span>Fb</span>
-					<a class="social__icon social__icon_fb" href="#">
-						<svg width="14" height="17">
-							<use xlink:href="#facebook" />
-						</svg>
-					</a>
-				</li>
-				<li class="social__item">
-					<span>Tw</span>
-					<a class="social__icon social__icon_tw" href="#">
-						<svg width="18" height="15">
-							<use xlink:href="#twitter" />
-						</svg>
-					</a>
-				</li>
-				<li class="social__item">
-					<a class="social__icon social__icon_inst" href="#">
-						<svg width="16" height="16">
-							<use xlink:href="#instagram" />
-						</svg>
-					</a>
-				</li>
+				<?php
+				$social_links = $wayup_options['social_links'];
+				foreach ($social_links as $social => $link) {
+					$label = '';
+					$class = '';
+					$svg = '';
+					if ($social == 'VK link') {
+						$label = '<span>Vk</span>';
+						$class = 'social__icon_vk';
+						$svg = '
+							<svg width="21" height="18">
+								<use xlink:href="#vk"/>
+							</svg>
+						';
+					} else if ($social == 'FB link') {
+						$label = '<span>Fb</span>';
+						$class = 'social__icon_fb';
+						$svg = '
+							<svg width="14" height="17">
+								<use xlink:href="#facebook"/>
+							</svg>
+						';
+					} else if ($social == 'TW link') {
+						$label = '<span>Tw</span>';
+						$class = 'social__icon_tw';
+						$svg = '
+							<svg width="18" height="15">
+								<use xlink:href="#twitter"/>
+							</svg>
+						';
+					} else if ($social == 'IG link') {
+						$label = '';
+						$class = 'social__icon_inst';
+						$svg = '
+							<svg width="16" height="16">
+								<use xlink:href="#instagram"/>
+							</svg>
+						';
+					}
+				?>
+					<?php if (!empty($link)) { ?>
+						<li class="social__item">
+							<?php echo $label ?>
+							<a class="social__icon <?php esc_attr_e($class, 'wayup') ?>" target='_blank' href="<?php echo esc_url($link, 'wayup') ?>">
+								<?php echo $svg ?>
+							</a>
+						</li>
+					<?php } ?>
+				<?php } ?>
 			</ul>
-			<p class="footer__special">Разработано специально для коучинга WAYUP</p>
+			<?php if (!empty($wayup_options['footer_info'])) { ?>
+				<div class="footer__special"><?php echo $wayup_options['footer_info']; ?></div>
+			<?php } ?>
 		</div>
 		<nav class="guide">
-			<p class="guide__title">Карта сайта</p>
-			<ul>
-				<li class="active"><a href="#">Главная</a></li>
-				<li><a href="index.html">О компании</a></li>
-				<li><a href="cases.html">Кейсы</a></li>
-				<li><a href="reviews.html">Отзывы</a></li>
-				<li><a href="news.html">Новости</a></li>
-			</ul>
+			<?php if (!empty($wayup_options['footer_section_1'])) { ?>
+				<p class="guide__title"><?php esc_html_e($wayup_options['footer_section_1'], 'wayup'); ?></p>
+			<?php } ?>
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'menu-footer-1',
+					'menu_id'        => 'footer-navigation-one',
+				)
+			);
+			?>
 		</nav>
 		<div class="serv">
-			<p class="serv__title">Услуги</p>
-			<ul>
-				<li><a href="service.html">Корпоративная практика, M&A</a></li>
-				<li><a href="service.html">Информационные технологии / TMT</a></li>
-				<li><a href="service.html">Интеллектуальная собственность</a></li>
-				<li><a href="service.html">Government <br>Relations</a></li>
-				<li><a href="service.html">Интернет-бизнес и цифровая экономика</a></li>
-				<li><a href="#">Коммерческая практика</a></li>
-			</ul>
+			<?php if (!empty($wayup_options['footer_section_2'])) { ?>
+				<p class="serv__title"><?php esc_html_e($wayup_options['footer_section_2'], 'wayup'); ?></p>
+			<?php } ?>
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'menu-footer-2',
+					'menu_id'        => 'footer-navigation-two',
+				)
+			);
+			?>
 		</div>
 		<div class="contact">
-			<p class="contact__title">Контакты</p>
+			<?php if (!empty($wayup_options['footer_section_3'])) { ?>
+				<p class="contact__title"><?php esc_html_e($wayup_options['footer_section_3'], 'wayup'); ?></p>
+			<?php } ?>
 			<ul class="contact__list">
 				<?php if (!empty($wayup_options['footer_address'])) { ?>
 					<li class="contact__item">
@@ -85,7 +112,7 @@ global $wayup_options;
 						<div class="contact__phones">
 							<?php foreach ($wayup_options['footer_phone'] as $phone) { ?>
 								<?php if (!empty($phone)) { ?>
-									<a href="tel:<?php esc_html_e($phone, 'wayup'); ?>" class="contact__text contact__text_phone"><?php esc_html_e($phone, 'wayup'); ?></a>
+									<a href="tel:<?php esc_attr_e($phone, 'wayup'); ?>" class="contact__text contact__text_phone"><?php esc_html_e($phone, 'wayup'); ?></a>
 								<?php } ?>
 							<?php } ?>
 						</div>
@@ -102,7 +129,9 @@ global $wayup_options;
 			</ul>
 		</div>
 		<div class="subscribe">
-			<p class="subscribe__title">Подписаться на рассылку новостей</p>
+			<?php if (!empty($wayup_options['footer_section_4'])) { ?>
+				<p class="subscribe__title"><?php esc_html_e($wayup_options['footer_section_4'], 'wayup'); ?></p>
+			<?php } ?>
 			<form action="#" class="subscribe__form" id="popupSubscribe">
 				<input type="text" name="email" class="subscribe__input" placeholder="Ваш email">
 				<button class="subscribe__btn btn" data-submit>Подписаться</button>
@@ -135,7 +164,9 @@ global $wayup_options;
 				</div>
 			</div>
 		</div>
-		<p class="footer__copy">©2007-2018 Все права защищены</p>
+		<?php if (!empty($wayup_options['footer_copyrights'])) { ?>
+			<div class="footer__copy"><?php echo $wayup_options['footer_copyrights']; ?></div>
+		<?php } ?>
 	</div>
 </footer><!-- End footer -->
 

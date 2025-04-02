@@ -89,7 +89,7 @@
 					<?php if (!empty($link)) { ?>
 						<li class="social__item">
 							<?php echo $label ?>
-							<a class="social__icon <?php esc_attr_e($class, 'wayup') ?>" target='_blank' href="<?php esc_html_e($link, 'wayup') ?>">
+							<a class="social__icon <?php esc_attr_e($class, 'wayup') ?>" target='_blank' href="<?php echo esc_url($link, 'wayup') ?>">
 								<?php echo $svg ?>
 							</a>
 						</li>

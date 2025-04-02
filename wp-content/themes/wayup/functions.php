@@ -52,7 +52,8 @@ function wayup_setup()
 	register_nav_menus(
 		array(
 			'menu-header' => esc_html__('Header navigation', 'wayup'),
-			'menu-footer' => esc_html__('Footer navigation', 'wayup'),
+			'menu-footer-1' => esc_html__('Footer navigation 1', 'wayup'),
+			'menu-footer-2' => esc_html__('Footer navigation 2', 'wayup'),
 		)
 	);
 

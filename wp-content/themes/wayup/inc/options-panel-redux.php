@@ -394,6 +394,20 @@ Redux::set_section(
 				'indent'   => true,
 			),
 			array(
+				'id'       => 'footer_info',
+				'type'     => 'editor',
+				'title'    => esc_html__('Footer Info', 'wayup'),
+				'subtitle'    => esc_html__('Info after Social Icons', 'wayup'),
+				'default'  => 'Разработано специально для коучинга WAYUP',
+				'args'     => array(
+					'wpautop'       => false,
+					'media_buttons' => false,
+					'textarea_rows' => 5,
+					'teeny'         => false,
+					'quicktags'     => false,
+				)
+			),
+			array(
 				'id'       => 'footer_address',
 				'type'     => 'text',
 				'title'    => esc_html__('Address', 'wayup'),
@@ -419,7 +433,56 @@ Redux::set_section(
 				'default'  => '',
 			),
 			array(
+				'id'       => 'footer_copyrights',
+				'type'     => 'editor',
+				'title'    => esc_html__('Copyrights', 'wayup'),
+				'default'  => '©2007-2018 Все права защищены',
+				'args'     => array(
+					'wpautop'       => false,
+					'media_buttons' => false,
+					'textarea_rows' => 5,
+					'teeny'         => false,
+					'quicktags'     => false,
+				)
+			),
+			array(
 				'id'       => 'footer-end',
+				'type'     => 'section',
+				'indent'   => false,
+			),
+
+			array(
+				'id'       => 'footer-widget-start',
+				'type'     => 'section',
+				'title'    => esc_html__('Footer Section Headers', 'wayup'),
+				'indent'   => true,
+			),
+			array(
+				'id'       => 'footer_section_1',
+				'type'     => 'text',
+				'title'    => esc_html__('First Section Title', 'wayup'),
+				'default'  => 'Карта сайта',
+			),
+			array(
+				'id'       => 'footer_section_2',
+				'type'     => 'text',
+				'title'    => esc_html__('Second Section Title', 'wayup'),
+				'default'  => 'Услуги',
+			),
+			array(
+				'id'       => 'footer_section_3',
+				'type'     => 'text',
+				'title'    => esc_html__('Third Section Title', 'wayup'),
+				'default'  => 'Контакты',
+			),
+			array(
+				'id'       => 'footer_section_4',
+				'type'     => 'text',
+				'title'    => esc_html__('Fourth Section Title', 'wayup'),
+				'default'  => 'Подписаться на рассылку новостей',
+			),
+			array(
+				'id'       => 'footer-widget-end',
 				'type'     => 'section',
 				'indent'   => false,
 			),
