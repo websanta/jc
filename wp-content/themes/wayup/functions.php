@@ -173,6 +173,7 @@ if (defined('JETPACK__VERSION')) {
  * Настройки для Options panel Redux.
  */
 require get_template_directory() . '/inc/options-panel-redux.php';
+require get_template_directory() . '/inc/breadcrumbs.php';
 
 /**
  * Enqueue scripts and styles.

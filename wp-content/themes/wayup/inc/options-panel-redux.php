@@ -490,6 +490,65 @@ Redux::set_section(
 	)
 );
 
+Redux::set_section(
+	$opt_name,
+	array(
+		'title'            => esc_html__('Home Header', 'wayup'),
+		'id'               => 'home_header',
+		'subsection'       => true,
+		'customizer_width' => '450px',
+		'desc'             => esc_html__('Add Data and Media files for Home Header', 'wayup'),
+		'fields'           => array(
+			array(
+				'id'           => 'header-bg',
+				'type'         => 'media',
+				'url'          => true,
+				'title'        => esc_html__('Background for Home Header', 'wayup'),
+				'compiler'     => 'true',
+				'desc'         => esc_html__('Recommended size 1920 x 998', 'wayup'),
+				'preview_size' => 'full',
+				'default'      => array(
+					'url' => get_template_directory_uri() . '/assets/img/bg.jpg'
+				)
+			),
+			array(
+				'id'       => 'header_time',
+				'type'     => 'text',
+				'title'    => esc_html__('Set the video duration', 'wayup'),
+				'default'  => '',
+			),
+			array(
+				'id'        => 'header_video',
+				'type'      => 'text',
+				'title'     => esc_html__('Set the video link', 'wayup'),
+				'default'   => '',
+				'text_hint' => array(
+					'title'   => esc_html__('Link&nbspfrom&nbspYouTube', 'wayup'),
+					'content' => esc_html__('Use&nbspthe&nbspsimple&nbsplink&nbspon&nbspyoutube&nbspvideo', 'wayup')
+				)
+			),
+			array(
+				'id'       => 'header_video_title',
+				'type'     => 'text',
+				'title'    => esc_html__('Set the video title', 'wayup'),
+				'default'  => '',
+			),
+			array(
+				'id'          => 'home_header_slider',
+				'type'        => 'slides',
+				'title'       => esc_html__('Slides Options', 'your-textdomain-here'),
+				'subtitle'    => esc_html__('Unlimited slides with drag and drop sorting.', 'your-textdomain-here'),
+				'desc'        => esc_html__('This field will store all slides values into a multidimensional array to use into a foreach loop.', 'your-textdomain-here'),
+				'placeholder' => array(
+					'title'       => esc_html__('This is a title', 'your-textdomain-here'),
+					'description' => esc_html__('Description Here', 'your-textdomain-here'),
+					'url'         => esc_html__('Give us a link!', 'your-textdomain-here'),
+				),
+			),
+		),
+	)
+);
+
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/checkbox.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/radio.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/sortable.php';

@@ -35,7 +35,7 @@
 	$style_for_header = '';
 	if (is_front_page()) {
 		$class_header = 'header-home';
-		$style_for_header = 'style="background: #fff url(' . get_template_directory_uri() . '/assets/img/bg.jpg) no-repeat center top/ cover;"';
+		$style_for_header = 'style="background: #fff url(' . $wayup_options['header-bg']['url'] . ') no-repeat center top/ cover;"';
 	} else {
 		$class_header = 'header-inner';
 		// $class_header = '';
@@ -179,44 +179,41 @@
 			<div class="offer">
 				<div class="wrapper">
 					<div class="offer__slider">
-						<div class="offer__slide">
-							<p class="offer__text">Вы хотите изменить мир.</p>
-							<h1 class="offer__title">Мы хотим вам помочь.</h1>
-							<p class="offer__descr">Мы современная Юридическая фирма,<br> помогающая перспективным стартапам, фрилансерам и малому бизнесу.</p>
-							<a href=contacts.html#callback" class="offer__btn btn popup-link">Бесплатная консультация</a>
-						</div>
-						<div class="offer__slide">
-							<p class="offer__text">Вы хотите изменить мир.</p>
-							<h1 class="offer__title">Мы хотим вам помочь.</h1>
-							<p class="offer__descr">Юристы JC проведут вас и вашу компанию через многочисленные юридические проблемы, стоящие перед компаниями Москвы сегодня.</p>
-							<a href="contacts.html#callback" class="offer__btn btn popup-link">Бесплатная консультация</a>
-						</div>
-						<div class="offer__slide">
-							<p class="offer__text">Вы хотите изменить мир.</p>
-							<h1 class="offer__title">Мы хотим вам помочь.</h1>
-							<p class="offer__descr">Мы предпочитаем обсуждать проблемы и решения, а не участвовать в теоретических юридических дебатах, которые никогда не заканчиваются.</p>
-							<a href="contacts.html#callback" class="offer__btn btn">Бесплатная консультация</a>
-						</div>
+						<?php $slider = $wayup_options['home_header_slider'];
+						foreach ($slider as $slide) { ?>
+							<div class="offer__slide">
+								<p class="offer__text"><?php esc_html_e($slide['title'], 'wayup'); ?></p>
+								<?php echo $slide['description']; ?>
+								<a href="<?php echo esc_url($slide['url'], 'wayup'); ?>" class="offer__btn btn popup-link"><?php esc_html_e('Бесплатная консультация', 'wayup'); ?></a>
+							</div>
+						<?php } ?>
 					</div>
 
-					<a class="offer__video popup-with-zoom-anim popup-youtube" href="https://www.youtube.com/watch?v=FWxRRbnwRf0" rel="nofollow">
-						<p class="offer__time">1:30</p>
-						<div class="offer__play"></div>
-						<p class="offer__watch">Посмотрите короткое видео о нашей компании</p>
-					</a>
+					<?php if (!empty($wayup_options['header_video'])) { ?>
+						<a class="offer__video popup-with-zoom-anim popup-youtube" href="<?php echo esc_url($wayup_options['header_video'], 'wayup'); ?>" rel="nofollow">
+							<?php if (!empty($wayup_options['header_video'])) { ?>
+								<p class="offer__time"><?php esc_html_e($wayup_options['header_time'], 'wayup'); ?></p>
+							<?php } ?>
+							<div class="offer__play"></div>
+							<?php if (!empty($wayup_options['header_video_title'])) { ?>
+								<p class="offer__watch"><?php esc_html_e($wayup_options['header_video_title'], 'wayup'); ?></p>
+							<?php } ?>
+						</a>
+					<?php } ?>
 				</div>
 			</div>
 		<?php } else { ?>
 			<div class="caption">
 				<div class="wrapper">
-					<h1 class="caption__title">Контакты</h1>
-					<div class="caption__bc">
+					<h1 class="caption__title"><?php wp_title(''); ?></h1>
+					<?php echo wayup_get_breadcrumbs(); ?>
+					<!-- <div class="caption__bc">
 						<span>
 							<a href="index.html">Главная</a>
 						</span>
 						<span class="sep">/</span>
 						<span class="current">Контакты</span>
-					</div>
+					</div> -->
 				</div>
 			</div>
 		<?php } ?>
