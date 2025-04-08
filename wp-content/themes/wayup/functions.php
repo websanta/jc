@@ -103,6 +103,8 @@ function wayup_setup()
 			'flex-height' => true,
 		)
 	);
+
+	add_image_size('testimonial-thumb', 225, 231, true);
 }
 add_action('after_setup_theme', 'wayup_setup');
 
@@ -174,6 +176,8 @@ if (defined('JETPACK__VERSION')) {
  */
 require get_template_directory() . '/inc/options-panel-redux.php';
 require get_template_directory() . '/inc/breadcrumbs.php';
+require get_template_directory() . '/inc/metaboxes/metaboxes.php';
+require get_template_directory() . '/inc/metaboxes/register_metabox.php';
 
 /**
  * Enqueue scripts and styles.
@@ -198,6 +202,16 @@ function wayup_scripts()
 	}
 }
 add_action('wp_enqueue_scripts', 'wayup_scripts');
+
+function wayup_admin_scripts($hook)
+{
+	// Add scripts for metaboxes
+	if ($hook == 'post.php' || $hook == 'post-new.php' || $hook == 'page-new.php' || $hook == 'page.php') {
+		wp_enqueue_style('wayup-metabox', get_template_directory_uri() . '/assets/css/libs/metabox.css', array(), '1.0');
+		wp_enqueue_script('wayup-metaboxes', get_template_directory_uri() . '/assets/js/libs/metaboxes.js', array('jquery', 'jquery-ui-core', 'jquery-ui-datepicker', 'media-upload', 'thickbox'));
+	}
+}
+add_action('admin_enqueue_scripts', 'wayup_admin_scripts', 10);
 
 // Классы body для различных страниц
 function wayup_custom_body_class($classes)
@@ -238,3 +252,122 @@ function wayup_custom_body_class($classes)
 	return $classes;
 }
 add_filter('body_class', 'wayup_custom_body_class', 10, 2);
+
+function wayup_register_custom_post_type()
+{
+
+	register_post_type('testimonials', array(
+		'labels'             => array(
+			'name'                  => 'Отзывы',
+			'singular_name'         => 'Отзыв',
+			'add_new'               => 'Добавить новый',
+		),
+		'public'             => true,
+		'publicly_queryable' => true,
+		'show_ui'            => true,
+		'show_in_menu'       => true,
+		'query_var'          => true,
+		'rewrite'            => array('slug' => 'testimonials'),
+		'capability_type'    => 'post',
+		'has_archive'        => true,
+		'hierarchical'       => false,
+		'menu_position'      => null,
+		'menu_icon'          => 'dashicons-format-quote',
+		'supports'           => array('title', 'editor', 'thumbnail'),
+	));
+
+	register_post_type('service', array(
+		'labels'             => array(
+			'name'                  => 'Услуги',
+			'singular_name'         => 'Услуга',
+			'add_new'               => 'Добавить новую',
+		),
+		'public'             => true,
+		'publicly_queryable' => true,
+		'show_ui'            => true,
+		'show_in_menu'       => true,
+		'query_var'          => true,
+		'rewrite'            => array('slug' => 'services'),
+		'capability_type'    => 'post',
+		'has_archive'        => true,
+		'hierarchical'       => false,
+		'menu_position'      => null,
+		'menu_icon'          => 'dashicons-admin-tools',
+		'supports'           => array('title', 'editor', 'thumbnail', 'excerpt'),
+	));
+
+	register_post_type('news', array(
+		'labels'             => array(
+			'name'                  => esc_html__('Новости', 'wayup'),
+			'singular_name'         => esc_html__('Новость', 'wayup'),
+			'add_new'               => 'Добавить новую',
+		),
+		'public'             => true,
+		'publicly_queryable' => true,
+		'show_ui'            => true,
+		'show_in_menu'       => true,
+		'query_var'          => true,
+		'rewrite'            => array('slug' => 'news'),
+		'capability_type'    => 'post',
+		'has_archive'        => true,
+		'hierarchical'       => false,
+		'menu_position'      => null,
+		'menu_icon'          => 'dashicons-format-aside',
+		'supports'           => array('title', 'editor', 'thumbnail', 'excerpt'),
+	));
+
+	register_post_type('feature', array(
+		'labels'             => array(
+			'name'                  => 'Кейсы',
+			'singular_name'         => 'Кейс',
+			'add_new'               => 'Добавить новый',
+		),
+		'public'             => true,
+		'publicly_queryable' => true,
+		'show_ui'            => true,
+		'show_in_menu'       => true,
+		'query_var'          => true,
+		'rewrite'            => array('slug' => 'feature'),
+		'capability_type'    => 'post',
+		'has_archive'        => true,
+		'hierarchical'       => false,
+		'menu_position'      => null,
+		'menu_icon'          => 'dashicons-dashboard',
+		'supports'           => array('title', 'editor', 'thumbnail', 'excerpt'),
+	));
+
+
+
+	//Register Taxonomy
+	register_taxonomy(
+		'service-type',
+		'service',
+		array(
+			'label' => esc_html__('Service Type'),
+			'rewrite' => array('slug' => 'service-type'),
+			'hierarchical' => true,
+		)
+	);
+
+	register_taxonomy(
+		'news-category',
+		'news',
+		array(
+			'label' => 'Категории новостей',
+			'rewrite' => array('slug' => 'news-category'),
+			'hierarchical' => true,
+		)
+	);
+
+	register_taxonomy(
+		'feature-type',
+		'feature',
+		array(
+			'label' => esc_html__('Case Type'),
+			'rewrite' => array('slug' => 'case-type'),
+			'hierarchical' => true,
+		)
+	);
+}
+
+add_action('init', 'wayup_register_custom_post_type');

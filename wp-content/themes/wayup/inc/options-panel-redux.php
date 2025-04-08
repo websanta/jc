@@ -549,6 +549,42 @@ Redux::set_section(
 	)
 );
 
+Redux::set_section(
+	$opt_name,
+	array(
+		'title'            => esc_html__('Post Types', 'wayup'),
+		'id'               => 'posttypes',
+		'desc'             => esc_html__('Options for Custom Post Types', 'wayup'),
+		'customizer_width' => '400px',
+		'icon'             => 'el el-th-large',
+	)
+);
+
+Redux::set_section(
+	$opt_name,
+	array(
+		'title'            => esc_html__('Testimonials', 'wayup'),
+		'id'               => 'testimonialsposttype',
+		'subsection'       => true,
+		'customizer_width' => '450px',
+		'desc'             => esc_html__('Add Data for Testimonials Page', 'wayup'),
+		'fields'           => array(
+			array(
+				'id'       => 'testylabel1',
+				'type'     => 'text',
+				'title'    => esc_html__('Specify the label', 'wayup'),
+				'default'  => 'За нас говорят',
+			),
+			array(
+				'id'       => 'testylabel2',
+				'type'     => 'text',
+				'title'    => esc_html__('Specify the label', 'wayup'),
+				'default'  => 'наши клиенты',
+			),
+		),
+	)
+);
+
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/checkbox.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/radio.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/sortable.php';
