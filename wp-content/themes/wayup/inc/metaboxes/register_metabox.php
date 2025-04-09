@@ -6,29 +6,29 @@ function aletheme_metaboxes($meta_boxes)
     $meta_boxes = array();
     $prefix = "wayup_";
 
-    $meta_boxes[] = array(
-        'id'         => 'testimonial_metaboxes',
-        'title'      => 'Данные для отзыва',
-        'pages'      => array('testimonials',), // Post type
-        'context'    => 'normal',
-        'priority'   => 'high',
-        'show_names' => true, // Show field names on the left
-        //'show_on'    => array( 'key' => 'page-template', 'value' => array('template-press.php'), ), // Specific post templates to display this metabox
-        'fields' => array(
-            array(
-                'name' => 'Социальная Сеть',
-                'desc' => 'Введите ссылку на соц сеть',
-                'id'   => $prefix . 'social_link',
-                'type' => 'text',
-            ),
-            array(
-                'name' => 'Дата отзыва',
-                'desc' => 'Введите дату отзыва',
-                'id'   => $prefix . 'testy_date',
-                'type' => 'text_date',
-            ),
-        )
-    );
+    // $meta_boxes[] = array(
+    //     'id'         => 'testimonial_metaboxes',
+    //     'title'      => 'Данные для отзыва',
+    //     'pages'      => array('testimonials',), // Post type
+    //     'context'    => 'normal',
+    //     'priority'   => 'high',
+    //     'show_names' => true, // Show field names on the left
+    //     //'show_on'    => array( 'key' => 'page-template', 'value' => array('template-press.php'), ), // Specific post templates to display this metabox
+    //     'fields' => array(
+    //         array(
+    //             'name' => 'Социальная Сеть',
+    //             'desc' => 'Введите ссылку на соц сеть',
+    //             'id'   => $prefix . 'social_link',
+    //             'type' => 'text',
+    //         ),
+    //         array(
+    //             'name' => 'Дата отзыва',
+    //             'desc' => 'Введите дату отзыва',
+    //             'id'   => $prefix . 'testy_date',
+    //             'type' => 'text_date',
+    //         ),
+    //     )
+    // );
 
     // $meta_boxes[] = array(
     //     'id'         => 'service_metaboxes',

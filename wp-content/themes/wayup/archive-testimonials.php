@@ -16,7 +16,13 @@ global $wayup_options;
 						<div class="clients__img">
 							<?php the_post_thumbnail(get_the_ID(), 'testimonial-thumb'); ?>
 						</div>
-						<?php $fb = get_metadata('post', get_the_ID(), 'wayup_social_link', true); ?>
+						<?php
+						// Метабокс, созданный вручную
+						// $fb = get_metadata('post', get_the_ID(), 'wayup_social_link', true);
+
+						// Метабокс, созданный плагином ACF
+						$fb = get_field('acf_social_link');
+						?>
 						<?php if (!empty($fb)) { ?>
 							<a href="<?php echo esc_url($fb, 'wayup'); ?>" class="clients__link">
 								<svg width="14" height="17">
@@ -31,7 +37,13 @@ global $wayup_options;
 							<?php the_content(); ?>
 						</div>
 					</div>
-					<?php $date = get_metadata('post', get_the_ID(), 'wayup_testy_date', true); ?>
+					<?php
+					// Метабокс, созданный вручную
+					// $date = get_metadata('post', get_the_ID(), 'wayup_testy_date', true);
+
+					// Метабокс, созданный плагином ACF
+					$date = get_field('acf_testimonial_date');
+					?>
 					<?php if (!empty($date)) { ?>
 						<div class="add-time">
 							<svg width="13" height="13">
