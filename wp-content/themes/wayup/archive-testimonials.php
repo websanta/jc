@@ -7,9 +7,29 @@ global $wayup_options;
 	<div class="wrapper">
 		<h2 class="clients__title secondary-title"><span><?php esc_html_e($wayup_options['testylabel1'], 'wayup'); ?></span><br><?php esc_html_e($wayup_options['testylabel2'], 'wayup'); ?></h2>
 
-		<?php if (have_posts()) :
+		<?php
+		if (get_query_var('paged')) {
+			$paged = get_query_var('paged');
+		} elseif (get_query_var('page')) { // 'page' is used instead of 'paged' on Static Front Page
+			$paged = get_query_var('page');
+		} else {
+			$paged = 1;
+		}
 
-			while (have_posts()) : the_post(); ?>
+		// $paged = (get_query_var('paged')) ? absint(get_query_var('paged')) : 1;
+
+		$args = array(
+			// 'posts_per_page' => 5,
+			'posts_per_archive_page' => 4,
+			'post_type' => 'testimonials',
+			'paged' => $paged,
+		);
+
+		$the_query = new WP_Query($args);
+
+		if ($the_query->have_posts()) :
+
+			while ($the_query->have_posts()) : $the_query->the_post(); ?>
 
 				<div class="clients__box">
 					<div class="clients__photo">
@@ -54,15 +74,27 @@ global $wayup_options;
 					<?php } ?>
 				</div>
 
-		<?php endwhile;
+		<?php
+			endwhile;
+
+			$big = 999999999;
+
+			echo paginate_links(array(
+				'base' => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
+				'format' => '?paged=%#%',
+				'current' => max(1, get_query_var('paged')),
+				'total' => $the_query->max_num_pages
+			));
 
 		else :
 
 			echo '<div>Нет отзывов</div>';
 
-		endif; ?>
+		endif;
+		wp_reset_postdata();
+		?>
 
-		<nav class="pagination">
+		<!-- <nav class="pagination">
 			<div class="nav-links">
 				<a href="#" class="prev page-numbers"></a>
 				<a href="#" class=" page-numbers">1</a>
@@ -74,7 +106,8 @@ global $wayup_options;
 				<a href="#" class=" page-numbers">7</a>
 				<a href="#" class="next page-numbers"></a>
 			</div>
-		</nav>
+		</nav> -->
+
 		<div class="clients__form-block">
 			<form action="#" class="log clients__form review-form" id="popupMessage">
 				<p class="log__title">Оставьте ваш отзыв</p>
