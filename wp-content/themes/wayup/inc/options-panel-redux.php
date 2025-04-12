@@ -581,6 +581,20 @@ Redux::set_section(
 				'title'    => esc_html__('Specify the label', 'wayup'),
 				'default'  => 'наши клиенты',
 			),
+			array(
+				'id'         => 'testimonial_posts',
+				'type'       => 'text',
+				'title'      => esc_html__('Specify the Number of Testimonials per Page', 'wayup'),
+				'validate' => array('numeric', 'not_empty'),
+				'default'    => '6',
+			),
+			array(
+				'id'       => 'testimonial_form_shortcode',
+				'type'     => 'text',
+				'title'    => esc_html__('Specify the Form Shortcode', 'wayup'),
+				'desc'     => esc_html__('Setup the Contact Form 7 plugin and Specify the Form Shortcode here', 'wayup'),
+				'default'  => '',
+			),
 		),
 	)
 );

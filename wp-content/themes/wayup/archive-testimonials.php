@@ -19,16 +19,14 @@ global $wayup_options;
 		// $paged = (get_query_var('paged')) ? absint(get_query_var('paged')) : 1;
 
 		$args = array(
-			// 'posts_per_page' => 5,
-			'posts_per_archive_page' => 4,
+			// 'posts_per_page' => $wayup_options['testimonial_posts'],
+			// 'posts_per_archive_page' => 5,
 			'post_type' => 'testimonials',
 			'paged' => $paged,
 		);
 
 		$the_query = new WP_Query($args);
-
 		if ($the_query->have_posts()) :
-
 			while ($the_query->have_posts()) : $the_query->the_post(); ?>
 
 				<div class="clients__box">
@@ -74,87 +72,49 @@ global $wayup_options;
 					<?php } ?>
 				</div>
 
+			<?php endwhile; ?>
+			<?php if ($the_query->max_num_pages > 1) { ?>
+				<nav class="pagination">
+					<div class="nav-links">
+						<?php
+						// Вывод левой стрелки для первой страницы пагинации
+						if (get_query_var('paged') == 0) { ?>
+							<span class="prev page-numbers"></span>
+						<?php } ?>
+						<?php
+						$big = 999999999;
+						echo paginate_links(array(
+							'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
+							'format'    => '?paged=%#%',
+							'current'   => max(1, get_query_var('paged')),
+							'total'     => $the_query->max_num_pages,
+							'prev_text' => '',
+							'next_text' => '',
+						)); ?>
+						<?php
+						// Вывод правой стрелки для последней страницы пагинации
+						if (get_query_var('paged') == $the_query->max_num_pages) { ?>
+							<span class="next page-numbers"></span>
+						<?php } ?>
+					</div>
+				</nav>
+			<?php } ?>
 		<?php
-			endwhile;
-
-			$big = 999999999;
-
-			echo paginate_links(array(
-				'base' => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
-				'format' => '?paged=%#%',
-				'current' => max(1, get_query_var('paged')),
-				'total' => $the_query->max_num_pages
-			));
-
 		else :
-
 			echo '<div>Нет отзывов</div>';
-
 		endif;
 		wp_reset_postdata();
 		?>
 
-		<!-- <nav class="pagination">
-			<div class="nav-links">
-				<a href="#" class="prev page-numbers"></a>
-				<a href="#" class=" page-numbers">1</a>
-				<span href="#" class="current page-numbers">2</span>
-				<a href="#" class="page-numbers">3</a>
-				<a href="#" class="page-numbers">4</a>
-				<a href="#" class="page-numbers">5</a>
-				<span class="page-numbers page-break">...</span>
-				<a href="#" class=" page-numbers">7</a>
-				<a href="#" class="next page-numbers"></a>
-			</div>
-		</nav> -->
-
 		<div class="clients__form-block">
-			<form action="#" class="log clients__form review-form" id="popupMessage">
-				<p class="log__title">Оставьте ваш отзыв</p>
-				<div class="log__wrap">
-					<div class="log__group">
-						<label>Имя</label>
-						<input type="text" name="name" class="log__input">
-					</div>
-					<div class="log__group">
-						<label>Email</label>
-						<input type="email" name="email" class="log__input">
-					</div>
-					<div class="log__group">
-						<label>Телефон</label>
-						<input type="tel" name="tel" class="log__input">
-					</div>
-					<div class="log__group log__group_socials">
-						<label>Ссылка на соцсеть</label>
-						<input type="text" name="social" class="log__input">
-					</div>
-					<div class="log__group log__group_textarea">
-						<label>Ваш отзыв</label>
-						<textarea type="text" name="message" class="log__input"></textarea>
-					</div>
-					<p class="log__line"><span>*</span>Поля обязательные для заполнения</p>
-					<div class="log__btn">
-						<input id="send" type="submit" data-submit value="Отправить" class="btn" />
-					</div>
-				</div>
-			</form>
+			<div class="log clients__form review-form">
+				<?php
+				echo do_shortcode($wayup_options['testimonial_form_shortcode']);
+				?>
+			</div>
 		</div>
 	</div>
 </section>
 
 <?php
-// if (have_posts()) :
-
-// 	while (have_posts()) : the_post();
-
-// 		the_title();
-
-// 	endwhile;
-
-// else :
-
-// 	echo ('Нет отзывов');
-
-// endif;
-
 get_footer();

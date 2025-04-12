@@ -371,3 +371,18 @@ function wayup_register_custom_post_type()
 }
 
 add_action('init', 'wayup_register_custom_post_type');
+
+// Фикс для отображения кол-ва постов посредством custom query,
+// не зависящего от глобальной настройки "На страницах блога отображать не более"
+function wayup_posts_on_archivepage($query)
+{
+	global $wayup_options;
+	$posts_per_page_testy = -1;
+	if ($wayup_options['testimonial_posts']) {
+		$posts_per_page_testy = $wayup_options['testimonial_posts'];
+	}
+	if (is_post_type_archive('testimonials')) {
+		$query->set('posts_per_page', $posts_per_page_testy);
+	}
+}
+add_action('pre_get_posts', 'wayup_posts_on_archivepage');
