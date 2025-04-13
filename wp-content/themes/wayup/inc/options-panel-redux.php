@@ -599,6 +599,25 @@ Redux::set_section(
 	)
 );
 
+Redux::set_section(
+	$opt_name,
+	array(
+		'title'            => esc_html__('Services', 'wayup'),
+		'id'               => 'servicesposttype',
+		'subsection'       => true,
+		'customizer_width' => '450px',
+		'desc'             => esc_html__('Add Data for Service Page', 'wayup'),
+		'fields'           => array(
+			array(
+				'id'       => 'servicecurrency',
+				'type'     => 'text',
+				'title'    => esc_html__('Specify the Currency', 'wayup'),
+				'default'  => '$',
+			),
+		),
+	)
+);
+
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/checkbox.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/radio.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/sortable.php';

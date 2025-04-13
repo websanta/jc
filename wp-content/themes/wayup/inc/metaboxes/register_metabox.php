@@ -30,38 +30,38 @@ function aletheme_metaboxes($meta_boxes)
     //     )
     // );
 
-    // $meta_boxes[] = array(
-    //     'id'         => 'service_metaboxes',
-    //     'title'      => 'Данные для сервиса',
-    //     'pages'      => array( 'service', ), // Post type
-    //     'context'    => 'normal',
-    //     'priority'   => 'high',
-    //     'show_names' => true, // Show field names on the left
-    //     //'show_on'    => array( 'key' => 'page-template', 'value' => array('template-press.php'), ), // Specific post templates to display this metabox
-    //     'fields' => array(
-    //         array(
-    //             'name' => 'Стоимость',
-    //             'desc' => 'Введите цену данной услуги',
-    //             'id'   => $prefix . 'service_cost',
-    //             'type' => 'text',
-    //         ),
-    //         array(
-    //             'name' => 'Фоновое изображение',
-    //             'desc' => 'Выберите фон на выбор',
-    //             'id'   => $prefix . 'service_icon',
-    //             'type' => 'select',
-    //             'options' => array(
-    //                 array('name'=>'Стиль Статистика', 'value'=> 'stat'),
-    //                 array('name' => 'Стиль Идея', 'value' => 'idea'),
-    //                 array('name' => 'Стиль Интернет', 'value' => 'internet'),
-    //                 array('name' => 'Стиль Инфо', 'value' => 'info'),
-    //                 array('name' => 'Стиль Деловой', 'value' => 'busy'),
-    //                 array('name' => 'Стиль Таргет', 'value' => 'target')
-    //             )
+    $meta_boxes[] = array(
+        'id'         => 'service_metaboxes',
+        'title'      => 'Данные для сервиса',
+        'pages'      => array('service',), // Post type
+        'context'    => 'normal',
+        'priority'   => 'high',
+        'show_names' => true, // Show field names on the left
+        //'show_on'    => array( 'key' => 'page-template', 'value' => array('template-press.php'), ), // Specific post templates to display this metabox
+        'fields' => array(
+            array(
+                'name' => 'Стоимость',
+                'desc' => 'Введите цену данной услуги',
+                'id'   => $prefix . 'service_cost',
+                'type' => 'text',
+            ),
+            array(
+                'name' => 'Фоновое изображение',
+                'desc' => 'Выберите фон на выбор',
+                'id'   => $prefix . 'service_icon',
+                'type' => 'select',
+                'options' => array(
+                    array('name' => 'Стиль Статистика', 'value' => 'stat'),
+                    array('name' => 'Стиль Идея', 'value' => 'idea'),
+                    array('name' => 'Стиль Интернет', 'value' => 'internet'),
+                    array('name' => 'Стиль Инфо', 'value' => 'info'),
+                    array('name' => 'Стиль Деловой', 'value' => 'busy'),
+                    array('name' => 'Стиль Таргет', 'value' => 'target')
+                )
 
-    //         ),
-    //     )
-    // );
+            ),
+        )
+    );
 
 
     // $meta_boxes[] = array(
