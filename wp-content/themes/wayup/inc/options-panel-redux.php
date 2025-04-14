@@ -620,6 +620,24 @@ Redux::set_section(
 				'title'    => esc_html__('Heading for Cases Page Slider', 'wayup'),
 				'default'  => 'Посмотрите наши последние кейсы',
 			),
+			array(
+				'id'       => 'servicearchivetitle1',
+				'type'     => 'text',
+				'title'    => esc_html__('First part of Heading', 'wayup'),
+				'default'  => 'Наши',
+			),
+			array(
+				'id'       => 'servicearchivetitle2',
+				'type'     => 'text',
+				'title'    => esc_html__('Second part of Heading', 'wayup'),
+				'default'  => 'услуги',
+			),
+			array(
+				'id'       => 'servicearchivedesc',
+				'type'     => 'textarea',
+				'title'    => esc_html__('Description of Archive Page', 'wayup'),
+				'default'  => 'Вы хотите реализовать свои бизнес идеи?<br>Начало вашего нового бизнеса требует прочной юридической основы, и мы поможем вам на каждом этапе.',
+			),
 		),
 	)
 );
