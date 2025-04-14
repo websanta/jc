@@ -7,18 +7,20 @@ get_header();
 	<div class="wrapper">
 
 		<?php while (have_posts()) : the_post(); ?>
-
+			<?php
+			$price = get_metadata('post', get_the_ID(), 'wayup_service_cost', true);
+			?>
 			<div class="inner__content">
 				<h2 class="inner__title inner-title"><span><?php the_title(); ?></h2>
 				<div class="inner__img blue-noise">
 					<?php echo get_the_post_thumbnail(get_the_ID(), 'full') ?>
 					<p class="inner__short"><?php echo wayup_get_attachment(get_post_thumbnail_id(get_the_ID()))['description']; ?></p>
 					<span class="inner__price"><?php echo $wayup_options['servicecurrency'];
-																			echo get_metadata('post', get_the_ID(), 'wayup_service_cost', true); ?></span>
+																			echo $price; ?></span>
 				</div>
 				<div class="inner__text">
 					<?php the_content(); ?>
-					<a href="order.html" class="inner__btn btn">Заказать</a>
+					<a href="<?php echo home_url('/') . 'order/?price=' . $price . '&title=' . get_the_title() . '&content=' . get_the_content(); ?>" class="inner__btn btn">Заказать</a>
 				</div>
 			</div>
 

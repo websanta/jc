@@ -64,23 +64,23 @@ function aletheme_metaboxes($meta_boxes)
     );
 
 
-    // $meta_boxes[] = array(
-    //     'id'         => 'order_metaboxes',
-    //     'title'      => 'Данные для Страницы Заказа',
-    //     'pages'      => array( 'page', ), // Post type
-    //     'context'    => 'normal',
-    //     'priority'   => 'high',
-    //     'show_names' => true, // Show field names on the left
-    //     'show_on'    => array( 'key' => 'page-template', 'value' => array('template-order.php'), ), // Specific post templates to display this metabox
-    //     'fields' => array(
-    //         array(
-    //             'name' => 'Шорткод Формы',
-    //             'desc' => 'Установите плагин для форм и вставьте шорткод формы',
-    //             'id'   => $prefix . 'shortcode_order',
-    //             'type' => 'text',
-    //         ),
-    //     )
-    // );
+    $meta_boxes[] = array(
+        'id'         => 'order_metaboxes',
+        'title'      => 'Данные для Страницы Заказа',
+        'pages'      => array('page',), // Post type
+        'context'    => 'normal',
+        'priority'   => 'high',
+        'show_names' => true, // Show field names on the left
+        'show_on'    => array('key' => 'page-template', 'value' => array('template-order.php'),), // Specific post templates to display this metabox
+        'fields' => array(
+            array(
+                'name' => 'Шорткод Формы',
+                'desc' => 'Установите плагин для форм и вставьте шорткод формы',
+                'id'   => $prefix . 'shortcode_order',
+                'type' => 'text',
+            ),
+        )
+    );
 
 
 
