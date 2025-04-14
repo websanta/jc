@@ -614,6 +614,12 @@ Redux::set_section(
 				'title'    => esc_html__('Specify the Currency', 'wayup'),
 				'default'  => '$',
 			),
+			array(
+				'id'       => 'caseslabel',
+				'type'     => 'text',
+				'title'    => esc_html__('Heading for Cases Page Slider', 'wayup'),
+				'default'  => 'Посмотрите наши последние кейсы',
+			),
 		),
 	)
 );

@@ -105,6 +105,7 @@ function wayup_setup()
 	);
 
 	add_image_size('testimonial-thumb', 225, 231, true);
+	add_image_size('feature-thumb', 438, 455, true);
 }
 add_action('after_setup_theme', 'wayup_setup');
 
