@@ -205,15 +205,19 @@
 		<?php } else { ?>
 			<div class="caption">
 				<div class="wrapper">
-					<h1 class="caption__title"><?php wp_title(''); ?></h1>
+					<h1 class="caption__title">
+						<?php
+						// Вывод названия post type в заголовке страницы для single page
+						if (is_single()) {
+							$current_post_type = get_post_type(get_the_ID());
+							$post_type_object = get_post_type_object($current_post_type);
+							echo $post_type_object->labels->singular_name;
+						} else {
+							wp_title('');
+						}
+						?>
+					</h1>
 					<?php echo wayup_get_breadcrumbs(); ?>
-					<!-- <div class="caption__bc">
-						<span>
-							<a href="index.html">Главная</a>
-						</span>
-						<span class="sep">/</span>
-						<span class="current">Контакты</span>
-					</div> -->
 				</div>
 			</div>
 		<?php } ?>
