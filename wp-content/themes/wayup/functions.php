@@ -198,7 +198,7 @@ function wayup_scripts()
 
 	wp_style_add_data('wayup-style', 'rtl', 'replace');
 
-	wp_enqueue_script('goodshare', 'https://cdn.jsdelivr.net/npm/goodshare.js@4/goodshare.min.js', array(), '', true);
+	// wp_enqueue_script('goodshare', 'https://cdn.jsdelivr.net/npm/goodshare.js@4/goodshare.min.js', array(), '', true);
 
 	wp_enqueue_script('wayup-common', get_template_directory_uri() . '/assets/js/common.min.js', array(), '1.0', true);
 	wp_enqueue_script('wayup-vendor', get_template_directory_uri() . '/assets/js/vendor.min.js', array(), '1.0', true);

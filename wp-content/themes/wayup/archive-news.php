@@ -63,7 +63,7 @@ global $wayup_options;
 									<ul class="social">
 										<li class="social__item">
 											<span>Vk</span>
-											<a data-social="vkontakte" class="social__icon social__icon_vk" href="<?php wayup_get_share('vk', get_the_permalink(), get_the_title()); ?>">
+											<a data-social="vkontakte" class="social__icon social__icon_vk" href="<?php echo wayup_get_share('vk', get_the_permalink(), get_the_title()); ?>">
 												<svg width="21" height="18">
 													<use xlink:href="#vk" />
 												</svg>
@@ -71,7 +71,7 @@ global $wayup_options;
 										</li>
 										<li class="social__item">
 											<span>Fb</span>
-											<a data-social="facebook" class="social__icon social__icon_fb" href="<?php wayup_get_share('fb', get_the_permalink(), get_the_title()); ?>">
+											<a data-social="facebook" class="social__icon social__icon_fb" href="<?php echo wayup_get_share('fb', get_the_permalink(), get_the_title()); ?>">
 												<svg width="14" height="17">
 													<use xlink:href="#facebook" />
 												</svg>
@@ -79,7 +79,7 @@ global $wayup_options;
 										</li>
 										<li class="social__item">
 											<span>Tw</span>
-											<a data-social="twitter" class="social__icon social__icon_tw" href="<?php wayup_get_share('twi', get_the_permalink(), get_the_title()); ?>">
+											<a data-social="twitter" class="social__icon social__icon_tw" href="<?php echo wayup_get_share('twi', get_the_permalink(), get_the_title()); ?>">
 												<svg width="18" height="15">
 													<use xlink:href="#twitter" />
 												</svg>
