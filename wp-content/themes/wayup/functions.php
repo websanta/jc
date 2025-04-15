@@ -181,6 +181,11 @@ require get_template_directory() . '/inc/metaboxes/metaboxes.php';
 require get_template_directory() . '/inc/metaboxes/register_metabox.php';
 
 /**
+ * Подключаем Social Share Function
+ */
+require get_template_directory() . '/inc/social.php';
+
+/**
  * Enqueue scripts and styles.
  */
 function wayup_scripts()
