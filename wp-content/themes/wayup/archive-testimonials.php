@@ -16,8 +16,6 @@ global $wayup_options;
 			$paged = 1;
 		}
 
-		// $paged = (get_query_var('paged')) ? absint(get_query_var('paged')) : 1;
-
 		$args = array(
 			// 'posts_per_page' => $wayup_options['testimonial_posts'],
 			// 'posts_per_archive_page' => 5,

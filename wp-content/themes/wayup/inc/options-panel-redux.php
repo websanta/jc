@@ -642,6 +642,37 @@ Redux::set_section(
 	)
 );
 
+Redux::set_section(
+	$opt_name,
+	array(
+		'title'            => 'News',
+		'id'               => 'newsposttype',
+		'subsection'       => true,
+		'customizer_width' => '450px',
+		'desc'             => 'Опции для страницы Новости',
+		'fields'           => array(
+			array(
+				'id'      => 'newstitle1',
+				'type'    => 'text',
+				'title'   => 'Заголовок (первая часть)',
+				'default' => 'Актуальные'
+			),
+			array(
+				'id'      => 'newstitle2',
+				'type'    => 'text',
+				'title'   => 'Заголовок (вторая часть)',
+				'default' => 'НОВОСТИ'
+			),
+			array(
+				'id'      => 'newspostsperpage',
+				'type'    => 'text',
+				'title'   => 'Количество новостей на странице',
+				'default' => '4'
+			),
+		)
+	)
+);
+
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/checkbox.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/radio.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/sortable.php';
