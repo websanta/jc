@@ -124,27 +124,6 @@ function wayup_content_width()
 add_action('after_setup_theme', 'wayup_content_width', 0);
 
 /**
- * Register widget area.
- *
- * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
- */
-function wayup_widgets_init()
-{
-	register_sidebar(
-		array(
-			'name'          => esc_html__('Sidebar', 'wayup'),
-			'id'            => 'sidebar-1',
-			'description'   => esc_html__('Add widgets here.', 'wayup'),
-			'before_widget' => '<section id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="widget-title">',
-			'after_title'   => '</h2>',
-		)
-	);
-}
-add_action('widgets_init', 'wayup_widgets_init');
-
-/**
  * Implement the Custom Header feature.
  */
 require get_template_directory() . '/inc/custom-header.php';
@@ -185,6 +164,14 @@ require get_template_directory() . '/inc/metaboxes/register_metabox.php';
  * Подключаем Social Share Function
  */
 require get_template_directory() . '/inc/social.php';
+
+/**
+ * Подключаем Widgets
+ */
+require get_template_directory() . '/inc/widgets/widgets.php';
+require get_template_directory() . '/inc/widgets/widget-about.php';
+require get_template_directory() . '/inc/widgets/widget-customcategory.php';
+require get_template_directory() . '/inc/widgets/widget-subscribe.php';
 
 /**
  * Enqueue scripts and styles.
@@ -374,7 +361,6 @@ function wayup_register_custom_post_type()
 		)
 	);
 }
-
 add_action('init', 'wayup_register_custom_post_type');
 
 // Фикс для отображения кол-ва постов посредством custom query,
@@ -383,11 +369,18 @@ function wayup_posts_on_archivepage($query)
 {
 	global $wayup_options;
 	$posts_per_page_testy = -1;
+	$posts_per_page_news = -1;
 	if ($wayup_options['testimonial_posts']) {
 		$posts_per_page_testy = $wayup_options['testimonial_posts'];
 	}
-	if (is_post_type_archive('testimonials')) {
+	if ($wayup_options['newspostsperpage']) {
+		$posts_per_page_news = $wayup_options['newspostsperpage'];
+	}
+	if (is_post_type_archive('testimonials') && !is_admin()) {
 		$query->set('posts_per_page', $posts_per_page_testy);
+	}
+	if (is_post_type_archive('news') && !is_admin()) {
+		$query->set('posts_per_page', $posts_per_page_news);
 	}
 }
 add_action('pre_get_posts', 'wayup_posts_on_archivepage');

@@ -14,10 +14,9 @@ if (! is_active_sidebar('sidebar-1')) {
 ?>
 
 <aside class="sidebar">
-	<!-- <div class="widget widget_search"> -->
-	<?php // echo get_search_form(); 
-	?>
-	<!-- </div> -->
+	<div class="widget widget_search">
+		<?php echo get_search_form(); ?>
+	</div>
 	<?php dynamic_sidebar('sidebar-1'); ?>
 	<!-- <div class="widget widget_search">
 		<form role="search" method="get" id="searchform1" action="#">
@@ -27,7 +26,7 @@ if (! is_active_sidebar('sidebar-1')) {
 
 		</form>
 	</div> -->
-	<div class="categories side-nav">
+	<!-- <div class="categories side-nav">
 		<h5 class="categories__title">
 			<svg width="19" height="19">
 				<use xlink:href="#content-post" />
@@ -64,15 +63,15 @@ if (! is_active_sidebar('sidebar-1')) {
 				<span>14</span>
 			</li>
 		</ul>
-	</div>
+	</div> -->
 
-	<div class="banner" style="background: url(img/banner.jpg) no-repeat center top/ cover;">
+	<!-- <div class="banner" style="background: url(img/banner.jpg) no-repeat center top/ cover;">
 		<h4 class="banner__title">Юридические консультации для малого бизнеса</h4>
 		<p class="banner__text">Не позволяйте юридическим вопросам отвлекать вас от ведения бизнеса</p>
 		<a href="#" class="banner__btn btn">Подробнее</a>
-	</div>
+	</div> -->
 
-	<div class="subscr">
+	<!-- <div class="subscr">
 		<div class="subscr__title">
 			<svg width="19" height="19">
 				<use xlink:href="#mail" />
@@ -92,5 +91,5 @@ if (! is_active_sidebar('sidebar-1')) {
 				<input id="subscribe" type="submit" data-submit value="Подписаться" class="btn" />
 			</div>
 		</form>
-	</div>
+	</div> -->
 </aside>

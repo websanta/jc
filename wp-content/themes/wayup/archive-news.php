@@ -22,11 +22,11 @@ global $wayup_options;
 
 			$args = array(
 				'post_type' => 'news',
-				'posts_per_page' => $wayup_options['newspostsperpage'],
+				// 'posts_per_page' => $wayup_options['newspostsperpage'],
 				'paged' => $paged,
 			);
-
 			$the_query = new WP_Query($args);
+
 			if ($the_query->have_posts()) :
 				while ($the_query->have_posts()) : $the_query->the_post(); ?>
 
@@ -63,7 +63,7 @@ global $wayup_options;
 									<ul class="social">
 										<li class="social__item">
 											<span>Vk</span>
-											<a data-social="vkontakte" class="social__icon social__icon_vk" href="<?php echo wayup_get_share('vk', get_the_permalink(), get_the_title()); ?>">
+											<a data-social="vkontakte" onclick="window.open(this.href, 'Share on VK', 'width=600,height=300'); return false" class="social__icon social__icon_vk" href="<?php echo wayup_get_share('vk', get_the_permalink(), get_the_title()); ?>">
 												<svg width="21" height="18">
 													<use xlink:href="#vk" />
 												</svg>
@@ -71,7 +71,7 @@ global $wayup_options;
 										</li>
 										<li class="social__item">
 											<span>Fb</span>
-											<a data-social="facebook" class="social__icon social__icon_fb" href="<?php echo wayup_get_share('fb', get_the_permalink(), get_the_title()); ?>">
+											<a data-social="facebook" onclick="window.open(this.href, 'Share on Facebook', 'width=600,height=300'); return false" class="social__icon social__icon_fb" href="<?php echo wayup_get_share('fb', get_the_permalink(), get_the_title()); ?>">
 												<svg width="14" height="17">
 													<use xlink:href="#facebook" />
 												</svg>
@@ -79,7 +79,7 @@ global $wayup_options;
 										</li>
 										<li class="social__item">
 											<span>Tw</span>
-											<a data-social="twitter" class="social__icon social__icon_tw" href="<?php echo wayup_get_share('twi', get_the_permalink(), get_the_title()); ?>">
+											<a data-social="twitter" onclick="window.open(this.href, 'Share on Twitter', 'width=600,height=300'); return false" class="social__icon social__icon_tw" href="<?php echo wayup_get_share('twi', get_the_permalink(), get_the_title()); ?>">
 												<svg width="18" height="15">
 													<use xlink:href="#twitter" />
 												</svg>
@@ -99,40 +99,41 @@ global $wayup_options;
 						<p class="news__text"><?php the_excerpt(); ?></p>
 					</article>
 
-				<?php endwhile; ?>
-
-				<?php if ($the_query->max_num_pages > 1) { ?>
-					<nav class="pagination">
-						<div class="nav-links">
-							<?php
-							// Вывод левой стрелки для первой страницы пагинации
-							if (get_query_var('paged') == 0) { ?>
-								<span class="prev page-numbers"></span>
-							<?php } ?>
-							<?php
-							$big = 999999999;
-							echo paginate_links(array(
-								'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
-								'format'    => '?paged=%#%',
-								'current'   => max(1, get_query_var('paged')),
-								'total'     => $the_query->max_num_pages,
-								'prev_text' => '',
-								'next_text' => '',
-							)); ?>
-							<?php
-							// Вывод правой стрелки для последней страницы пагинации
-							if (get_query_var('paged') == $the_query->max_num_pages) { ?>
-								<span class="next page-numbers"></span>
-							<?php } ?>
-						</div>
-					</nav>
-				<?php } ?>
 			<?php
+				endwhile;
 			else :
 				echo '<div>Нет новостей</div>';
 			endif;
 			wp_reset_postdata();
 			?>
+
+			<?php if ($the_query->max_num_pages > 1) { ?>
+				<nav class="pagination">
+					<div class="nav-links">
+						<?php
+						// Вывод левой стрелки для первой страницы пагинации
+						if (get_query_var('paged') == 0) { ?>
+							<span class="prev page-numbers"></span>
+						<?php } ?>
+						<?php
+						$big = 999999999;
+						echo paginate_links(array(
+							'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
+							'format'    => '?paged=%#%',
+							'current'   => max(1, get_query_var('paged')),
+							'total'     => $the_query->max_num_pages,
+							'prev_text' => '',
+							'next_text' => '',
+						)); ?>
+						<?php
+						// Вывод правой стрелки для последней страницы пагинации
+						if (get_query_var('paged') == $the_query->max_num_pages) { ?>
+							<span class="next page-numbers"></span>
+						<?php } ?>
+					</div>
+				</nav>
+			<?php } ?>
+
 		</div>
 
 		<?php get_sidebar(); ?>
