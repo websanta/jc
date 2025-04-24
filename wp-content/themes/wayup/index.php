@@ -1,57 +1,129 @@
 <?php
-/**
- * The main template file
- *
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- * It is used to display a page when nothing more specific matches a query.
- * E.g., it puts together the home page when no home.php file exists.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
- *
- * @package Wayup
- */
-
 get_header();
+global $wp_query;
 ?>
 
-	<main id="primary" class="site-main">
+<section class="inner events">
+	<div class="wrapper">
+		<div class="news">
+			<h2 class="news__title secondary-title">
+				<span>Наш</span>
+				<br>блог
+			</h2>
 
-		<?php
-		if ( have_posts() ) :
+			<?php
+			if (have_posts()) :
+				while (have_posts()) : the_post(); ?>
 
-			if ( is_home() && ! is_front_page() ) :
-				?>
-				<header>
-					<h1 class="page-title screen-reader-text"><?php single_post_title(); ?></h1>
-				</header>
-				<?php
+					<article class="news__item">
+						<div class="news__wrap">
+							<div class="news__img blue-noise">
+								<?php the_post_thumbnail(get_the_ID(), 'news-thumb'); ?>
+								<ul class="tags-list">
+									<?php
+									$news_categories = wp_get_post_terms(get_the_ID(), 'news-category');
+									foreach ($news_categories as $category) {
+									?>
+										<li><a href="<?php echo get_term_link($category); ?>"><?php echo $category->name; ?></a></li>
+									<?php
+									}
+									?>
+								</ul>
+							</div>
+							<div class="news__side">
+								<div class="add-time">
+									<svg width="13" height="13">
+										<use xlink:href="#time" />
+									</svg>
+									<p class="add-time__date"><?php echo get_the_date(); ?></p>
+								</div>
+								<div class="rate"></div>
+								<div class="share">
+									<p class="share__title">
+										<svg width="15" height="15">
+											<use xlink:href="#link" />
+										</svg>
+										Поделиться:
+									</p>
+									<ul class="social">
+										<li class="social__item">
+											<span>Vk</span>
+											<a data-social="vkontakte" onclick="window.open(this.href, 'Share on VK', 'width=600,height=300'); return false" class="social__icon social__icon_vk" href="<?php echo wayup_get_share('vk', get_the_permalink(), get_the_title()); ?>">
+												<svg width="21" height="18">
+													<use xlink:href="#vk" />
+												</svg>
+											</a>
+										</li>
+										<li class="social__item">
+											<span>Fb</span>
+											<a data-social="facebook" onclick="window.open(this.href, 'Share on Facebook', 'width=600,height=300'); return false" class="social__icon social__icon_fb" href="<?php echo wayup_get_share('fb', get_the_permalink(), get_the_title()); ?>">
+												<svg width="14" height="17">
+													<use xlink:href="#facebook" />
+												</svg>
+											</a>
+										</li>
+										<li class="social__item">
+											<span>Tw</span>
+											<a data-social="twitter" onclick="window.open(this.href, 'Share on Twitter', 'width=600,height=300'); return false" class="social__icon social__icon_tw" href="<?php echo wayup_get_share('twi', get_the_permalink(), get_the_title()); ?>">
+												<svg width="18" height="15">
+													<use xlink:href="#twitter" />
+												</svg>
+											</a>
+										</li>
+									</ul>
+								</div>
+								<a href="<?php the_permalink(); ?>" class="news__link link-more">
+									Читать больше
+									<svg width="18" height="20">
+										<use xlink:href="#nav-right" />
+									</svg>
+								</a>
+							</div>
+						</div>
+						<h5 class="news__heading"><?php the_title(); ?></h5>
+						<p class="news__text"><?php the_excerpt(); ?></p>
+					</article>
+
+			<?php
+				endwhile;
+			else :
+				echo '<div>Нет новостей</div>';
 			endif;
+			wp_reset_postdata();
+			?>
 
-			/* Start the Loop */
-			while ( have_posts() ) :
-				the_post();
+			<?php if ($wp_query->max_num_pages > 1) { ?>
+				<nav class="pagination">
+					<div class="nav-links">
+						<?php
+						// Вывод левой стрелки для первой страницы пагинации
+						if (get_query_var('paged') == 0) { ?>
+							<span class="prev page-numbers"></span>
+						<?php } ?>
+						<?php
+						$big = 999999999;
+						echo paginate_links(array(
+							'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
+							'format'    => '?paged=%#%',
+							'current'   => max(1, get_query_var('paged')),
+							'total'     => $wp_query->max_num_pages,
+							'prev_text' => '',
+							'next_text' => '',
+						)); ?>
+						<?php
+						// Вывод правой стрелки для последней страницы пагинации
+						if (get_query_var('paged') == $wp_query->max_num_pages) { ?>
+							<span class="next page-numbers"></span>
+						<?php } ?>
+					</div>
+				</nav>
+			<?php } ?>
 
-				/*
-				 * Include the Post-Type-specific template for the content.
-				 * If you want to override this in a child theme, then include a file
-				 * called content-___.php (where ___ is the Post Type name) and that will be used instead.
-				 */
-				get_template_part( 'template-parts/content', get_post_type() );
+		</div>
 
-			endwhile;
-
-			the_posts_navigation();
-
-		else :
-
-			get_template_part( 'template-parts/content', 'none' );
-
-		endif;
-		?>
-
-	</main><!-- #main -->
+		<?php get_sidebar(); ?>
+	</div>
+</section>
 
 <?php
-get_sidebar();
 get_footer();

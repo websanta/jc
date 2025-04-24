@@ -7385,6 +7385,11 @@ button {
   }
 }
 
+/* By WebSanta */
+.comments-area {
+  margin-top: 100px;
+}
+
 @media screen and (max-width: 1560px) {
   .navigation__wrap {
     -ms-flex-wrap: wrap;
