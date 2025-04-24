@@ -172,6 +172,7 @@ require get_template_directory() . '/inc/widgets/widgets.php';
 require get_template_directory() . '/inc/widgets/widget-about.php';
 require get_template_directory() . '/inc/widgets/widget-customcategory.php';
 require get_template_directory() . '/inc/widgets/widget-subscribe.php';
+require get_template_directory() . '/inc/widgets/widget-customsearch.php';
 
 /**
  * Enqueue scripts and styles.

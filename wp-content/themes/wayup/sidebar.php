@@ -14,9 +14,9 @@ if (! is_active_sidebar('sidebar-1')) {
 ?>
 
 <aside class="sidebar">
-	<div class="widget widget_search">
+	<!-- <div class="widget widget_search">
 		<?php echo get_search_form(); ?>
-	</div>
+	</div> -->
 	<?php dynamic_sidebar('sidebar-1'); ?>
 	<!-- <div class="widget widget_search">
 		<form role="search" method="get" id="searchform1" action="#">
@@ -26,6 +26,7 @@ if (! is_active_sidebar('sidebar-1')) {
 
 		</form>
 	</div> -->
+
 	<!-- <div class="categories side-nav">
 		<h5 class="categories__title">
 			<svg width="19" height="19">

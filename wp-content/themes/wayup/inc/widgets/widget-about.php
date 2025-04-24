@@ -2,7 +2,7 @@
 
 class Wayup_About_Widget extends WP_Widget
 {
-    public $image_field = 'image';
+    // public $image_field = 'image';
 
     /**
      * General Setup
@@ -36,11 +36,12 @@ class Wayup_About_Widget extends WP_Widget
         $text = $instance['text'];
         $link_more = $instance['link_more'];
         $link_anchor = $instance['link_anchor'];
+        $link_img = $instance['link_img'];
 
         /* Our variables from the widget settings. */
-        $image_id = $instance[$this->image_field];
+        // $image_id = $instance[$this->image_field];
 
-        $image = new Aletheme_WidgetImageField($this, $image_id);
+        // $image = new Aletheme_WidgetImageField($this, $image_id);
 
         // var_dump($image);
         // echo '<br><br>';
@@ -48,11 +49,16 @@ class Wayup_About_Widget extends WP_Widget
         // var_dump($image->get_image_src());
 
         // Display Widget
-
 ?>
-        <!-- <div class="widget banner" style="background: url(<?php echo $image->get_image_src(); ?>) no-repeat center top/ cover;"> -->
-        <!-- Заглушка: фоновый баннер для виджета about грузится из хардкода, поскольку скрипт загрузки картинки из админки widgets.js работает некорректно -->
-        <div class="widget banner" style="background: url(<?php echo get_template_directory_uri() . '/assets/img/banner.jpg'; ?>) no-repeat center top/ cover;">
+        <!-- <div class="widget banner" style="background: url(<?php echo 'Я тут';
+                                                                print_r($link_img); // echo $image->get_image_src();
+                                                                ?>) no-repeat center top/ cover;"> -->
+        <div class="widget banner" style="background: url(<?php if (!empty($link_img)) {
+                                                                echo $link_img;
+                                                            } ?>) no-repeat center top/ cover;">
+            <!-- Заглушка: фоновый баннер для виджета about грузится из хардкода, поскольку скрипт загрузки картинки из админки widgets.js работает некорректно -->
+            <!-- <div class="widget banner" style="background: url(<?php // echo get_template_directory_uri() . '/assets/img/banner.jpg';
+                                                                    ?>) no-repeat center top/ cover;"> -->
             <?php /* Display the widget title if one was input (before and after defined by themes). */
             if ($title)
                 echo '<h4 class="banner__title">' . esc_html__($title, 'wayup') . '</h4>';
@@ -79,7 +85,8 @@ class Wayup_About_Widget extends WP_Widget
         $instance['text'] = strip_tags($new_instance['text']);
         $instance['link_more'] = strip_tags($new_instance['link_more']);
         $instance['link_anchor'] = strip_tags($new_instance['link_anchor']);
-        $instance[$this->image_field] = (int) $new_instance[$this->image_field];
+        $instance['link_img'] = strip_tags($new_instance['link_img']);
+        // $instance[$this->image_field] = (int) $new_instance[$this->image_field];
         return $instance;
     }
 
@@ -94,13 +101,13 @@ class Wayup_About_Widget extends WP_Widget
             'title'       => 'Юридические консультации для малого бизнеса',
             'text'        => 'Не позволяйте юридическим вопросам отвлекать вас от ведения бизнеса',
             'link_more'   => '',
-            'image'    => '',
-            'link_anchor' => ''
+            'link_anchor' => '',
+            'link_img'    => ''
         );
         $instance = wp_parse_args((array) $instance, $defaults);
 
-        $image_id   = isset($instance[$this->image_field]) ? (int) $instance[$this->image_field] : 0;
-        $image      = new Aletheme_WidgetImageField($this, $image_id);
+        // $image_id   = isset($instance[$this->image_field]) ? (int) $instance[$this->image_field] : 0;
+        // $image      = new Aletheme_WidgetImageField($this, $image_id);
     ?>
         <p>
             <label for="<?php echo $this->get_field_id('title'); ?>">Заголовок</label>
@@ -119,9 +126,14 @@ class Wayup_About_Widget extends WP_Widget
             <input type="text" class="widefat" id="<?php echo $this->get_field_id('link_anchor'); ?>" name="<?php echo $this->get_field_name('link_anchor'); ?>" value="<?php echo $instance['link_anchor']; ?>" />
         </p>
         <p>
-            <label>Image: </label>
-            <?php echo $image->get_widget_field(); ?>
+            <label for="<?php echo $this->get_field_id('link_img'); ?>">Ссылка на фоновое изображение</label>
+            <input type="text" class="widefat" id="<?php echo $this->get_field_id('link_img'); ?>" name="<?php echo $this->get_field_name('link_img'); ?>" value="<?php echo $instance['link_img']; ?>" />
         </p>
+        <!-- <p>
+            <label>Image: </label>
+            <?php // echo $image->get_widget_field();
+            ?>
+        </p> -->
 
 <?php
     }

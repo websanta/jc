@@ -129,9 +129,15 @@ global $wayup_options;
 			</ul>
 		</div>
 		<div class="subscribe">
-			<?php if (!empty($wayup_options['footer_section_4'])) { ?>
-				<p class="subscribe__title"><?php esc_html_e($wayup_options['footer_section_4'], 'wayup'); ?></p>
+			<?php if (!empty($wayup_options['footer_subscribe_title'])) { ?>
+				<p class="subscribe__title"><?php esc_html_e($wayup_options['footer_subscribe_title'], 'wayup'); ?></p>
 			<?php } ?>
+			<?php //if (!empty($wayup_options['footer_subscribe_shortcode'])) { 
+			?>
+			<!-- <p class="subscribe__form"><?php //do_shortcode($wayup_options['footer_subscribe_shortcode'], 'wayup'); 
+																			?></p> -->
+			<?php //} 
+			?>
 			<form action="#" class="subscribe__form" id="popupSubscribe">
 				<input type="text" name="email" class="subscribe__input" placeholder="Ваш email">
 				<button class="subscribe__btn btn" data-submit>Подписаться</button>

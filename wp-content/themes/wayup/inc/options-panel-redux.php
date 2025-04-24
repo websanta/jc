@@ -476,13 +476,30 @@ Redux::set_section(
 				'default'  => 'Контакты',
 			),
 			array(
-				'id'       => 'footer_section_4',
+				'id'       => 'footer-widget-end',
+				'type'     => 'section',
+				'indent'   => false,
+			),
+
+			array(
+				'id'       => 'footer-subscribe-start',
+				'type'     => 'section',
+				'title'    => esc_html__('Footer Subscribe Form', 'wayup'),
+				'indent'   => true,
+			),
+			array(
+				'id'       => 'footer_subscribe_title',
 				'type'     => 'text',
-				'title'    => esc_html__('Fourth Section Title', 'wayup'),
+				'title'    => esc_html__('Subscribe Form Title', 'wayup'),
 				'default'  => 'Подписаться на рассылку новостей',
 			),
 			array(
-				'id'       => 'footer-widget-end',
+				'id'       => 'footer_subscribe_shortcode',
+				'type'     => 'text',
+				'title'    => esc_html__('Shortcode for Subscribe Plugin', 'wayup'),
+			),
+			array(
+				'id'       => 'footer-subscribe-end',
 				'type'     => 'section',
 				'indent'   => false,
 			),
