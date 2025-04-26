@@ -690,6 +690,42 @@ Redux::set_section(
 	)
 );
 
+Redux::set_section(
+	$opt_name,
+	array(
+		'title'            => esc_html__('Static Pages', 'wayup'),
+		'id'               => 'staticpages',
+		'desc'             => esc_html__('Options for Static Pages', 'wayup'),
+		'customizer_width' => '400px',
+		'icon'             => 'el el-file',
+	)
+);
+
+Redux::set_section(
+	$opt_name,
+	array(
+		'title'            => esc_html__('About Page', 'wayup'),
+		'id'               => 'aboutpage',
+		'subsection'       => true,
+		'customizer_width' => '450px',
+		'desc'             => esc_html__('Add Data for About Page', 'wayup'),
+		'fields'           => array(
+			array(
+				'id'          => 'ourteamslider',
+				'type'        => 'slides',
+				'title'       => esc_html__('Our Team Slides', 'wayup'),
+				'subtitle'    => esc_html__('Unlimited slides with drag and drop sorting.', 'wayup'),
+				'desc'        => esc_html__('This field will store all slides values', 'wayup'),
+				'placeholder' => array(
+					'title'       => esc_html__('This is a title', 'wayup'),
+					'description' => esc_html__('Description Here', 'wayup'),
+					'url'         => esc_html__('Paste a link to profile in Social', 'wayup'),
+				),
+			),
+		),
+	)
+);
+
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/checkbox.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/radio.php';
 // require_once Redux_Core::$dir . '../sample/sections/basic-fields/sortable.php';
