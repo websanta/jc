@@ -182,7 +182,7 @@ function wayup_scripts()
 	wp_enqueue_style('wayup-style', get_stylesheet_uri(), array(), _S_VERSION);
 
 	wp_enqueue_style('wayup-main', get_template_directory_uri() . '/assets/css/main.min.css');
-	wp_enqueue_style('wayup-vendor', get_template_directory_uri() . '/assets/css/vendor.min.css');
+	// wp_enqueue_style('wayup-vendor', get_template_directory_uri() . '/assets/css/vendor.min.css');
 
 	wp_style_add_data('wayup-style', 'rtl', 'replace');
 

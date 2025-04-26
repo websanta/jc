@@ -2462,7 +2462,7 @@ button {
   padding: 0 40px 0 18px;
 }
 
-.log__input[name="message"] {
+.log__input[name="wayup-message"] {
   max-width: 100%;
   min-height: 140px;
   padding: 20px 40px 20px 18px;
