@@ -72,7 +72,7 @@ if (! is_active_sidebar('sidebar-1')) {
 		<a href="#" class="banner__btn btn">Подробнее</a>
 	</div> -->
 
-	<!-- <div class="subscr">
+	<div class="subscr">
 		<div class="subscr__title">
 			<svg width="19" height="19">
 				<use xlink:href="#mail" />
@@ -92,5 +92,5 @@ if (! is_active_sidebar('sidebar-1')) {
 				<input id="subscribe" type="submit" data-submit value="Подписаться" class="btn" />
 			</div>
 		</form>
-	</div> -->
+	</div>
 </aside>
