@@ -105,6 +105,7 @@ function wayup_setup()
 	);
 
 	add_image_size('testimonial-thumb', 225, 231, true);
+	add_image_size('testimonial-vertical-thumb', 225, 332, true);
 	add_image_size('feature-thumb', 438, 455, true);
 	add_image_size('news-thumb', 733, 476, true);
 }
@@ -399,4 +400,20 @@ function wayup_get_attachment($attachment_id)
 		'src' => $attachment->guid,
 		'title' => $attachment->post_title
 	);
+}
+
+function wayup_custom_excerpt($limit)
+{
+	$excerpt = explode(' ', get_the_excerpt(), $limit);
+
+	if (count($excerpt) >= $limit) {
+		array_pop($excerpt);
+		$excerpt = implode(" ", $excerpt) . '...';
+	} else {
+		$excerpt = implode(" ", $excerpt);
+	}
+
+	$excerpt = preg_replace('`\[[^\]]*\]`', '', $excerpt);
+
+	return $excerpt;
 }

@@ -73,14 +73,11 @@ global $wayup_options;
 		<h2 class="cases__title secondary-title"><span>Наши</span><br>кейсы</h2>
 		<div class="tabs__wrap">
 			<p class="tabs__descr">Кейсы – это описание конкретной ситуации или случая в определённой сфере юридической практики. Вы можете ознакомиться с конкретными ситуациями, с которыми сталкивались юристы компании JC</p>
-			<!-- Cases titles -->
 			<ul class="tabs__caption">
 				<?php
 				$case_types = get_terms(
 					array(
 						'taxonomy'   => 'feature-type',
-						// 'orderby' => 'time',
-						// 'order' => 'ASC',
 						'hide-empty' => false
 					)
 				);
@@ -110,12 +107,11 @@ global $wayup_options;
 				$active = '';
 			}
 		?>
-			<!-- Cases content one-->
 			<div class="tabs__content <?php esc_attr_e($active, 'wayup'); ?>">
 				<?php
 				$args = array(
 					'post_type'      => 'feature',
-					'posts_per_page' => -1,
+					'posts_per_page' => 5,
 					'orderby' => 'time',
 					'order' => 'ASC',
 					'tax_query'      => array(
@@ -149,174 +145,13 @@ global $wayup_options;
 					wp_reset_postdata();
 				endif;
 				?>
-				<!-- <div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Вывод денег через текущие платежи</h3>
-					<a href="case.html" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case2.jpg" alt="Изображение">
-				</div>
 			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Урегулирование налогового спора</h3>
-					<a href="case.html" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case3.jpg" alt="Изображение">
-				</div>
-			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Представление интересов компании PPD</h3>
-					<a href="case.html" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case4.jpg" alt="Изображение">
-				</div>
-			</div> -->
-			</div><!-- End cases content one-->
 		<?php
 			$j++;
 		}
 		?>
 
-
-		<!-- <div class="tabs__content">
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Представление интересов компании PPD</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case4.jpg" alt="Изображение">
-				</div>
-			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Вывод денег через текущие платежи</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case2.jpg" alt="Изображение">
-				</div>
-			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Взыскание задолженности с дебитора</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case1.jpg" alt="Изображение">
-				</div>
-			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Урегулирование налогового спора</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case3.jpg" alt="Изображение">
-				</div>
-			</div>
-		</div>
-
-		<div class="tabs__content">
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Вывод денег через текущие платежи</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case2.jpg" alt="Изображение">
-				</div>
-			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Взыскание задолженности с дебитора</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case1.jpg" alt="Изображение">
-				</div>
-			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Представление интересов компании PPD</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case4.jpg" alt="Изображение">
-				</div>
-			</div>
-			<div class="cases__item">
-				<div class="cases__block">
-					<h3 class="cases__heading">Урегулирование налогового спора</h3>
-					<a href="#" class="cases__link link-more">
-						Читать больше
-						<svg width="18" height="20">
-							<use xlink:href="#nav-right" />
-						</svg>
-					</a>
-				</div>
-				<div class="cases__img">
-					<img src="img/case3.jpg" alt="Изображение">
-				</div>
-			</div>
-		</div> -->
-
-		<a href="#" class="cases__more link-more">
+		<a href="<?php echo get_post_type_archive_link('feature'); ?>" class="cases__more link-more">
 			Показать больше кейсов
 			<svg width="18" height="20">
 				<use xlink:href="#nav-right" />
@@ -336,7 +171,9 @@ global $wayup_options;
 			<?php
 			$args = array(
 				'post_type' => 'testimonials',
-				'posts_per_page' => -1
+				'orderby' => 'time',
+				'order' => 'ASC',
+				'posts_per_page' => 4
 			);
 
 			$testimonials_query = new WP_Query($args);
@@ -348,7 +185,7 @@ global $wayup_options;
 						<div class="clients__box">
 							<div class="clients__photo">
 								<div class="clients__img">
-									<?php the_post_thumbnail(get_the_ID(), 'testimonial-thumb'); ?>
+									<?php the_post_thumbnail(get_the_ID(), 'testimonial-vertical-thumb'); ?>
 								</div>
 								<?php $fb = get_field('acf_social_link'); ?>
 								<?php if (!empty($fb)) { ?>
@@ -407,7 +244,7 @@ global $wayup_options;
 				}
 				?>
 			</h2>
-			<a href="/services/" class="services__btn btn">Все услуги</a>
+			<a href="<?php echo get_post_type_archive_link('service'); ?>" class="services__btn btn">Все услуги</a>
 		</div>
 		<ul class="services__list">
 			<?php
@@ -452,7 +289,7 @@ global $wayup_options;
 			<?php
 			$args = array(
 				'post_type' => 'news',
-				'posts_per_page' => -1,
+				'posts_per_page' => 4,
 			);
 			$news_query = new WP_Query($args);
 			if ($news_query->have_posts()) :
@@ -467,7 +304,7 @@ global $wayup_options;
 								<p class="add-time__date"><?php echo get_the_date(); ?></p>
 							</div>
 							<h5 class="news__heading"><?php the_title(); ?></h5>
-							<p class="news__text"><?php the_excerpt(); ?></p>
+							<p class="news__text"><?php echo wayup_custom_excerpt(16); ?></p>
 							<a href="<?php the_permalink(); ?>" class="news__link link-more">
 								Читать больше
 								<svg width="18" height="20">
@@ -488,7 +325,7 @@ global $wayup_options;
 			?>
 		</div>
 
-		<a href="/news/" class="news__btn btn">Все новости</a>
+		<a href="<?php echo get_post_type_archive_link('news'); ?>" class="news__btn btn">Все новости</a>
 	</div>
 </section><!-- End news -->
 
