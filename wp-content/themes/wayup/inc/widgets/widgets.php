@@ -17,15 +17,15 @@ function wayup_widgets_init()
         'after_title'   => '</div>',
     ));
 
-    // register_sidebar(array(
-    //     'name'          => esc_html__('Shop Pages', 'wayup'),
-    //     'id'            => 'woocommerce',
-    //     'description'   => esc_html__('Add widgets here.', 'wayup'),
-    //     'before_widget' => '<div id="%1$s" class="widget subscr %2$s">',
-    //     'after_widget'  => '</div>',
-    //     'before_title'  => '<div class="subscr__title"><svg width="19" height="19"><use xlink:href="#mail"></use></svg>',
-    //     'after_title'   => '</div>',
-    // ));
+    register_sidebar(array(
+        'name'          => esc_html__('Shop Pages', 'wayup'),
+        'id'            => 'woocommerce',
+        'description'   => esc_html__('Add widgets here.', 'wayup'),
+        'before_widget' => '<div id="%1$s" class="widget subscr %2$s">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<div class="subscr__title"><svg width="19" height="19"><use xlink:href="#mail"></use></svg>',
+        'after_title'   => '</div>',
+    ));
 }
 add_action('widgets_init', 'wayup_widgets_init');
 

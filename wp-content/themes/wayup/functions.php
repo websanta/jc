@@ -154,6 +154,11 @@ if (defined('JETPACK__VERSION')) {
 // By WebSanta:
 
 /**
+ * Подключаем WooCommerce
+ */
+require get_template_directory() . '/inc/functions/woo.php';
+
+/**
  * Настройки для Options panel Redux.
  */
 require get_template_directory() . '/inc/options-panel-redux.php';
