@@ -1,12 +1,13 @@
 <?php
-
-if (! is_active_sidebar('woocommerce')) {
+if (!is_active_sidebar('woocommerce')) {
 	return;
 }
 ?>
 
 <aside class="sidebar">
-	<?php echo get_search_form(); ?>
+	<div class="widget widget_search">
+		<?php echo get_search_form(); ?>
+	</div>
 	<?php dynamic_sidebar('woocommerce'); ?>
 	<div class="widget widget_search">
 		<form role="search" method="get" id="searchform1" action="#">

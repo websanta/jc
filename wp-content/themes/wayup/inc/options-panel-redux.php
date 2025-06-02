@@ -693,6 +693,48 @@ Redux::set_section(
 Redux::set_section(
 	$opt_name,
 	array(
+		'title'            => 'Shop',
+		'id'               => 'woosettings',
+		'subsection'       => true,
+		'customizer_width' => '450px',
+		'desc'             => 'Опции для страницы Магазина',
+		'fields'           => array(
+			array(
+				'id'      => 'wootitle1',
+				'type'    => 'text',
+				'title'   => 'Заголовок (первая часть)',
+				'default' => esc_html__('New collection 2025', 'wayup'),
+			),
+			array(
+				'id'      => 'wootitle2',
+				'type'    => 'text',
+				'title'   => 'Заголовок (вторая часть)',
+				'default' => esc_html__('For real man', 'wayup'),
+			),
+			array(
+				'id'      => 'woolink',
+				'type'    => 'text',
+				'title'   => esc_html__('Link on Collection', 'wayup'),
+				'default' => '#'
+			),
+			array(
+				'id'           => 'woo-bg',
+				'type'         => 'media',
+				'url'          => true,
+				'title'        => esc_html__('Background for Header', 'wayup'),
+				'compiler'     => 'true',
+				'desc'         => esc_html__('Upload the Picture', 'wayup'),
+				'default'      => array(
+					'url' => get_template_directory_uri() . '/assets/img/shop-bg.jpg'
+				)
+			),
+		)
+	)
+);
+
+Redux::set_section(
+	$opt_name,
+	array(
 		'title'            => esc_html__('Static Pages', 'wayup'),
 		'id'               => 'staticpages',
 		'desc'             => esc_html__('Options for Static Pages', 'wayup'),

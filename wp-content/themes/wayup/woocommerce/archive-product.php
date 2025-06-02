@@ -22,14 +22,35 @@ get_header('shop'); ?>
 
 <!-- Market -->
 <section class="inner shop">
-	<div class="shop-top" style="background: #fff url(img/shop-bg.jpg) no-repeat center top/ cover;">
+	<div class="shop-top" style="background: #fff url(<?php echo $wayup_options['woo-bg']['url']; ?>) no-repeat center top/ cover;">
 		<div class="wrapper">
 			<h1 class="shop-top__title">
-				Новая коллекция 2018 <br><span>for real man.</span>
+				<?php esc_html_e($wayup_options['wootitle1'], 'wayup'); ?><br><span><?php esc_html_e($wayup_options['wootitle2'], 'wayup'); ?></span>
 			</h1>
-			<a href="#" class="shop-top__btn btn">Купить сейчас</a>
+			<?php if ($wayup_options['woolink']) { ?>
+				<a href="<?php echo esc_url($wayup_options['woolink'], 'wayup'); ?>" class="shop-top__btn btn">Купить сейчас</a>
+			<?php } ?>
 		</div>
 	</div>
+	<?php
+	/**
+	 * Hook: woocommerce_before_main_content.
+	 *
+	 * @hooked woocommerce_output_content_wrapper - 10 (outputs opening divs for the content)
+	 * @hooked woocommerce_breadcrumb - 20
+	 * @hooked WC_Structured_Data::generate_website_data() - 30
+	 */
+	do_action('woocommerce_before_main_content');
+
+	/**
+	 * Hook: woocommerce_shop_loop_header.
+	 *
+	 * @since 8.6.0
+	 *
+	 * @hooked woocommerce_product_taxonomy_archive_header - 10
+	 */
+	do_action('woocommerce_shop_loop_header');
+	?>
 	<div class="wrapper">
 		<div class="shop__heading">
 			<div class="shop__btns">
@@ -68,8 +89,19 @@ get_header('shop'); ?>
 
 		<div class="market">
 			<div class="market__heading">
-				<h3 class="market__title">Аксессуары</h3>
-				<p class="market__show">Показано 12 из 137</p>
+				<?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
+					<h3 class="market__title"><?php woocommerce_page_title(); ?></h3>
+				<?php endif; ?>
+				<?php
+				/**
+				 * Hook: woocommerce_before_shop_loop.
+				 *
+				 * @hooked woocommerce_output_all_notices - 10
+				 * @hooked woocommerce_result_count - 20
+				 * @hooked woocommerce_catalog_ordering - 30
+				 */
+				do_action('woocommerce_before_shop_loop');
+				?>
 			</div>
 
 			<div class="products" id="products">
@@ -381,34 +413,7 @@ get_header('shop'); ?>
 </section>
 
 <?php
-/**
- * Hook: woocommerce_before_main_content.
- *
- * @hooked woocommerce_output_content_wrapper - 10 (outputs opening divs for the content)
- * @hooked woocommerce_breadcrumb - 20
- * @hooked WC_Structured_Data::generate_website_data() - 30
- */
-do_action('woocommerce_before_main_content');
-
-/**
- * Hook: woocommerce_shop_loop_header.
- *
- * @since 8.6.0
- *
- * @hooked woocommerce_product_taxonomy_archive_header - 10
- */
-do_action('woocommerce_shop_loop_header');
-
 if (woocommerce_product_loop()) {
-
-	/**
-	 * Hook: woocommerce_before_shop_loop.
-	 *
-	 * @hooked woocommerce_output_all_notices - 10
-	 * @hooked woocommerce_result_count - 20
-	 * @hooked woocommerce_catalog_ordering - 30
-	 */
-	do_action('woocommerce_before_shop_loop');
 
 	woocommerce_product_loop_start();
 
