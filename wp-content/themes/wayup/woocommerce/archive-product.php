@@ -41,15 +41,6 @@ get_header('shop'); ?>
 	 * @hooked WC_Structured_Data::generate_website_data() - 30
 	 */
 	do_action('woocommerce_before_main_content');
-
-	/**
-	 * Hook: woocommerce_shop_loop_header.
-	 *
-	 * @since 8.6.0
-	 *
-	 * @hooked woocommerce_product_taxonomy_archive_header - 10
-	 */
-	do_action('woocommerce_shop_loop_header');
 	?>
 	<div class="wrapper">
 		<div class="shop__heading">
@@ -66,14 +57,17 @@ get_header('shop'); ?>
 				</div>
 			</div>
 
+			<?php //woocommerce_catalog_ordering();
+			?>
 
 			<div class="sort-menu">
-				<span>Сортировать <a href="#" id="parametr">по популярности</a></span>
+				<span>Сортировать <a href="#" data-value="popularity" id="parametr">по популярности</a></span>
 				<ul>
-					<li><a href="#">по цене</a></li>
-					<li><a href="#">по популярности</a></li>
-					<li><a href="#">по рейтингу</a></li>
-					<li><a href="#">новинки</a></li>
+					<li><a href="#" data-value="popularity">по популярности</a></li>
+					<li><a href="#" data-value="rating">по рейтингу</a></li>
+					<li><a href="#" data-value="date">по новизне</a></li>
+					<li><a href="#" data-value="price">по возрастанию цены</a></li>
+					<li><a href="#" data-value="price-desc">по убыванию цены</a></li>
 				</ul>
 			</div>
 		</div>
@@ -94,6 +88,14 @@ get_header('shop'); ?>
 				<?php endif; ?>
 				<?php
 				/**
+				 * Hook: woocommerce_shop_loop_header.
+				 *
+				 * @since 8.6.0
+				 *
+				 * @hooked woocommerce_product_taxonomy_archive_header - 10
+				 */
+				do_action('woocommerce_shop_loop_header');
+				/**
 				 * Hook: woocommerce_before_shop_loop.
 				 *
 				 * @hooked woocommerce_output_all_notices - 10
@@ -103,6 +105,43 @@ get_header('shop'); ?>
 				do_action('woocommerce_before_shop_loop');
 				?>
 			</div>
+
+			<?php
+			if (woocommerce_product_loop()) {
+
+				woocommerce_product_loop_start();
+
+				if (wc_get_loop_prop('total')) {
+					while (have_posts()) {
+						the_post();
+
+						/**
+						 * Hook: woocommerce_shop_loop.
+						 */
+						do_action('woocommerce_shop_loop');
+
+						wc_get_template_part('content', 'product');
+					}
+				}
+
+				woocommerce_product_loop_end();
+
+				/**
+				 * Hook: woocommerce_after_shop_loop.
+				 *
+				 * @hooked woocommerce_pagination - 10
+				 */
+				do_action('woocommerce_after_shop_loop');
+			} else {
+				/**
+				 * Hook: woocommerce_no_products_found.
+				 *
+				 * @hooked wc_no_products_found - 10
+				 */
+				do_action('woocommerce_no_products_found');
+			}
+
+			?>
 
 			<div class="products" id="products">
 
@@ -413,39 +452,6 @@ get_header('shop'); ?>
 </section>
 
 <?php
-if (woocommerce_product_loop()) {
-
-	woocommerce_product_loop_start();
-
-	if (wc_get_loop_prop('total')) {
-		while (have_posts()) {
-			the_post();
-
-			/**
-			 * Hook: woocommerce_shop_loop.
-			 */
-			do_action('woocommerce_shop_loop');
-
-			wc_get_template_part('content', 'product');
-		}
-	}
-
-	woocommerce_product_loop_end();
-
-	/**
-	 * Hook: woocommerce_after_shop_loop.
-	 *
-	 * @hooked woocommerce_pagination - 10
-	 */
-	do_action('woocommerce_after_shop_loop');
-} else {
-	/**
-	 * Hook: woocommerce_no_products_found.
-	 *
-	 * @hooked wc_no_products_found - 10
-	 */
-	do_action('woocommerce_no_products_found');
-}
 
 /**
  * Hook: woocommerce_after_main_content.
