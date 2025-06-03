@@ -22,4 +22,60 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 
 	// Удаление уведомления о сортировке
 	remove_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
+
+	// ----------------Карточка товара---------------
+
+	// Функции масштабируют картинку в карточке товара как в шаблоне путём обёртки её в контейнер с нужным классом
+	function wayup_wrap_for_image_open()
+	{
+		echo '<div class="products__img">';
+	}
+	function wayup_wrap_for_image_close()
+	{
+		echo '</div>';
+	}
+
+	// Перемещаем закрытие ссылки на продукт в один из предыдущих хуков, чтобы кликабельна была только картинка
+	add_action('woocommerce_before_shop_loop_item', 'wayup_wrap_for_image_open', 5);
+	add_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_link_close', 15);
+	add_action('woocommerce_before_shop_loop_item_title', 'wayup_wrap_for_image_close', 20);
+	remove_action('woocommerce_after_shop_loop_item', 'woocommerce_template_loop_product_link_close', 5);
+
+	// Стилизация названия в карточке товара
+	add_action('woocommerce_shop_loop_item_title', function () {
+		echo '<div class="products__bottom">';
+	}, 5);
+	add_action('woocommerce_after_shop_loop_item', function () {
+		echo '</div>';
+	}, 15);
+
+	// Вывод данных о товаре в карточке товара
+	function wayup_product_data()
+	{
+		global $product;
+		$rating_count = $product->get_rating_count();
+		$average      = $product->get_average_rating();
+?>
+		<div class="products__detail">
+			<a href="<?php the_permalink(); ?>" class="products__name"><?php esc_html_e(get_the_title(), 'wayup'); ?></a>
+			<div class="price">
+				<?php
+				// Смена формата вывода цены с "цифра" - "пробел" - "знак валюты" на обратный порядок без пробела
+				add_filter('woocommerce_price_format', function () {
+					return '%1$s%2$s';
+				});
+				echo $product->get_price_html('%1$s%2$s'); ?>
+				<?php echo wc_get_rating_html($average, $rating_count); ?>
+			</div>
+			<!-- <div class="rate"></div> -->
+		</div>
+<?php
+	}
+	// Удаляем функцию вывода названия товара из хука woo для замены её тем, что в функции wayup_product_data()
+	remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
+	add_action('woocommerce_shop_loop_item_title', 'wayup_product_data', 10);
+
+	// Удаляем вывод рейтинга и цены хуком woo
+	remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_rating', 5);
+	remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_price', 10);
 }

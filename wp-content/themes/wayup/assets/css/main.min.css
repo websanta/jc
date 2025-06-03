@@ -5907,12 +5907,14 @@ button {
   padding: 0 5px;
 }
 
-.cart .price__now {
+.cart .price__now,
+.cart ins {
   font-size: 18px;
   font-weight: 600;
 }
 
-.cart .price__old {
+.cart .price__old,
+.cart del {
   text-decoration: line-through;
 }
 
@@ -6804,20 +6806,24 @@ button {
   margin-right: 25px;
 }
 
-.products__item.sale .price__old {
+.products__item.sale .price__old,
+.products__item del {
   text-decoration: line-through;
   font-size: 14px;
   margin-right: 10px;
 }
 
-.products__item.sale .price__now {
+.products__item.sale .price__now,
+.products__item ins {
   color: #00b8ff;
   font-size: 18px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .products__item.sale span.discount,
 .products__item.sale .price__old,
+.products__item del,
 .products__item.sale .rate {
   display: block;
 }
