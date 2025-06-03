@@ -66,8 +66,8 @@ get_header('shop'); ?>
 					<li><a href="#" data-value="popularity">по популярности</a></li>
 					<li><a href="#" data-value="rating">по рейтингу</a></li>
 					<li><a href="#" data-value="date">по новизне</a></li>
-					<li><a href="#" data-value="price">по возрастанию цены</a></li>
-					<li><a href="#" data-value="price-desc">по убыванию цены</a></li>
+					<li><a href="#" data-value="price">по возрастанию</a></li>
+					<li><a href="#" data-value="price-desc">по убыванию</a></li>
 				</ul>
 			</div>
 		</div>
