@@ -67,10 +67,27 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 				echo $product->get_price_html('%1$s%2$s'); ?>
 				<?php echo wc_get_rating_html($average, $rating_count); ?>
 			</div>
-			<!-- <div class="rate"></div> -->
 		</div>
 <?php
 	}
+
+	// Вывод плашки статуса в карточке товара (метабокс) "NEW"
+	function wayup_show_status()
+	{
+		global $product;
+		if (get_post_meta(get_the_ID(), 'wayup_status_button_text', true)) {
+			$style = '';
+			if (get_post_meta(get_the_ID(), 'wayup_status_button_color', true)) {
+				$style = 'style="background:' . get_post_meta(get_the_ID(), 'wayup_status_button_color', true) . ';"';
+			}
+			if ($product->is_on_sale()) {
+				$style = 'style="background:' . get_post_meta(get_the_ID(), 'wayup_status_button_color', true) . '; left: 80px;"';
+			}
+			echo '<span class="new-item" ' . $style . '>' . get_post_meta(get_the_ID(), 'wayup_status_button_text', true) . '</span>';
+		}
+	}
+	add_action('woocommerce_before_shop_loop_item_title', 'wayup_show_status', 9);
+
 	// Удаляем функцию вывода названия товара из хука woo для замены её тем, что в функции wayup_product_data()
 	remove_action('woocommerce_shop_loop_item_title', 'woocommerce_template_loop_product_title', 10);
 	add_action('woocommerce_shop_loop_item_title', 'wayup_product_data', 10);

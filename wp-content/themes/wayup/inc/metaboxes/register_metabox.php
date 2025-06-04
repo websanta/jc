@@ -194,5 +194,32 @@ function aletheme_metaboxes($meta_boxes)
         )
     );
 
+    // Метабокс свойства товара: новый
+    $meta_boxes[] = array(
+        'id'         => 'woocommerce_metaboxes',
+        'title'      => 'Статус товара',
+        'pages'      => array('product'), // Post type
+        'context'    => 'normal',
+        'priority'   => 'low',
+        'show_names' => true, // Show field names on the left
+        // 'show_on'    => array('key' => 'page-template', 'value' => array('template-contact.php'),), // Specific post templates to display this metabox
+        'fields' => array(
+            array(
+                'name' => 'Текст кнопки',
+                'desc' => 'Укажите текст для кнопки в карточке товара',
+                'id'   => $prefix . 'status_button_text',
+                'std' => '',
+                'type' => 'text',
+            ),
+            array(
+                'name' => 'Цвет кнопки',
+                'desc' => 'Укажите цвет для кнопки в карточке товара',
+                'id'   => $prefix . 'status_button_color',
+                'std' => '#fdba4a',
+                'type' => 'text',
+            ),
+        )
+    );
+
     return $meta_boxes;
 }

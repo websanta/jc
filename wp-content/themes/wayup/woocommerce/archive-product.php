@@ -140,23 +140,7 @@ get_header('shop'); ?>
 				 */
 				do_action('woocommerce_no_products_found');
 			}
-
 			?>
-
-			<!-- Pagination -->
-			<nav class="pagination">
-				<div class="nav-links">
-					<a href="#" class="prev page-numbers"></a>
-					<a href="#" class=" page-numbers">1</a>
-					<span href="#" class="current page-numbers">2</span>
-					<a href="#" class="page-numbers">3</a>
-					<a href="#" class="page-numbers">4</a>
-					<a href="#" class="page-numbers">5</a>
-					<span class="page-numbers page-break">...</span>
-					<a href="#" class=" page-numbers">7</a>
-					<a href="#" class="next page-numbers"></a>
-				</div>
-			</nav>
 
 		</div>
 	</div>
