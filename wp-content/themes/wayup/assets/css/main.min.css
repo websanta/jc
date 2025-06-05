@@ -7167,10 +7167,12 @@ button {
 
 /* By WebSanta start*/
 
+/* ------------------- Страница магазина ------------------- */
 .products__detail .price .star-rating {
   color: #ffcc00;
   font-size: 11px;
   margin-left: 25px;
+  letter-spacing: 0.5px;
 }
 
 /* Перенос и форматирование кнопки "Просмотр корзины" в карточке товара */
@@ -7197,6 +7199,22 @@ a.added_to_cart {
 /* Убираем ненужный отступ слева для пагинации на странице архива товаров */
 .market .pagination {
   margin-left: 0;
+}
+
+/* ------------------- Страница товара ------------------- */
+
+.star-rating::before {
+  display: none;
+}
+
+.woocommerce .woocommerce-product-rating .star-rating {
+  margin-top: 14px;
+  letter-spacing: 2px;
+}
+
+.woocommerce-product-rating .star-rating span::before {
+  color: #ffcc00;
+  font-size: 14px;
 }
 
 /* By WebSanta end */

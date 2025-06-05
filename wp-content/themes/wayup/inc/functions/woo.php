@@ -68,7 +68,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 				<?php echo wc_get_rating_html($average, $rating_count); ?>
 			</div>
 		</div>
-<?php
+	<?php
 	}
 
 	// Вывод плашки статуса в карточке товара (метабокс) "NEW"
@@ -95,4 +95,45 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	// Удаляем вывод рейтинга и цены хуком woo
 	remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_rating', 5);
 	remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_price', 10);
+
+	// ----------------Карточка товара---------------
+
+	// Вывод артикула и статуса наличия товара
+	function wayup_woo_sku_custom()
+	{
+		global $product;
+	?>
+		<div class="product__article">
+			<?php _e('Артикул:', 'wayup'); ?>
+			<span class="product__article-value"><?php echo ($sku = $product->get_sku()) ? $sku : esc_html__('N/A', 'woocommerce'); ?></span>
+		</div>
+		<?php $availability = $product->get_availability(); ?>
+		<div class="availability <?php if ($availability['class'] == 'in-stock') {
+																echo 'true';
+															}; ?>"><!-- Если у .availability нет класса .true – товара Нет в наличии -->
+			<span class="true">В наличии</span>
+			<span class="false">Нет в наличии</span>
+		</div>
+	<?php }
+	add_action('woocommerce_single_product_summary', 'wayup_woo_sku_custom', 4);
+
+	// Заменяем название и краткое описание товара на свои
+	remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_title', 5);
+	remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20);
+	function wayup_template_single_title()
+	{
+	?>
+		<h1 class="product__title"><?php the_title(); ?></h1>
+	<?php
+	}
+	function wayup_template_single_excerpt()
+	{
+	?>
+		<p class="product__desc"><?php if (has_excerpt()) {
+																esc_html_e(get_the_excerpt(), 'wayup');
+															} ?></p>
+<?php
+	}
+	add_action('woocommerce_single_product_summary', 'wayup_template_single_title', 5);
+	add_action('woocommerce_single_product_summary', 'wayup_template_single_excerpt', 6);
 }
