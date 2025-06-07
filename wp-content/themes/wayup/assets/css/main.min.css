@@ -7217,6 +7217,26 @@ a.added_to_cart {
   font-size: 14px;
 }
 
+.product__price ins {
+  text-decoration: none;
+}
+
+/* Убираем стрелочки из поля ввода количества товвара для Chrome, Edge, Safari */
+.quantity>input[type=number]::-webkit-inner-spin-button,
+.quantity>input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Убираем стрелочки для Firefox */
+.quantity>input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.quantity>input {
+  max-width: 36px;
+}
+
 /* By WebSanta end */
 
 @media screen and (min-width: 480px) {

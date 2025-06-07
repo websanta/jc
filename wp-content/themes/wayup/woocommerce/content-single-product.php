@@ -42,10 +42,10 @@ if (post_password_required()) {
 	 * @hooked woocommerce_show_product_sale_flash - 10
 	 * @hooked woocommerce_show_product_images - 20
 	 */
-	// do_action('woocommerce_before_single_product_summary');
+	do_action('woocommerce_before_single_product_summary');
 	?>
 
-	<div class="product__gallery">
+	<!-- <div class="product__gallery">
 		<div class="product__main-photo">
 			<img class="product__img" src="img/view1.jpg"
 				alt="" data-index="0">
@@ -67,9 +67,8 @@ if (post_password_required()) {
 				<img class="product__pic" src="img/view1.jpg" alt="banner">
 			</div>
 		</div>
-	</div>
+	</div> -->
 	<div class="product__about">
-		<!-- <div class="summary entry-summary"> -->
 		<?php
 		/**
 		 * Hook: woocommerce_single_product_summary.
@@ -85,73 +84,7 @@ if (post_password_required()) {
 		 */
 		do_action('woocommerce_single_product_summary');
 		?>
-		<!-- </div> -->
-		<?php
-		// <div class="product__article">
-		// 	Артикул:
-		// 	<span class="product__article-value">MNQ92</span>
-		// </div>
-		// <div class="availability true"><!-- Если у .availability нет класса .true – товара Нет в наличии -->
-		// 	<span class="true">В наличии</span>
-		// 	<span class="false">Нет в наличии</span>
-		// </div>
-		// <h1 class="product__title">Apple Watch Hermès</h1>
-		// <p class="product__desc">Stainless Steel Case with Fauve Barenia Leather Double Tour</p>
-		// <div class="rate"></div>
-		// <form class="product__form">
-		// 	<div class="product__price">
-		// 		<span class="currency">$</span>
-		// 		1299
-		// 	</div>
-		// 	<div class="quantity">
-		// 		<span class="minus" title="Не, лучше поменьше">-</span>
-		// 		<input type="text" step="1" min="1" name="quantity" value="1" size="4" title="Сколько вешать в граммах" pattern="[0-9]*" />
-		// 		<span class="plus" title="Да-да, побольше!">+</span>
-		// 	</div>
-		// 	<div class="product__btns">
-		// 		<input type="submit" data-submit value="Положить в корзину" class="product__btn btn">
-		// 		<a href="#one-click" class="product__btn btn popup-link-1">Купить в один клик</a>
-		// 	</div>
-		// </form>
-		// <div class="share">
-		// 	<p class="share__title">
-		// 		Поделиться:
-		// 	</p>
-		// 	<ul class="social">
-		// 		<li class="social__item">
-		// 			<span>Vk</span>
-		// 			<a data-social="vkontakte" class="social__icon social__icon_vk" href="#">
-		// 				<svg width="21" height="18">
-		// 					<use xlink:href="#vk" />
-		// 				</svg>
-		// 			</a>
-		// 		</li>
-		// 		<li class="social__item">
-		// 			<span>Fb</span>
-		// 			<a data-social="facebook" class="social__icon social__icon_fb" href="#">
-		// 				<svg width="14" height="17">
-		// 					<use xlink:href="#facebook" />
-		// 				</svg>
-		// 			</a>
-		// 		</li>
-		// 		<li class="social__item">
-		// 			<span>Tw</span>
-		// 			<a data-social="twitter" class="social__icon social__icon_tw" href="#">
-		// 				<svg width="18" height="15">
-		// 					<use xlink:href="#twitter" />
-		// 				</svg>
-		// 			</a>
-		// 		</li>
-		// 		<li class="social__item">
-		// 			<a class="social__icon social__icon_inst" href="http://instagram.com/###?ref=badge">
-		// 				<svg width="16" height="16">
-		// 					<use xlink:href="#instagram" />
-		// 				</svg>
-		// 			</a>
-		// 		</li>
-		// 	</ul>
-		// </div>
-		?>
+
 	</div>
 </div>
 

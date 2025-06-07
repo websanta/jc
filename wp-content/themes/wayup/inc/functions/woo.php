@@ -132,8 +132,68 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		<p class="product__desc"><?php if (has_excerpt()) {
 																esc_html_e(get_the_excerpt(), 'wayup');
 															} ?></p>
-<?php
+	<?php
 	}
 	add_action('woocommerce_single_product_summary', 'wayup_template_single_title', 5);
 	add_action('woocommerce_single_product_summary', 'wayup_template_single_excerpt', 6);
+
+	// Заменяем вывод цены на свой
+	remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_price', 10);
+	function wayup_template_single_price()
+	{
+		global $product;
+	?>
+		<div class="product__price">
+			<?php
+			// Смена формата вывода цены с "цифра" - "пробел" - "знак валюты" на обратный порядок без пробела
+			add_filter('woocommerce_price_format', function () {
+				return '%1$s%2$s';
+			});
+			echo $product->get_price_html('%1$s%2$s');
+			?>
+		</div>
+	<?php
+	}
+	// Удаляем вывод артикула и статуса наличия товара после кнопки добавить в корзину
+	remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40);
+
+	// Вывод кастомного элемента "Поделиться"
+	function wayup_share_custom()
+	{
+	?>
+		<div class="share">
+			<p class="share__title">
+				Поделиться:
+			</p>
+			<ul class="social">
+				<li class="social__item">
+					<span>Vk</span>
+					<a data-social="vkontakte" onclick="window.open(this.href, 'Share on VK', 'width=600,height=300'); return false" class="social__icon social__icon_vk" href="<?php echo wayup_get_share('vk', get_the_permalink(), get_the_title()); ?>">
+						<svg width="21" height="18">
+							<use xlink:href="#vk" />
+						</svg>
+					</a>
+				</li>
+				<li class="social__item">
+					<span>Fb</span>
+					<a data-social="facebook" onclick="window.open(this.href, 'Share on Facebook', 'width=600,height=300'); return false" class="social__icon social__icon_fb" href="<?php echo wayup_get_share('fb', get_the_permalink(), get_the_title()); ?>">
+						<svg width="14" height="17">
+							<use xlink:href="#facebook" />
+						</svg>
+					</a>
+				</li>
+				<li class="social__item">
+					<span>Tw</span>
+					<a data-social="twitter" onclick="window.open(this.href, 'Share on Twitter', 'width=600,height=300'); return false" class="social__icon social__icon_tw" href="<?php echo wayup_get_share('twi', get_the_permalink(), get_the_title()); ?>">
+						<svg width="18" height="15">
+							<use xlink:href="#twitter" />
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</div>
+<?php
+	}
+
+	add_action('woocommerce_share', 'wayup_share_custom', 5);
 }
