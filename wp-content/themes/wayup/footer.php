@@ -132,11 +132,11 @@ global $wayup_options;
 			<?php if (!empty($wayup_options['footer_subscribe_title'])) { ?>
 				<p class="subscribe__title"><?php esc_html_e($wayup_options['footer_subscribe_title'], 'wayup'); ?></p>
 			<?php } ?>
-			<?php //if (!empty($wayup_options['footer_subscribe_shortcode'])) { 
+			<?php //if (!empty($wayup_options['footer_subscribe_shortcode'])) {
 			?>
-			<!-- <p class="subscribe__form"><?php //do_shortcode($wayup_options['footer_subscribe_shortcode'], 'wayup'); 
+			<!-- <p class="subscribe__form"><?php //do_shortcode($wayup_options['footer_subscribe_shortcode'], 'wayup');
 																			?></p> -->
-			<?php //} 
+			<?php //}
 			?>
 			<form action="#" class="subscribe__form" id="popupSubscribe">
 				<input type="text" name="email" class="subscribe__input" placeholder="Ваш email">
@@ -177,6 +177,11 @@ global $wayup_options;
 </footer><!-- End footer -->
 
 <?php wp_footer(); ?>
+
+<!-- MODAL WINDOWS-->
+<?php if (is_singular('product')) {
+	get_template_part('template-parts/order-popup');
+} ?>
 
 </body>
 

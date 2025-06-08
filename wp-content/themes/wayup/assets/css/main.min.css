@@ -5291,7 +5291,8 @@ button {
   align-items: center;
 }
 
-.quantity .plus {
+.quantity .plus,
+.quantity .plus_popup {
   line-height: 25px;
 }
 
@@ -7235,6 +7236,11 @@ a.added_to_cart {
 
 .quantity>input {
   max-width: 36px;
+}
+
+/* Удаление правого пробела между символом валюты и числом в поле "итого" на всплывающем окне */
+.currency-symbol {
+  margin-right: -0.25em;
 }
 
 /* By WebSanta end */

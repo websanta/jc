@@ -398,7 +398,7 @@ Redux::set_section(
 				'type'     => 'editor',
 				'title'    => esc_html__('Footer Info', 'wayup'),
 				'subtitle'    => esc_html__('Info after Social Icons', 'wayup'),
-				'default'  => 'Разработано специально для коучинга WAYUP',
+				'default'  => '',
 				'args'     => array(
 					'wpautop'       => false,
 					'media_buttons' => false,
