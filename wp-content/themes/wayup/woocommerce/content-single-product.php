@@ -45,29 +45,6 @@ if (post_password_required()) {
 	do_action('woocommerce_before_single_product_summary');
 	?>
 
-	<!-- <div class="product__gallery">
-		<div class="product__main-photo">
-			<img class="product__img" src="img/view1.jpg"
-				alt="" data-index="0">
-		</div>
-		<div class="product__slider">
-			<div class="product__item">
-				<img class="product__pic" src="img/view2.jpg" alt="banner">
-			</div>
-			<div class="product__item">
-				<img class="product__pic" src="img/view3.jpg" alt="banner">
-			</div>
-			<div class="product__item">
-				<img class="product__pic" src="img/view4.jpg" alt="banner">
-			</div>
-			<div class="product__item">
-				<img class="product__pic" src="img/view5.jpg" alt="banner">
-			</div>
-			<div class="product__item">
-				<img class="product__pic" src="img/view1.jpg" alt="banner">
-			</div>
-		</div>
-	</div> -->
 	<div class="product__about">
 		<?php
 		/**
