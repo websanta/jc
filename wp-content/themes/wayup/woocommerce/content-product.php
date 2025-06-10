@@ -66,29 +66,4 @@ if (! is_a($product, WC_Product::class) || ! $product->is_visible()) {
 	do_action('woocommerce_after_shop_loop_item');
 	?>
 
-	<!-- One product -->
-	<!-- <div class="products__item sale">
-		<span class="discount">-25%</span>
-		<a href="product-single.html" class="products__img">
-			<img src="img/product1.jpg" alt="product">
-		</a>
-		<div class="products__bottom">
-			<div class="products__detail">
-				<a href="product-single.html" class="products__name">Галстук Valentino</a>
-				<div class="price">
-					<div class="price__old"><span class="currency">$</span>89</div>
-					<div class="price__now"><span class="currency">$</span>67</div>
-				</div>
-				<div class="rate"></div>
-			</div>
-			<div class="products__btn">
-				<form method="get" class="products__form">
-					<input type="hidden" name="id">
-					<button type="submit" value="cart/add" title="Положить в корзину" class="products__but"></button>
-				</form>
-			</div>
-		</div>
-	</div> -->
-	<!-- End one product -->
-
 </div>

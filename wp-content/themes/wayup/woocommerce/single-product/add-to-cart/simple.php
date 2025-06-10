@@ -55,7 +55,7 @@ if ($product->is_in_stock()) : ?>
 		</div>
 
 		<div class="product__btns">
-			<input type="submit" data-submit value="Положить в корзину" class="product__btn btn">
+			<button type="submit" name="add-to-cart" value="<?php echo esc_attr($product->get_id()); ?>" class="product__btn btn">Положить в корзину</button>
 			<a href="#one-click" class="product__btn btn popup-link-1">Купить в один клик</a>
 		</div>
 

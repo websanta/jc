@@ -218,6 +218,12 @@ function aletheme_metaboxes($meta_boxes)
                 'std' => '#fdba4a',
                 'type' => 'text',
             ),
+            array(
+                'name' => 'Фото товара',
+                'desc' => 'Загрузите фото товара',
+                'id'   => $prefix . 'photo_product',
+                'type' => 'file',
+            ),
         )
     );
 

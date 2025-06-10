@@ -73,10 +73,10 @@ if (post_password_required()) {
  * @hooked woocommerce_upsell_display - 15
  * @hooked woocommerce_output_related_products - 20
  */
-// do_action('woocommerce_after_single_product_summary');
+do_action('woocommerce_after_single_product_summary');
 ?>
 
-<div class="tabs">
+<!-- <div class="tabs">
 	<ul class="tabs__caption">
 		<li class="active">Описание</li>
 		<li>Характеристики</li>
@@ -258,6 +258,6 @@ if (post_password_required()) {
 			</form>
 		</div>
 	</div>
-</div>
+</div> -->
 
 <?php do_action('woocommerce_after_single_product'); ?>

@@ -96,7 +96,10 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_rating', 5);
 	remove_action('woocommerce_after_shop_loop_item_title', 'woocommerce_template_loop_price', 10);
 
-	// ----------------Карточка товара---------------
+	// ----------------Страница товара---------------
+
+	// Удаляем flash (статус скидки)
+	remove_action('woocommerce_before_single_product_summary', 'woocommerce_show_product_sale_flash', 10);
 
 	// Вывод артикула и статуса наличия товара
 	function wayup_woo_sku_custom()
@@ -196,4 +199,16 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	}
 
 	add_action('woocommerce_share', 'wayup_share_custom', 5);
+
+	// Удаляем вывод upsells & cross-sells
+	remove_action('woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15);
+	remove_action('woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20);
+
+	// Удаляем вкладку "Детали"
+	add_filter('woocommerce_product_tabs', 'remove_additional_info_tab', 999);
+	function remove_additional_info_tab($tabs)
+	{
+		unset($tabs['additional_information']); // Удаляем вкладку "Детали"
+		return $tabs;
+	}
 }
