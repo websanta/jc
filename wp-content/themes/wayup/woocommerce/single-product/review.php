@@ -26,7 +26,11 @@ if (! defined('ABSPATH')) {
 <div <?php comment_class('clients__box'); ?> id="comment-<?php comment_ID(); ?>">
 	<div class="clients__photo">
 		<div class="clients__img">
-			<?php echo get_avatar(get_the_author_meta('ID'), 225); ?>
+			<?php
+			$comment_id = get_comment_ID();
+			$comment = get_comment($comment_id);
+			$comment_author_id = $comment->user_id;
+			echo get_avatar($comment_author_id, 225); ?>
 		</div>
 	</div>
 	<div class="clients__say">

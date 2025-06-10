@@ -211,4 +211,97 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		unset($tabs['additional_information']); // Удаляем вкладку "Детали"
 		return $tabs;
 	}
+
+	// Добавляем поля "Телефон" и "Ссылка на соцсеть" в форму отзыва
+	add_filter('woocommerce_product_review_comment_form_args', 'wayup_add_custom_review_fields');
+	function wayup_add_custom_review_fields($comment_form)
+	{
+		$additional_fields              = array(
+			'phone' => array(
+				'label'        => esc_html__('Phone', 'wayup'),
+				'type'         => 'tel',
+				'required'     => true,
+			),
+			'social'  => array(
+				'label'        => esc_html__('Social link', 'wayup'),
+				'type'         => 'url',
+				'required'     => false,
+				'placeholder' => 'https://example.com/profile',
+			),
+		);
+
+		foreach ($additional_fields as $key => $field) {
+			$field_html  = '<p class="comment-form-' . esc_attr($key) . '">';
+			$field_html .= '<label for="' . esc_attr($key) . '">' . esc_html($field['label']);
+
+			if ($field['required']) {
+				$field_html .= '&nbsp;<span class="required">*</span>';
+			}
+
+			$field_html .= '</label><input id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" type="' . esc_attr($field['type']) . '" size="30" ' . ($field['required'] ? 'required' : '') . ' /></p>';
+
+			$comment_form['fields'][$key] = $field_html;
+		}
+
+		return $comment_form;
+	}
+
+	/**
+	 * Сохраняем данные из дополнительных полей
+	 */
+	add_action('comment_post', 'wayup_save_custom_review_fields', 10, 1);
+	function wayup_save_custom_review_fields($comment_id)
+	{
+		if (isset($_POST['phone'])) {
+			update_comment_meta($comment_id, 'phone', sanitize_text_field($_POST['phone']));
+		}
+
+		if (isset($_POST['social'])) {
+			update_comment_meta($comment_id, 'social', esc_url_raw($_POST['social']));
+		}
+	}
+
+	/**
+	 * Валидация дополнительных полей
+	 */
+	add_filter('preprocess_comment', 'wayup_validate_custom_review_fields');
+	function wayup_validate_custom_review_fields($commentdata)
+	{
+		if (isset($_POST['phone']) && !preg_match('/^[\d\s\-\+\(\)]{10,20}$/', $_POST['phone'])) {
+			wp_die(__('Ошибка: Пожалуйста, введите корректный номер телефона.'));
+		}
+
+		if (isset($_POST['social']) && !empty($_POST['social']) && !filter_var($_POST['social'], FILTER_VALIDATE_URL)) {
+			wp_die(__('Ошибка: Пожалуйста, введите корректную ссылку.'));
+		}
+
+		return $commentdata;
+	}
+
+	/**
+	 * Показываем сохраненные данные в отзывах
+	 */
+	add_filter('comment_text', 'wayup_display_custom_review_fields', 10, 2);
+	function wayup_display_custom_review_fields($comment_text, $comment)
+	{
+		if ($comment->comment_type === 'review') {
+			$phone = get_comment_meta($comment->comment_ID, 'phone', true);
+			$social = get_comment_meta($comment->comment_ID, 'social', true);
+
+			$extra_fields = '';
+
+			// Показываем эти два доп поля во фронте только для админа
+			if ($phone && current_user_can('manage_options')) {
+				$extra_fields .= '<p class="review-phone"><strong>Телефон:</strong> ' . esc_html($phone) . '</p>';
+			}
+
+			if ($social && current_user_can('manage_options')) {
+				$extra_fields .= '<p class="review-social"><strong>Соцсеть:</strong> <a href="' . esc_url($social) . '" target="_blank" rel="nofollow">' . esc_html($social) . '</a></p>';
+			}
+
+			$comment_text .= $extra_fields;
+		}
+
+		return $comment_text;
+	}
 }
