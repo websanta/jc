@@ -8,15 +8,15 @@ global $product;
 			<p class="click__head">Купить в один клик</p>
 			<p class="click__text">Оставьте свои контакнтые данные и мы свяжемся с вами в ближайшее время для уточнения заказа</p>
 			<div class="log__group">
-				<label>Имя</label>
-				<input type="text" name="name" class="log__input">
+				<label for="popup_oneclick_buy_name">Имя</label>
+				<input id="popup_oneclick_buy_name" type="text" name="name" autocomplete="name" class=" log__input">
 			</div>
 			<div class="log__group">
-				<label>Телефон</label>
-				<input type="tel" name="tel" class="log__input">
+				<label for="popup_oneclick_buy_phone">Телефон</label>
+				<input id="popup_oneclick_buy_phone" type="tel" name="tel" autocomplete="tel" class="log__input">
 			</div>
 			<div class="log__btn">
-				<input id="ordered" type="submit" data-submit value="Отправить" class="btn" />
+				<input id="ordered" type="submit" data-submit value="<?php esc_html_e('Submit', 'wayup') ?>" class="btn" />
 			</div>
 		</div>
 		<div class="click__half">

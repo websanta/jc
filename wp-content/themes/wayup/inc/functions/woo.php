@@ -212,38 +212,87 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		return $tabs;
 	}
 
+	// -------------- Форма отзыва --------------
+
+	// Принудительное удаление элемента <small> перед полями формы отзыва путём output buffering
+	add_action('comment_form_before', 'start_comment_buffer');
+	add_action('comment_form_after', 'end_comment_buffer');
+	function start_comment_buffer()
+	{
+		if (is_product()) { // Проверяем, что это страница товара WooCommerce
+			ob_start();
+		}
+	}
+	function end_comment_buffer()
+	{
+		if (is_product()) { // Проверяем, что это страница товара WooCommerce
+			$output = ob_get_clean();
+			$output = preg_replace('/<small[^>]*>.*?<\/small>/is', '', $output);
+			echo $output;
+		}
+	}
+
+	add_action('wp_enqueue_scripts', 'reload_woocommerce_scripts', 999);
+	function reload_woocommerce_scripts()
+	{
+		if (is_product()) {
+			wp_dequeue_script('wc-single-product');
+			wp_enqueue_script('wc-single-product');
+		}
+	}
+
 	// Добавляем поля "Телефон" и "Ссылка на соцсеть" в форму отзыва
 	add_filter('woocommerce_product_review_comment_form_args', 'wayup_add_custom_review_fields');
 	function wayup_add_custom_review_fields($comment_form)
 	{
-		$additional_fields              = array(
-			'phone' => array(
-				'label'        => esc_html__('Phone', 'wayup'),
-				'type'         => 'tel',
-				'required'     => true,
-			),
-			'social'  => array(
-				'label'        => esc_html__('Social link', 'wayup'),
-				'type'         => 'url',
-				'required'     => false,
-				'placeholder' => 'https://example.com/profile',
-			),
-		);
+		if (is_product()) { // Проверяем, что это страница товара WooCommerce
+			$comment_form['title_reply'] = ''; // Удаляет заголовок "Add a review" перед формой отзыва
+			$comment_form['title_reply_before'] = '';
+			$comment_form['title_reply_after'] = '';
 
-		foreach ($additional_fields as $key => $field) {
-			$field_html  = '<p class="comment-form-' . esc_attr($key) . '">';
-			$field_html .= '<label for="' . esc_attr($key) . '">' . esc_html($field['label']);
+			$additional_fields              = array(
+				'phone' => array(
+					'label'        => esc_html__('Phone', 'wayup'),
+					'type'         => 'tel',
+					'required'     => true,
+				),
+				'social'  => array(
+					'label'        => esc_html__('Social link', 'wayup'),
+					'type'         => 'url',
+					'required'     => false,
+					'placeholder' => 'https://example.com/profile',
+				),
+			);
 
-			if ($field['required']) {
-				$field_html .= '&nbsp;<span class="required">*</span>';
+			foreach ($additional_fields as $key => $field) {
+				if (esc_attr($key) != 'social') {
+					$field_html  = '<div class="log__group comment-form-' . esc_attr($key) . '">';
+				} else {
+					$field_html  = '<div class="log__group log__group_socials comment-form-' . esc_attr($key) . '">';
+				}
+				$field_html .= '<label for="rewiew_field_' . esc_attr($key) . '">' . esc_html($field['label']);
+
+				// if ($field['required']) {
+				// 	$field_html .= '&nbsp;<span class="required">*</span>';
+				// }
+
+				$field_html .= '</label><input id="rewiew_field_' . esc_attr($key) . '" name="' . esc_attr($key) . '" type="' . esc_attr($field['type']) . '" autocomplete="tel" class="log__input" size="30" ' . ($field['required'] ? 'required' : '') . ' /></div>';
+
+				$comment_form['fields'][$key] = $field_html;
 			}
-
-			$field_html .= '</label><input id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" type="' . esc_attr($field['type']) . '" size="30" ' . ($field['required'] ? 'required' : '') . ' /></p>';
-
-			$comment_form['fields'][$key] = $field_html;
 		}
 
 		return $comment_form;
+	}
+
+	// Изменяем кнопку отправки отзыва на свою
+	add_filter('woocommerce_product_review_comment_form_args', 'modify_review_form');
+	function modify_review_form($args)
+	{
+		$args['submit_button'] = '<p class="form-submit wp-block-button log__btn">
+																<input type="submit" id="submit" name="submit" class="submit btn" value="' . esc_attr__('Submit', 'wayup') . '"/>
+															</p>';
+		return $args;
 	}
 
 	/**
@@ -279,29 +328,48 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	}
 
 	/**
+	 * Перемещаем поле комментария и чекбокс на сохранение данных полей для последующих отзывов в конец формы
+	 */
+	add_filter('comment_form_fields', 'move_comment_field_to_bottom_in_review');
+	function move_comment_field_to_bottom_in_review($fields)
+	{
+		if (is_product()) { // Проверяем, что это страница товара WooCommerce
+			$comment_field = $fields['comment'];
+			// $cookies_consent = $fields['cookies'];
+			unset($fields['comment']);
+			unset($fields['cookies']);
+			$fields['comment'] = $comment_field;
+			// $fields['cookies'] = $cookies_consent;
+		}
+		return $fields;
+	}
+
+	/**
 	 * Показываем сохраненные данные в отзывах
 	 */
 	add_filter('comment_text', 'wayup_display_custom_review_fields', 10, 2);
 	function wayup_display_custom_review_fields($comment_text, $comment)
 	{
-		if ($comment->comment_type === 'review') {
-			$phone = get_comment_meta($comment->comment_ID, 'phone', true);
-			$social = get_comment_meta($comment->comment_ID, 'social', true);
+		if (current_user_can('manage_options')) { // Пользователь имеет права администратора
 
-			$extra_fields = '';
+			if ($comment->comment_type === 'review') {
+				$phone = get_comment_meta($comment->comment_ID, 'phone', true);
+				$social = get_comment_meta($comment->comment_ID, 'social', true);
 
-			// Показываем эти два доп поля во фронте только для админа
-			if ($phone && current_user_can('manage_options')) {
-				$extra_fields .= '<p class="review-phone"><strong>Телефон:</strong> ' . esc_html($phone) . '</p>';
+				$extra_fields = '';
+
+				// Показываем эти два доп поля во фронте только для админа
+				if ($phone && current_user_can('manage_options')) {
+					$extra_fields .= '<p class="review-phone"><strong>Телефон:</strong> ' . esc_html($phone) . '</p>';
+				}
+
+				if ($social && current_user_can('manage_options')) {
+					$extra_fields .= '<p class="review-social"><strong>Соцсеть:</strong> <a href="' . esc_url($social) . '" target="_blank" rel="nofollow">' . esc_html($social) . '</a></p>';
+				}
+
+				$comment_text .= $extra_fields;
 			}
-
-			if ($social && current_user_can('manage_options')) {
-				$extra_fields .= '<p class="review-social"><strong>Соцсеть:</strong> <a href="' . esc_url($social) . '" target="_blank" rel="nofollow">' . esc_html($social) . '</a></p>';
-			}
-
-			$comment_text .= $extra_fields;
 		}
-
 		return $comment_text;
 	}
 }

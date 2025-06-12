@@ -139,7 +139,7 @@ global $wayup_options;
 			<?php //}
 			?>
 			<form action="#" class="subscribe__form" id="popupSubscribe">
-				<input type="text" name="email" class="subscribe__input" placeholder="Ваш email">
+				<input type="text" name="email" class="subscribe__input" autocomplete="email" placeholder="Ваш email">
 				<button class="subscribe__btn btn" data-submit>Подписаться</button>
 			</form>
 			<div class="control">

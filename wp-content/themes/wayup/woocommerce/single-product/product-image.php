@@ -40,7 +40,7 @@ $wrapper_classes   = apply_filters(
 );
 ?>
 
-<div class="product__gallery">
+<div class="woocommerce-product-gallery product__gallery">
 	<div class="product__main-photo">
 		<?php
 		if ($post_thumbnail_id) {

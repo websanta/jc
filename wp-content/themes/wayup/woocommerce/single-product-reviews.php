@@ -27,94 +27,40 @@ if (! comments_open()) {
 ?>
 
 <div class="clients">
-	<?php wp_list_comments(apply_filters('woocommerce_product_review_list_args', array('callback' => 'woocommerce_comments'))); ?>
+	<div id="reviews" class="woocommerce-Reviews">
+		<div id="comments">
 
-	<?php if (have_comments()) : ?>
-
-		<?php
-		if (get_comment_pages_count() > 1 && get_option('page_comments')) :
-			echo '<nav class="woocommerce-pagination">';
-			paginate_comments_links(
-				apply_filters(
-					'woocommerce_comment_pagination_args',
-					array(
-						'prev_text' => is_rtl() ? '&rarr;' : '&larr;',
-						'next_text' => is_rtl() ? '&larr;' : '&rarr;',
-						'type'      => 'list',
-					)
-				)
-			);
-			echo '</nav>';
-		endif;
-		?>
-	<?php else : ?>
-		<p class="woocommerce-noreviews"><?php esc_html_e('There are no reviews yet.', 'wayup'); ?></p>
-	<?php endif; ?>
-
-	<form action="#" class="log clients__form review-form" id="popupMessage">
-		<p class="log__title">Оставьте ваш отзыв</p>
-		<div class="log__wrap">
-			<div class="log__group">
-				<label>Имя</label>
-				<input type="text" name="name" class="log__input">
-			</div>
-			<div class="log__group">
-				<label>Email</label>
-				<input type="email" name="email" class="log__input">
-			</div>
-			<div class="log__group">
-				<label>Телефон</label>
-				<input type="tel" name="tel" class="log__input">
-			</div>
-			<div class="log__group log__group_socials">
-				<label>Ссылка на соцсеть</label>
-				<input type="text" name="social" class="log__input">
-			</div>
-			<div class="log__group log__group_textarea">
-				<label>Ваш отзыв</label>
-				<textarea type="text" name="message" class="log__input"></textarea>
-			</div>
-			<p class="log__line"><span>*</span>Поля обязательные для заполнения</p>
-			<div class="log__block">
-				<div class="log__rate rating">
-					<span>Ваша оценка</span>
-					<div class="rating__choice" id="rate-choice">
-						<div class="rating__group">
-							<input type="radio" value="one-star" name="rating">
-							<label></label>
-						</div>
-						<div class="rating__group">
-							<input type="radio" value="two-star" name="rating">
-							<label></label>
-						</div>
-						<div class="rating__group">
-							<input type="radio" value="three-star" name="rating">
-							<label></label>
-						</div>
-						<div class="rating__group">
-							<input type="radio" value="four-star" name="rating">
-							<label></label>
-						</div>
-						<div class="rating__group">
-							<input type="radio" value="five-star" name="rating" checked="checked">
-							<label></label>
-						</div>
-					</div>
-				</div>
-				<div class="log__btn">
-					<input id="send" type="submit" data-submit value="Отправить" class="btn" />
-				</div>
-			</div>
+			<?php if (have_comments()) : ?>
+				<ol class="commentlist">
+					<?php wp_list_comments(apply_filters('woocommerce_product_review_list_args', array('callback' => 'woocommerce_comments'))); ?>
+				</ol>
+				<?php
+				if (get_comment_pages_count() > 1 && get_option('page_comments')) :
+					echo '<nav class="woocommerce-pagination">';
+					paginate_comments_links(
+						apply_filters(
+							'woocommerce_comment_pagination_args',
+							array(
+								'prev_text' => is_rtl() ? '&rarr;' : '&larr;',
+								'next_text' => is_rtl() ? '&larr;' : '&rarr;',
+								'type'      => 'list',
+							)
+						)
+					);
+					echo '</nav>';
+				endif;
+				?>
+			<?php else : ?>
+				<p class="woocommerce-noreviews"><?php esc_html_e('There are no reviews yet.', 'wayup'); ?></p>
+			<?php endif; ?>
 		</div>
 
-	</form>
-</div>
+		<?php if (get_option('woocommerce_review_rating_verification_required') === 'no' || wc_customer_bought_product('', get_current_user_id(), $product->get_id())) : ?>
 
-<div id="reviews" class="woocommerce-Reviews">
+			<form action="<?php echo home_url() ?>/wp-comments-post.php" method="post" class="log clients__form review-form" id="commentform">
 
-	<?php if (get_option('woocommerce_review_rating_verification_required') === 'no' || wc_customer_bought_product('', get_current_user_id(), $product->get_id())) : ?>
-		<div id="review_form_wrapper">
-			<div id="review_form">
+				<p class="log__title"><?php esc_html_e('Leave your review', 'wayup'); ?></p>
+
 				<?php
 				$commenter    = wp_get_current_commenter();
 				$comment_form = array(
@@ -122,10 +68,11 @@ if (! comments_open()) {
 					'title_reply'         => have_comments() ? esc_html__('Add a review', 'wayup') : sprintf(esc_html__('Be the first to review &ldquo;%s&rdquo;', 'wayup'), get_the_title()),
 					/* translators: %s is product title */
 					'title_reply_to'      => esc_html__('Leave a Reply to %s', 'wayup'),
+					'class_container'     => 'comment-respond log__wrap',
 					'title_reply_before'  => '<span id="reply-title" class="comment-reply-title" role="heading" aria-level="3">',
 					'title_reply_after'   => '</span>',
+					'comment_notes_before' => '',
 					'comment_notes_after' => '',
-					'label_submit'        => esc_html__('Submit', 'wayup'),
 					'logged_in_as'        => '',
 					'comment_field'       => '',
 				);
@@ -151,14 +98,9 @@ if (! comments_open()) {
 				$comment_form['fields'] = array();
 
 				foreach ($fields as $key => $field) {
-					$field_html  = '<p class="comment-form-' . esc_attr($key) . '">';
-					$field_html .= '<label for="' . esc_attr($key) . '">' . esc_html($field['label']);
-
-					if ($field['required']) {
-						$field_html .= '&nbsp;<span class="required">*</span>';
-					}
-
-					$field_html .= '</label><input id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" type="' . esc_attr($field['type']) . '" autocomplete="' . esc_attr($field['autocomplete']) . '" value="' . esc_attr($field['value']) . '" size="30" ' . ($field['required'] ? 'required' : '') . ' /></p>';
+					$field_html  = '<div class="log__group comment-form-' . esc_attr($key) . '">';
+					$field_html .= '<label for="rewiew_field_' . esc_attr($key) . '">' . esc_html($field['label']);
+					$field_html .= '</label><input id="rewiew_field_' . esc_attr($key) . '" name="' . esc_attr($key) . '" type="' . esc_attr($field['type']) . '" class="log__input" autocomplete="' . esc_attr($field['autocomplete']) . '" value="' . esc_attr($field['value']) . '" size="30" ' . ($field['required'] ? 'required' : '') . ' /></div>';
 
 					$comment_form['fields'][$key] = $field_html;
 				}
@@ -169,26 +111,50 @@ if (! comments_open()) {
 					$comment_form['must_log_in'] = '<p class="must-log-in">' . sprintf(esc_html__('You must be %1$slogged in%2$s to post a review.', 'wayup'), '<a href="' . esc_url($account_page_url) . '">', '</a>') . '</p>';
 				}
 
-				if (wc_review_ratings_enabled()) {
-					$comment_form['comment_field'] = '<div class="comment-form-rating"><label for="rating" id="comment-form-rating-label">' . esc_html__('Your rating', 'wayup') . (wc_review_ratings_required() ? '&nbsp;<span class="required">*</span>' : '') . '</label><select name="rating" id="rating" required>
-						<option value="">' . esc_html__('Rate&hellip;', 'wayup') . '</option>
-						<option value="5">' . esc_html__('Perfect', 'wayup') . '</option>
-						<option value="4">' . esc_html__('Good', 'wayup') . '</option>
-						<option value="3">' . esc_html__('Average', 'wayup') . '</option>
-						<option value="2">' . esc_html__('Not that bad', 'wayup') . '</option>
-						<option value="1">' . esc_html__('Very poor', 'wayup') . '</option>
-					</select></div>';
-				}
+				$comment_form['comment_field'] = '<div class="comment-form-comment log__group log__group_textarea">
+				<label for="rewiew_field_comment">' . esc_html__('Your review', 'wayup') . '</label>
+				<textarea id="rewiew_field_comment" class="log__input" type="text" name="comment" required></textarea>
+				</div>
+				<p class="log__line"><span>*</span>Поля обязательные для заполнения</p>';
 
-				$comment_form['comment_field'] .= '<p class="comment-form-comment"><label for="comment">' . esc_html__('Your review', 'wayup') . '&nbsp;<span class="required">*</span></label><textarea id="comment" name="comment" cols="45" rows="8" required></textarea></p>';
+				if (wc_review_ratings_enabled()) {
+					$comment_form['comment_field'] .= '
+						<div class="log__rate rating">
+							<span>' . esc_html__('Choose product rating', 'wayup') . '</span>
+							<div class="rating__choice" id="rate-choice" required>
+								<div class="rating__group">
+									<input type="radio" value="1" name="rating">
+									<label></label>
+								</div>
+								<div class="rating__group">
+									<input type="radio" value="2" name="rating">
+									<label></label>
+								</div>
+								<div class="rating__group">
+									<input type="radio" value="3" name="rating">
+									<label></label>
+								</div>
+								<div class="rating__group">
+									<input type="radio" value="4" name="rating">
+									<label></label>
+								</div>
+								<div class="rating__group">
+									<input type="radio" value="5" name="rating" checked="checked">
+									<label></label>
+								</div>
+							</div>
+						</div>
+						';
+				}
 
 				comment_form(apply_filters('woocommerce_product_review_comment_form_args', $comment_form));
 				?>
-			</div>
-		</div>
-	<?php else : ?>
-		<p class="woocommerce-verification-required"><?php esc_html_e('Only logged in customers who have purchased this product may leave a review.', 'woocommerce'); ?></p>
-	<?php endif; ?>
+			</form>
 
-	<div class="clear"></div>
+		<?php else : ?>
+			<!-- Уведомление вместо формы отзыва, если для отзыва необходимо купить товар -->
+			<p class="woocommerce-verification-required"><?php esc_html_e('Only logged in customers who have purchased this product may leave a review.', 'woocommerce'); ?></p>
+		<?php endif; ?>
+
+	</div>
 </div>
