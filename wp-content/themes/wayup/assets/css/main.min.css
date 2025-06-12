@@ -2490,7 +2490,7 @@ button {
 .log__input {
   display: block;
   width: 100%;
-  max-width: 460px;
+  /* max-width: 460px; */
   height: 48px;
   border: 1px solid #c3c3c3;
   border-radius: 3px;
@@ -6141,6 +6141,7 @@ button {
 }
 
 .pay .log__input[name="message"],
+.log__input[name="message"],
 .log__input[name="comment"] {
   min-height: 147px;
   padding: 20px 40px 20px 18px;
