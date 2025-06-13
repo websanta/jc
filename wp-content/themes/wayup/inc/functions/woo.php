@@ -373,3 +373,15 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		return $comment_text;
 	}
 }
+
+// ----------------Страница корзины---------------
+
+// Добавляем кнопки увеличения и уменьшения количества товара
+add_filter('woocommerce_cart_item_quantity', function ($quantity_html, $cart_item_key, $cart_item) {
+	return '<span class="cart__quantity_minus">-</span>' . $quantity_html . '<span class="cart__quantity_plus">+</span>';
+}, 10, 3);
+
+// Убираем уведомления корзины
+add_filter('woocommerce_cart_item_removed_notice_type', '__return_null');
+add_filter('woocommerce_cart_item_restored_notice_type', '__return_null');
+add_filter('woocommerce_cart_updated_notice_type', '__return_null');

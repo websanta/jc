@@ -5904,6 +5904,8 @@ button {
 }
 
 .cart__action {
+  display: flex;
+    align-items: center;
   position: absolute;
   right: 0;
   top: 0;
@@ -5917,6 +5919,9 @@ button {
 }
 
 .cart__del {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   border-radius: 50%;
   width: 21px;
   height: 21px;
@@ -7303,7 +7308,6 @@ a.added_to_cart {
 
 .woocommerce .star-rating span::before {
   color: #ffcc00;
-  letter-spacing: 1px;
 }
 
 .woocommerce .star-rating {

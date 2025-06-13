@@ -97,7 +97,7 @@
 				<?php } ?>
 			</ul>
 			<div class="heading__block">
-				<a href="cart.html" class="heading__bag">
+				<a href="<?php echo home_url(); ?>/cart/" class="heading__bag">
 					<svg width="17" height="20">
 						<use xlink:href="#bag" />
 					</svg>
