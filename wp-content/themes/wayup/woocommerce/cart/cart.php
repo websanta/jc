@@ -64,18 +64,23 @@ do_action('woocommerce_before_cart'); ?>
 							<a href="#" class="cart__product">Apple Watch Series 2 42mm Gold Aluminum Case with Toasted Coffe/Caramel Woven Nylon (MNPP2)</a>
 						</div>
 					</div>
+
 					<div class="cart__block cart__block_second">
-						<div class="price">
-							<div class="price__old"><span class="currency">$</span>303</div>
-							<div class="price__now"><span class="currency">$</span>154</div>
+
+						<!-- Цена -->
+						<div class="product-price price">
+							<!-- <div class="price__old"><span class="currency">$</span>303</div>
+							<div class="price__now"><span class="currency">$</span>154</div> -->
+							<?php
+							add_filter('woocommerce_price_format', function () {
+								return '%1$s%2$s';
+							});
+							echo apply_filters('woocommerce_cart_item_price', WC()->cart->get_product_price($_product), $cart_item, $cart_item_key); // PHPCS: XSS ok.
+							?>
 						</div>
 
 						<!-- Количество товара -->
 						<div class="product-quantity quantity">
-							<!-- <span class="minus" title="Не, лучше поменьше">-</span>
-							<input type="text" step="1" min="1" name="quantity" value="1" size="4" title="Сколько вешать в граммах" pattern="[0-9]*" />
-							<span class="plus" title="Да-да, побольше!">+</span> -->
-							<!-- <span class="cart__quantity_minus" title="Не, лучше поменьше">-</span> -->
 							<?php
 							if ($_product->is_sold_individually()) {
 								$min_quantity = 1;
@@ -99,7 +104,6 @@ do_action('woocommerce_before_cart'); ?>
 
 							echo apply_filters('woocommerce_cart_item_quantity', $product_quantity, $cart_item_key, $cart_item); // PHPCS: XSS ok.
 							?>
-							<!-- <span class="cart__quantity_plus" title="Да-да, побольше!">+</span> -->
 						</div>
 
 						<!-- Подытог стоимости по данному товару с учётом количества -->
@@ -112,7 +116,7 @@ do_action('woocommerce_before_cart'); ?>
 						<!-- Кнопка удаления товара из корзины -->
 						<div class="product-remove cart__action">
 							<?php
-							echo apply_filters( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							echo apply_filters(
 								'woocommerce_cart_item_remove_link',
 								sprintf(
 									'<a href="%s" class="remove cart__del" aria-label="%s" data-product_id="%s" data-product_sku="%s">✖</a>',

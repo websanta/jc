@@ -5963,13 +5963,13 @@ button {
   padding: 0 5px;
 }
 
-.cart .price__now,
+.cart .product-price>.woocommerce-Price-amount,
 .cart ins {
   font-size: 18px;
   font-weight: 600;
+  text-decoration: none;
 }
 
-.cart .price__old,
 .cart del {
   text-decoration: line-through;
 }
@@ -7262,19 +7262,49 @@ a.added_to_cart {
 
 /* ------------------- Страница товара ------------------- */
 
-.star-rating::before {
-  display: none;
+.svg-stars {
+  display: inline-flex;
+  align-items: center;
 }
 
-.woocommerce .woocommerce-product-rating .star-rating {
-  margin-top: 14px;
-  letter-spacing: 2px;
+.market .svg-stars {
+  margin-left: 10px;
 }
 
-.woocommerce-product-rating .star-rating span::before {
-  color: #ffcc00;
-  font-size: 14px;
+.woocommerce-product-rating .svg-stars {
+  margin-top: 10px;
 }
+
+.star {
+  width: 18px;
+  height: 18px;
+  fill: #ccc;
+  /* пустая */
+  position: relative;
+}
+
+.star.filled {
+  fill: #ffcc00;
+}
+
+.star.half {
+  fill: #ccc;
+}
+
+.star.half::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #ffcc00;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  -webkit-mask: url('#star-icon') no-repeat center / contain;
+  mask: url('#star-icon') no-repeat center / contain;
+  pointer-events: none;
+}
+
 
 .product__price ins {
   text-decoration: none;

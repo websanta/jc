@@ -12,6 +12,8 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		get_sidebar('woocommerce');
 	});
 
+	// Удаляем дефолтные стили WooCommerce
+	add_filter('woocommerce_enqueue_styles', '__return_empty_array');
 	// Удаление вывода обёртки WooCommerce
 	remove_action('woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10);
 	// Удаление хлебных крошек WooCommerce
@@ -139,6 +141,49 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	}
 	add_action('woocommerce_single_product_summary', 'wayup_template_single_title', 5);
 	add_action('woocommerce_single_product_summary', 'wayup_template_single_excerpt', 6);
+
+	// Заменяем вывод звёздочек рейтинга на свой с SVG
+	add_filter('woocommerce_product_get_rating_html', 'custom_svg_star_rating_output', 10, 2);
+	function custom_svg_star_rating_output($html, $rating)
+	{
+		if ($rating <= 0) {
+			return ''; // если нет рейтинга, ничего не выводим
+		}
+
+		$full_stars  = floor($rating);
+		$half_star   = ($rating - $full_stars) >= 0.5 ? 1 : 0;
+		$empty_stars = 5 - $full_stars - $half_star;
+
+		ob_start();
+	?>
+		<div class="svg-stars" title="<?php echo esc_attr(sprintf(__('Rated %s out of 5', 'woocommerce'), $rating)); ?>">
+			<?php
+			// Вставка полной звезды
+			for ($i = 0; $i < $full_stars; $i++) {
+				echo '<svg class="star filled" viewBox="0 0 24 24"><use href="#star-icon" /></svg>';
+			}
+
+			// Вставка половинки
+			if ($half_star) {
+				echo '<svg class="star half" viewBox="0 0 24 24"><use href="#star-icon" /></svg>';
+			}
+
+			// Пустые звёзды
+			for ($i = 0; $i < $empty_stars; $i++) {
+				echo '<svg class="star empty" viewBox="0 0 24 24"><use href="#star-icon" /></svg>';
+			}
+			?>
+			<!-- Иконка звезды — можно вынести в отдельный файл и подключать как спрайт -->
+			<svg style="display:none;">
+				<symbol id="star-icon" viewBox="0 0 24 24">
+					<path d="M12 2l2.9 6.9L22 10l-5 4.9 1.2 7.1L12 18l-6.2 4 1.2-7.1L2 10l7.1-1.1L12 2z" />
+				</symbol>
+			</svg>
+		</div>
+	<?php
+
+		return ob_get_clean();
+	}
 
 	// Заменяем вывод цены на свой
 	remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_price', 10);
@@ -385,3 +430,18 @@ add_filter('woocommerce_cart_item_quantity', function ($quantity_html, $cart_ite
 add_filter('woocommerce_cart_item_removed_notice_type', '__return_null');
 add_filter('woocommerce_cart_item_restored_notice_type', '__return_null');
 add_filter('woocommerce_cart_updated_notice_type', '__return_null');
+
+// Заменяю вывод цены в корзине, чтобы выводилась и цена со скидкой, а не только price__now
+add_filter('woocommerce_cart_item_price', 'wayup_show_original_price_in_cart', 10, 3);
+function wayup_show_original_price_in_cart($price_html, $cart_item)
+{
+	$product = $cart_item['data'];
+
+	if ($product->is_on_sale()) {
+		$regular_price = wc_price($product->get_regular_price());
+		$sale_price = wc_price($product->get_sale_price());
+		$price_html = '<del class="price__old">' . $regular_price . '</del>&nbsp;&nbsp;<ins class="price__now">' . $sale_price . '</ins>';
+	}
+
+	return $price_html;
+}
