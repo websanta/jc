@@ -7295,7 +7295,8 @@ a.added_to_cart {
   margin-top: 10px;
 }
 
-.star {
+.star,
+.star.base {
   width: 18px;
   height: 18px;
   fill: #ccc;
@@ -7307,24 +7308,23 @@ a.added_to_cart {
   fill: #ffcc00;
 }
 
-.star.half {
-  fill: #ccc;
+.star-container {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
 }
 
-.star.half::before {
-  content: '';
+.star.fill {
+  fill: #ffcc00;
+  /* Цвет заполнения */
   position: absolute;
-  left: 0;
   top: 0;
-  width: 50%;
-  height: 100%;
-  background: #ffcc00;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  -webkit-mask: url('#star-icon') no-repeat center / contain;
-  mask: url('#star-icon') no-repeat center / contain;
+  left: 0;
+  overflow: hidden;
+  clip-path: inset(0 50% 0 0);
   pointer-events: none;
 }
-
 
 .product__price ins {
   text-decoration: none;
