@@ -7373,6 +7373,45 @@ a.added_to_cart {
   margin-left: 10px;
 }
 
+/* Перемещение уведомления о применении купона под input */
+.coupon {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.coupon input {
+  grid-column: 1 / 2;
+}
+
+.coupon button {
+  grid-column: 2 / 3;
+}
+
+.coupon-error-notice {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* Скрываем кнопку обновления корзины */
+.bnt_woo {
+  display: none;
+}
+
+/* .coupon_totals__wrapper {
+  display: grid;
+  grid-template-columns: auto 1fr;
+} */
+
+.cart-collaterals {
+  display: flex;
+  justify-content: end;
+  margin-top: 34px;
+}
+
+.result__title {
+  font-weight: normal;
+}
+
 /*------------------------------------------------------ By WebSanta end ------------------------------------------------------*/
 
 @media screen and (min-width: 480px) {

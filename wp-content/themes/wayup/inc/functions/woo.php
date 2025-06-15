@@ -196,7 +196,6 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 					<svg class="star base" viewBox="0 0 24 24"><use href="#star-icon" /></svg>
 					<svg class="star fill" viewBox="0 0 24 24"><use href="#star-icon" /></svg>
 				</span>';
-				// echo '<svg class="star half" viewBox="0 0 24 24"><use href="#star-icon" /></svg>';
 			}
 
 			// Пустые звёзды
