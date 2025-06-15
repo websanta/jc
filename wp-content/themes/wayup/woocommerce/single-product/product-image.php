@@ -43,6 +43,7 @@ $wrapper_classes   = apply_filters(
 <div class="woocommerce-product-gallery product__gallery">
 	<div class="product__main-photo">
 		<?php
+		do_action('wayup_before_single_product_img', $product);
 		if ($post_thumbnail_id) {
 			$html = '<img src="' . wp_get_attachment_url($post_thumbnail_id) . '" alt="' . esc_attr(get_post_field('post_title', $post_thumbnail_id)) . '" class="product__img" />';
 		} else {

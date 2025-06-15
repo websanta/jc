@@ -11,8 +11,6 @@ get_header();
 
 		<?php
 		wc_get_template('cart/cart.php');
-		// while (have_posts()) : the_post();
-		// endwhile; // End of the loop.
 		?>
 
 	</div>

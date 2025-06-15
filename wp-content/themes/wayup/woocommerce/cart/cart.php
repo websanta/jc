@@ -55,22 +55,72 @@ do_action('woocommerce_before_cart'); ?>
 				<div class="woocommerce-cart-form__cart-item <?php echo esc_attr(apply_filters('woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key)); ?> cart__row">
 
 					<div class="cart__block cart__block_first">
-						<a href="#" class="cart__image">
-							<img src="img/cart1.jpg" alt="">
-						</a>
-						<div class="cart__desc sale">
-							<span class="discount">-45%</span>
-							<div class="rate"></div>
-							<a href="#" class="cart__product">Apple Watch Series 2 42mm Gold Aluminum Case with Toasted Coffe/Caramel Woven Nylon (MNPP2)</a>
+
+						<!-- Миниатюра товара -->
+						<div class="product-thumbnail">
+							<?php
+							/**
+							 * Filter the product thumbnail displayed in the WooCommerce cart.
+							 *
+							 * This filter allows developers to customize the HTML output of the product
+							 * thumbnail. It passes the product image along with cart item data
+							 * for potential modifications before being displayed in the cart.
+							 *
+							 * @param string $thumbnail     The HTML for the product image.
+							 * @param array  $cart_item     The cart item data.
+							 * @param string $cart_item_key Unique key for the cart item.
+							 *
+							 * @since 2.1.0
+							 */
+							$thumbnail = apply_filters('woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key);
+
+							if (! $product_permalink) {
+								echo $thumbnail; // PHPCS: XSS ok.
+							} else {
+								printf('<a href="%s" class="cart__image">%s</a>', esc_url($product_permalink), $thumbnail); // PHPCS: XSS ok.
+							}
+							?>
 						</div>
+
+						<!-- Описание товара -->
+						<div class="product-name cart__desc" data-title="<?php esc_attr_e('Product', 'woocommerce'); ?>">
+							<?php
+
+							do_action('woocommerce_before_cart_item_name', $cart_item, $cart_item_key);
+
+							if (! $product_permalink) {
+								echo wp_kses_post($product_name . '&nbsp;');
+							} else {
+								/**
+								 * This filter is documented above.
+								 *
+								 * @since 2.1.0
+								 */
+								echo wp_kses_post(apply_filters('woocommerce_cart_item_name', sprintf('<a href="%s" class="cart__product">%s</a>', esc_url($product_permalink), $_product->get_name()), $cart_item, $cart_item_key));
+							}
+
+							do_action('woocommerce_after_cart_item_name', $cart_item, $cart_item_key);
+
+							// Meta data.
+							echo wc_get_formatted_cart_item_data($cart_item); // PHPCS: XSS ok.
+
+							// Backorder notification.
+							if ($_product->backorders_require_notification() && $_product->is_on_backorder($cart_item['quantity'])) {
+								echo wp_kses_post(apply_filters('woocommerce_cart_item_backorder_notification', '<p class="backorder_notification">' . esc_html__('Available on backorder', 'woocommerce') . '</p>', $product_id));
+							}
+							?>
+						</div>
+						<!-- <div class="cart__desc sale">
+						<span class="discount">-45%</span>
+						<div class="rate"></div>
+						<a href="#" class="cart__product">Apple Watch Series 2 42mm Gold Aluminum Case with Toasted Coffe/Caramel Woven Nylon (MNPP2)</a>
+					</div> -->
 					</div>
 
 					<div class="cart__block cart__block_second">
 
 						<!-- Цена -->
 						<div class="product-price price">
-							<!-- <div class="price__old"><span class="currency">$</span>303</div>
-							<div class="price__now"><span class="currency">$</span>154</div> -->
 							<?php
 							add_filter('woocommerce_price_format', function () {
 								return '%1$s%2$s';
@@ -133,30 +183,6 @@ do_action('woocommerce_before_cart'); ?>
 
 					</div>
 
-					<!-- <td class="product-thumbnail"> -->
-					<?php
-					/**
-					 * Filter the product thumbnail displayed in the WooCommerce cart.
-					 *
-					 * This filter allows developers to customize the HTML output of the product
-					 * thumbnail. It passes the product image along with cart item data
-					 * for potential modifications before being displayed in the cart.
-					 *
-					 * @param string $thumbnail     The HTML for the product image.
-					 * @param array  $cart_item     The cart item data.
-					 * @param string $cart_item_key Unique key for the cart item.
-					 *
-					 * @since 2.1.0
-					 */
-					// $thumbnail = apply_filters('woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key);
-
-					// if (! $product_permalink) {
-					// 	echo $thumbnail; // PHPCS: XSS ok.
-					// } else {
-					// 	printf('<a href="%s">%s</a>', esc_url($product_permalink), $thumbnail); // PHPCS: XSS ok.
-					// }
-					?>
-					<!-- </td> -->
 
 					<!-- <td class="product-name" data-title="<?php // esc_attr_e('Product', 'woocommerce');
 																										?>"> -->
@@ -184,46 +210,6 @@ do_action('woocommerce_before_cart'); ?>
 					?>
 					<!-- </td> -->
 
-					<!-- <td class="product-price" data-title="<?php //esc_attr_e('Price', 'woocommerce');
-																											?>"> -->
-					<?php
-					// echo apply_filters('woocommerce_cart_item_price', WC()->cart->get_product_price($_product), $cart_item, $cart_item_key); // PHPCS: XSS ok.
-					?>
-					<!-- </td> -->
-
-					<!-- <td class="product-quantity" data-title="<?php //esc_attr_e('Quantity', 'woocommerce');
-																												?>"> -->
-					<?php
-					// if ($_product->is_sold_individually()) {
-					// 	$min_quantity = 1;
-					// 	$max_quantity = 1;
-					// } else {
-					// 	$min_quantity = 0;
-					// 	$max_quantity = $_product->get_max_purchase_quantity();
-					// }
-
-					// $product_quantity = woocommerce_quantity_input(
-					// 	array(
-					// 		'input_name'   => "cart[{$cart_item_key}][qty]",
-					// 		'input_value'  => $cart_item['quantity'],
-					// 		'max_value'    => $max_quantity,
-					// 		'min_value'    => $min_quantity,
-					// 		'product_name' => $product_name,
-					// 	),
-					// 	$_product,
-					// 	false
-					// );
-
-					// echo apply_filters('woocommerce_cart_item_quantity', $product_quantity, $cart_item_key, $cart_item); // PHPCS: XSS ok.
-					?>
-					<!-- </td> -->
-
-					<!-- <td class="product-subtotal" data-title="<?php // esc_attr_e('Subtotal', 'woocommerce');
-																												?>"> -->
-					<?php
-					// echo apply_filters('woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal($_product, $cart_item['quantity']), $cart_item, $cart_item_key); // PHPCS: XSS ok.
-					?>
-					<!-- </td> -->
 				</div>
 		<?php
 			}

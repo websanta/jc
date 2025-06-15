@@ -74,7 +74,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	}
 
 	// Вывод плашки статуса в карточке товара (метабокс) "NEW"
-	function wayup_show_status()
+	function wayup_get_status()
 	{
 		global $product;
 		if (get_post_meta(get_the_ID(), 'wayup_status_button_text', true)) {
@@ -83,10 +83,18 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 				$style = 'style="background:' . get_post_meta(get_the_ID(), 'wayup_status_button_color', true) . ';"';
 			}
 			if ($product->is_on_sale()) {
-				$style = 'style="background:' . get_post_meta(get_the_ID(), 'wayup_status_button_color', true) . '; left: 80px;"';
+				if (is_shop()) {
+					$style = 'style="background:' . get_post_meta(get_the_ID(), 'wayup_status_button_color', true) . '; left: 80px;"';
+				} elseif (is_singular()) {
+					$style = 'style="background:' . get_post_meta(get_the_ID(), 'wayup_status_button_color', true) . '; margin-left: 5px;"';
+				}
 			}
-			echo '<span class="new-item" ' . $style . '>' . get_post_meta(get_the_ID(), 'wayup_status_button_text', true) . '</span>';
+			return '<span class="new-item" ' . $style . '>' . get_post_meta(get_the_ID(), 'wayup_status_button_text', true) . '</span>';
 		}
+	}
+	function wayup_show_status()
+	{
+		echo wayup_get_status();
 	}
 	add_action('woocommerce_before_shop_loop_item_title', 'wayup_show_status', 9);
 
@@ -102,6 +110,25 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 
 	// Удаляем flash (статус скидки)
 	remove_action('woocommerce_before_single_product_summary', 'woocommerce_show_product_sale_flash', 10);
+
+	function wayup_show_discount_in_single($product)
+	{
+		if ($product->is_on_sale()) :
+			$regular_price = (float) $product->get_regular_price(); // Regular price
+			$sale_price = (float) $product->get_price(); // Active price (the "Sale price" when on-sale)
+			$saving_percentage = round(100 - ($sale_price / $regular_price * 100), 0) . '%';
+
+			return '<div class="discount">' . '-&thinsp;' . $saving_percentage . '</div>';
+		endif;
+	}
+	function wayup_show_status_discount($product)
+	{
+		echo '<div class="before_single_product_img">' .
+			wayup_show_discount_in_single($product) .
+			wayup_get_status()
+			. '</div>';
+	}
+	add_action('wayup_before_single_product_img', 'wayup_show_status_discount', 10, 2);
 
 	// Вывод артикула и статуса наличия товара
 	function wayup_woo_sku_custom()
@@ -317,10 +344,6 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 				}
 				$field_html .= '<label for="rewiew_field_' . esc_attr($key) . '">' . esc_html($field['label']);
 
-				// if ($field['required']) {
-				// 	$field_html .= '&nbsp;<span class="required">*</span>';
-				// }
-
 				$field_html .= '</label><input id="rewiew_field_' . esc_attr($key) . '" name="' . esc_attr($key) . '" type="' . esc_attr($field['type']) . '" autocomplete="tel" class="log__input" size="30" ' . ($field['required'] ? 'required' : '') . ' /></div>';
 
 				$comment_form['fields'][$key] = $field_html;
@@ -421,8 +444,53 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 
 // ----------------Страница корзины---------------
 
+// Добавляем вывод уведомления о скидке
+function wayup_show_discount_in_cart($cart_item)
+{
+	if ($cart_item['data']->is_on_sale()) :
+		$regular_price = (float) $cart_item['data']->get_regular_price(); // Regular price
+		$sale_price = (float) $cart_item['data']->get_price(); // Active price (the "Sale price" when on-sale)
+		$saving_percentage = round(100 - ($sale_price / $regular_price * 100), 0) . '%';
+
+		return '<div class="discount">' . '-&thinsp;' . $saving_percentage . '</div>';
+	endif;
+}
+
+// Добавляем вывод статуса (HOT, TOP)
+function wayup_show_status_in_cart($cart_item)
+{
+	$status = get_post_meta($cart_item['product_id'], 'wayup_status_button_text', true);
+	if ($status) {
+		$style = '';
+		$color = get_post_meta($cart_item['product_id'], 'wayup_status_button_color', true);
+		if ($color) {
+			$style = 'style="background:' . $color . ';"';
+		}
+		if ($cart_item['data']->is_on_sale()) {
+			$style = 'style="background:' . $color . '; margin-left: 5px;"';
+		}
+		return '<div class="new-item" ' . $style . '>' . $status . '</div>';
+	}
+}
+
+// Добавляем вывод рейтинга перед названием товара
+function wayup_show_rating_in_cart($cart_item)
+{
+	$product = $cart_item['data'];
+
+	if (! is_object($product)) return;
+
+	return wc_get_rating_html($product->get_average_rating(), $product->get_rating_count());
+}
+
+function wayup_show_before_cart_item_name($cart_item)
+{
+	echo '<div class="before_cart_item_name">' . wayup_show_discount_in_cart($cart_item) . wayup_show_status_in_cart($cart_item) . wayup_show_rating_in_cart($cart_item) . '</div>';
+}
+add_action('woocommerce_before_cart_item_name', 'wayup_show_before_cart_item_name', 10, 2);
+
 // Добавляем кнопки увеличения и уменьшения количества товара
-add_filter('woocommerce_cart_item_quantity', function ($quantity_html, $cart_item_key, $cart_item) {
+add_filter('woocommerce_cart_item_quantity', function ($quantity_html) {
 	return '<span class="cart__quantity_minus">-</span>' . $quantity_html . '<span class="cart__quantity_plus">+</span>';
 }, 10, 3);
 

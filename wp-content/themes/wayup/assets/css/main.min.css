@@ -5989,14 +5989,27 @@ button {
   width: 75px;
 }
 
+.single .discount,
 .cart .discount {
-  display: none;
+  display: inline-block;
   width: 55px;
   height: 28px;
   color: #fff;
   background-color: #ff4a5d;
   background-image: -webkit-linear-gradient(left, #fd5163 0%, #fe384d 100%);
   background-image: linear-gradient(to right, #fd5163 0%, #fe384d 100%);
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 13px;
+  text-align: center;
+  line-height: 28px;
+}
+
+.single .new-item,
+.cart .new-item {
+  width: 55px;
+  height: 28px;
+  color: #fff;
   border-radius: 2px;
   font-weight: 600;
   font-size: 13px;
@@ -7262,6 +7275,13 @@ a.added_to_cart {
 
 /* ------------------- Страница товара ------------------- */
 
+.before_single_product_img {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+}
+
 .svg-stars {
   display: inline-flex;
   align-items: center;
@@ -7342,6 +7362,15 @@ a.added_to_cart {
 
 .woocommerce .star-rating {
   float: left;
+}
+
+/* ------------------- Страница корзины ------------------- */
+.before_cart_item_name {
+  display: flex;
+}
+
+.cart .svg-stars {
+  margin-left: 10px;
 }
 
 /*------------------------------------------------------ By WebSanta end ------------------------------------------------------*/
