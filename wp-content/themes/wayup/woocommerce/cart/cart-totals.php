@@ -23,7 +23,7 @@ defined('ABSPATH') || exit;
 
 	<?php do_action('woocommerce_before_cart_totals'); ?>
 
-	<h2 class="result__title"><?php esc_html_e('Total', 'wayup'); ?></h2>
+	<h2 class="result__title"><?php esc_html_e('Totals', 'wayup'); ?></h2>
 
 	<table cellspacing="0" class="shop_table shop_table_responsive">
 
