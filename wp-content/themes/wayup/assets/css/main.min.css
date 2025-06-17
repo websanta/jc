@@ -7397,11 +7397,6 @@ a.added_to_cart {
   display: none;
 }
 
-/* .coupon_totals__wrapper {
-  display: grid;
-  grid-template-columns: auto 1fr;
-} */
-
 .cart-collaterals {
   display: flex;
   justify-content: end;
