@@ -532,7 +532,7 @@ function wayup_restore_billing_company_field($fields)
 	return $fields;
 }
 
-// Убираем поле "Адрес 2" в форму оформления заказа
+// Убираем поле "Адрес 2" в форме оформления заказа
 add_filter('woocommerce_checkout_fields', 'remove_billing_address_2_field');
 function remove_billing_address_2_field($fields)
 {
@@ -578,11 +578,17 @@ function wayup_change_checkout_inscriptions($inscription_text)
 }
 
 // Делаем поле "Телефон" обязательным
-add_filter('woocommerce_checkout_fields', 'make_phone_field_required');
-function make_phone_field_required($fields)
+add_filter('woocommerce_checkout_fields', 'wayup_make_phone_field_required');
+function wayup_make_phone_field_required($fields)
 {
 	$fields['billing']['billing_phone']['required'] = true;
 	return $fields;
 }
 
 remove_action('woocommerce_checkout_terms_and_conditions', 'wc_checkout_privacy_policy_text', 20);
+
+add_filter('woocommerce_checkout_after_customer_details', 'wayup_add_field_required_notification');
+function wayup_add_field_required_notification()
+{
+	echo '<p class="log__line"><span>*</span>Поля обязательные для заполнения</p>';
+}

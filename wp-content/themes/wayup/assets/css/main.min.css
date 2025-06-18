@@ -2450,7 +2450,6 @@ button {
 .col2-set {
   position: relative;
   padding-top: 5px;
-  margin-bottom: 40px;
   /* Remember pass and insight*/
 }
 
@@ -6415,7 +6414,7 @@ button {
 .table__value.name {
   font-family: 'bitter', serif;
   font-size: 14px;
-  max-width: 454px;
+  /* max-width: 454px; */
   padding-right: 20px;
   position: relative;
 }
@@ -7428,7 +7427,7 @@ a.added_to_cart {
 /* ------------------- Страница оформления заказа ------------------- */
 
 /* Убираем уведомление о вводе купона */
-.pay .woocommerce-info {
+.pay .woocommerce-form-coupon-toggle {
   display: none;
 }
 
@@ -7464,6 +7463,59 @@ a.added_to_cart {
 .select2-container--default .select2-selection--single .select2-selection__arrow {
   width: 30px;
   height: 36px;
+}
+
+#order_comments_field {
+  margin-bottom: 20px;
+}
+/* Уведомление об обязательных полях */
+.checkout .log__line {
+  margin-bottom: 40px;
+}
+
+/* Стилизация таблицы заказа */
+#order_review_heading {
+  padding: 3px 15px 6px 25px;
+}
+
+.table__head {
+  border: 1px solid #e3e3e3;
+  padding: 6px 25px;
+}
+
+.woocommerce-checkout-review-order-table .product-name,
+.cart-subtotal th,
+.cart-discount th,
+.fee th,
+.tax-rate th,
+.tax-total th,
+.order-total th {
+  border: 1px solid #e3e3e3;
+  display: table-cell;
+  width: 75%;
+  padding: 6px 25px;
+}
+
+.woocommerce-checkout-review-order-table .product-total,
+.cart-subtotal td,
+.cart-discount td,
+.fee td,
+.tax-rate td,
+.tax-total td,
+.order-total td {
+  border: 1px solid #e3e3e3;
+  display: table-cell;
+  width: 25%;
+  padding: 6px 25px;
+}
+
+.cart-subtotal th,
+.cart-subtotal td,
+.order-total th,
+.order-total td .amount {
+  font-family: "proxima", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 /*------------------------------------------------------ By WebSanta end ------------------------------------------------------*/
@@ -9137,6 +9189,15 @@ a.added_to_cart {
 }
 
 @media screen and (max-width: 768px) {
+
+/* By WebSanta start */
+
+.pay .col-1 {
+  margin-right: 0;
+}
+
+/* By WebSanta end */
+
   .navigation .widget_search {
     display: none;
   }
