@@ -2446,14 +2446,16 @@ button {
   fill: #858585;
 }
 
-.log {
+.log,
+.col2-set {
   position: relative;
   padding-top: 5px;
   margin-bottom: 40px;
   /* Remember pass and insight*/
 }
 
-.log label {
+.log label,
+.woocommerce-checkout label {
   display: inline-block;
   margin: 0 0 7px;
   position: relative;
@@ -2468,6 +2470,14 @@ button {
   position: absolute;
   top: -4px;
   right: -12px;
+  color: #f33251;
+}
+
+.woocommerce-checkout label span {
+  font-size: 23px;
+  position: absolute;
+  top: -4px;
+  right: -8px;
   color: #f33251;
 }
 
@@ -2487,7 +2497,8 @@ button {
   margin-bottom: 30px;
 }
 
-.log__input {
+.log__input,
+.pay .input-text {
   display: block;
   width: 100%;
   /* max-width: 460px; */
@@ -6105,7 +6116,8 @@ button {
   max-width: none;
 }
 
-.pay__form {
+.pay__form,
+.pay .col2-set {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -6117,16 +6129,18 @@ button {
   margin-top: 0;
 }
 
-.pay__block:nth-child(1) {
+.pay__block:nth-child(1),
+.pay .col-1 {
   -webkit-box-flex: 1;
   -ms-flex-positive: 1;
   flex-grow: 1;
   -ms-flex-preferred-size: 614px;
   flex-basis: 614px;
+  margin-right: 60px;
 }
 
-.pay__block:nth-child(2) {
-  margin-left: 60px;
+.pay__block:nth-child(2),
+.pay .col-2 {
   -webkit-box-flex: 1;
   -ms-flex-positive: 1;
   flex-grow: 1;
@@ -6138,7 +6152,9 @@ button {
   width: 100%;
 }
 
-.pay__title {
+.pay__title,
+.woocommerce-billing-fields h3,
+.woocommerce-additional-fields h3 {
   font-family: 'bitter', serif;
   font-size: 20px;
   font-weight: 700;
@@ -6153,14 +6169,16 @@ button {
   color: #858585;
 }
 
-.pay .log__input {
+.pay .log__input,
+.pay .input-text {
   max-width: 614px;
   font-size: 14px;
 }
 
 .pay .log__input[name="message"],
 .log__input[name="message"],
-.log__input[name="comment"] {
+.log__input[name="comment"],
+#order_comments {
   min-height: 147px;
   padding: 20px 40px 20px 18px;
 }
@@ -7405,6 +7423,47 @@ a.added_to_cart {
 
 .result__title {
   font-weight: normal;
+}
+
+/* ------------------- Страница оформления заказа ------------------- */
+
+/* Убираем уведомление о вводе купона */
+.pay .woocommerce-info {
+  display: none;
+}
+
+/* Убираем надписи (опционально) в labels полей checkout */
+.checkout .optional {
+  display: none;
+}
+
+.pay .col-1,
+.pay .col-2 {
+  padding: 0;
+}
+
+/* Стилизация выпадающего списка выбора страны */
+.select2-container .select2-selection--single {
+  max-width: 614px;
+  height: 36px;
+}
+
+.select2-container--default {
+  max-width: 614px;
+  display: block;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered,
+.select2-results__option {
+  line-height: 36px;
+  color: rgb(135, 135, 135);
+  font-size: 14px;
+  padding: 0px 40px 0px 18px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  width: 30px;
+  height: 36px;
 }
 
 /*------------------------------------------------------ By WebSanta end ------------------------------------------------------*/

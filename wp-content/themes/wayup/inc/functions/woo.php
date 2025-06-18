@@ -516,3 +516,73 @@ function wayup_show_original_price_in_cart($price_html, $cart_item)
 
 	return $price_html;
 }
+
+// ----------------Страница оформления заказа---------------
+
+// Добавляем поле "Компания" в форму оформления заказа
+add_filter('woocommerce_checkout_fields', 'wayup_restore_billing_company_field');
+function wayup_restore_billing_company_field($fields)
+{
+	$fields['billing']['billing_company'] = array(
+		'label'       => __('Company name', 'wayup'),
+		'required'    => false,
+		'class'       => array('form-row-wide'),
+		'priority'    => 30,
+	);
+	return $fields;
+}
+
+// Убираем поле "Адрес 2" в форму оформления заказа
+add_filter('woocommerce_checkout_fields', 'remove_billing_address_2_field');
+function remove_billing_address_2_field($fields)
+{
+	unset($fields['billing']['billing_address_2']);
+	return $fields;
+}
+
+// Изменяем названия некоторых надписей в форме оформления заказа
+add_filter('gettext', 'wayup_change_checkout_inscriptions', 20, 3);
+function wayup_change_checkout_inscriptions($inscription_text)
+{
+	if ($inscription_text === 'Номер дома и название улицы') {
+		$inscription_text = __('Street, house, flat', 'wayup');
+	}
+	if ($inscription_text === 'Страна/регион') {
+		$inscription_text = __('Country', 'wayup');
+	}
+	if ($inscription_text === 'Населённый пункт') {
+		$inscription_text = __('City', 'wayup');
+	}
+	if ($inscription_text === 'Область / район') {
+		$inscription_text = __('State', 'wayup');
+	}
+	if ($inscription_text === 'Детали') {
+		$inscription_text = __('Additional information', 'wayup');
+	}
+	if ($inscription_text === 'Примечание к заказу') {
+		$inscription_text = __('Сomments to order', 'wayup');
+	}
+	if ($inscription_text === 'Примечания к вашему заказу, например, особые пожелания отделу доставки.') {
+		$inscription_text = __('For example, shipping notes', 'wayup');
+	}
+	if ($inscription_text === 'Ваш заказ') {
+		$inscription_text = __('Information about order', 'wayup');
+	}
+	if ($inscription_text === 'Подытог') {
+		$inscription_text = __('Price', 'wayup');
+	}
+	if ($inscription_text === 'Итого') {
+		$inscription_text = __('Grand total', 'wayup');
+	}
+	return $inscription_text;
+}
+
+// Делаем поле "Телефон" обязательным
+add_filter('woocommerce_checkout_fields', 'make_phone_field_required');
+function make_phone_field_required($fields)
+{
+	$fields['billing']['billing_phone']['required'] = true;
+	return $fields;
+}
+
+remove_action('woocommerce_checkout_terms_and_conditions', 'wc_checkout_privacy_policy_text', 20);

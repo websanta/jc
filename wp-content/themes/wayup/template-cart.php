@@ -10,7 +10,7 @@ get_header();
 	<div class="wrapper">
 
 		<?php
-		wc_get_template('cart/cart.php');
+		echo do_shortcode('[woocommerce_cart]');
 		?>
 
 	</div>
