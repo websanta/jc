@@ -7426,6 +7426,73 @@ a.added_to_cart {
 
 /* ------------------- Страница оформления заказа ------------------- */
 
+/* Стилизация формы входа в аакаунт */
+.pay .woocommerce-form-login-toggle {
+  margin-bottom: 20px;
+}
+
+.pay .woocommerce-form-login-toggle .showlogin {
+  color: #00a3ff;
+}
+
+.pay .woocommerce-form-login-toggle .showlogin:hover {
+  color: #aaa;
+}
+
+.woocommerce-form-login-toggle {
+  font-family: "proxima", sans-serif;
+}
+
+.woocommerce-form-login {
+  max-width: 100%;
+  font-family: "proxima", sans-serif;
+  padding: 50px 70px;
+}
+
+.woocommerce-form-login>p:first-child {
+  margin-bottom: 20px;
+}
+
+.wayup_login_password_wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 30px;
+}
+
+form.woocommerce-form-login .clear {
+  width: 0;
+}
+
+form.woocommerce-form-login p:not(.form-row-first):not(.form-row-last) {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: start;
+}
+
+form.woocommerce-form-login>.form-row:not(.form-row-first):not(.form-row-last) label {
+  margin: 0 0 0 10px;
+}
+
+form.woocommerce-form-login .lost_password {
+  margin-top: 10px;
+}
+
+.woocommerce-checkout label.woocommerce-form-login__rememberme span {
+  color: #00a3ff;
+  position: relative;
+  font-size: 17px;
+  font-weight: 400;
+  top: 0;
+  right: 0;
+  cursor: pointer;
+  -webkit-transition: all .3s ease;
+  transition: all .3s ease;
+}
+
+.woocommerce-checkout label.woocommerce-form-login__rememberme span:hover {
+  color: #aaa;
+}
+
 /* Убираем уведомление о вводе купона */
 .pay .woocommerce-form-coupon-toggle {
   display: none;
@@ -9446,6 +9513,14 @@ a.added_to_cart {
 }
 
 @media screen and (max-width: 710px) {
+  /* By WebSanta start */
+
+    .wayup_login_password_wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    /* By WebSanta end */
+
   .is-home .clients {
     display: none;
   }
