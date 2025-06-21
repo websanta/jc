@@ -6266,7 +6266,7 @@ button {
 }
 
 .log__list .check:nth-child(2) {
-  width: 205px;
+  width: 300px;
 }
 
 .log__list .check:nth-child(2):after {
@@ -6280,7 +6280,7 @@ button {
 
 .log__list .check:nth-child(3):after {
   max-width: 271px;
-  background: url(../img/banks.jpg) no-repeat left top;
+  background: url(../img/cards.jpg) no-repeat left top;
 }
 
 .log__list .check:nth-child(4) {
@@ -6305,7 +6305,7 @@ button {
 }
 
 .log__list .log__group:first-child {
-  max-width: 145px;
+  width: 222px;
 }
 
 .log .selectize-control .selectize-input,
@@ -7470,7 +7470,8 @@ form.woocommerce-form-login p:not(.form-row-first):not(.form-row-last) {
 }
 
 form.woocommerce-form-login>.form-row:not(.form-row-first):not(.form-row-last) label {
-  margin: 0 0 0 10px;
+  display: flex;
+  margin: 0 0 0 20px;
 }
 
 form.woocommerce-form-login .lost_password {
@@ -7480,6 +7481,8 @@ form.woocommerce-form-login .lost_password {
 .woocommerce-checkout label.woocommerce-form-login__rememberme span {
   color: #00a3ff;
   position: relative;
+  align-content: center;
+  margin-left: 5px;
   font-size: 17px;
   font-weight: 400;
   top: 0;
@@ -7583,6 +7586,14 @@ form.woocommerce-form-login .lost_password {
   font-family: "proxima", sans-serif;
   font-size: 18px;
   font-weight: 700;
+}
+
+.wc_payment_methods.payment_methods.methods .payment_method_yookassa_widget img {
+  display: none;
+}
+
+.payment_method_yookassa_widget p {
+  margin-bottom: 10px;
 }
 
 /*------------------------------------------------------ By WebSanta end ------------------------------------------------------*/
@@ -8961,8 +8972,8 @@ form.woocommerce-form-login .lost_password {
 
   .log__list .check:nth-child(2) {
     max-width: none;
-    -ms-flex-preferred-size: 200px;
-    flex-basis: 200px;
+    -ms-flex-preferred-size: 300px;
+    flex-basis: 300px;
   }
 
   .log__list .check:nth-child(3) {
