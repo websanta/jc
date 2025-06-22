@@ -2472,7 +2472,7 @@ button {
   color: #f33251;
 }
 
-.woocommerce-checkout label span {
+.woocommerce-checkout .col2-set label span {
   font-size: 23px;
   position: absolute;
   top: -4px;
@@ -2588,6 +2588,7 @@ button {
   font-size: 23px;
   color: #f33251;
   display: block;
+  font-weight: bold;
   margin: -5px 8px 0 0;
 }
 
@@ -6109,7 +6110,8 @@ button {
   max-width: 1130px;
 }
 
-.pay .pay__form > .log__wrap {
+.pay .pay__form > .log__wrap,
+.woocommerce-checkout .woocommerce-checkout-payment .place-order {
   width: 100%;
   margin-top: 45px;
   max-width: none;
@@ -7588,12 +7590,59 @@ form.woocommerce-form-login .lost_password {
   font-weight: 700;
 }
 
+/* Размещение input и label рядом */
+.wc_payment_method {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+.wc_payment_method label {
+  cursor: pointer;
+}
+
+.wc_payment_method input {
+  height: 20px;
+}
+
+/* Удаление эмблемы ЮKassa от плагина */
 .wc_payment_methods.payment_methods.methods .payment_method_yookassa_widget img {
   display: none;
 }
 
 .payment_method_yookassa_widget p {
   margin-bottom: 10px;
+}
+
+/* Скрываем звёздочку для обязательного поля согласия с условиями политики конфиденциальности */
+.checkout .woocommerce-form__label-for-checkbox abbr {
+  display: none;
+}
+
+/* Стилизация чекбокса и надписи с условиями политики конфиденциальности */
+.woocommerce-checkout .woocommerce-checkout-payment label {
+  font-weight: 400;
+  color: #858585;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+.woocommerce-checkout .woocommerce-checkout-payment input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+}
+
+.woocommerce-checkout .woocommerce-checkout-payment label span {
+  font-size: 13px;
+}
+
+.woocommerce-checkout .woocommerce-checkout-payment label span a {
+  color: #00a3ff;
+}
+
+.woocommerce-checkout .woocommerce-checkout-payment label span a:hover {
+  color: #aaa;
 }
 
 /*------------------------------------------------------ By WebSanta end ------------------------------------------------------*/

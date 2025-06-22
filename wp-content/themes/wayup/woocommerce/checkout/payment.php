@@ -40,7 +40,7 @@ if (! wp_doing_ajax()) {
 			?>
 		</ul>
 	<?php endif; ?>
-	<div class="form-row place-order">
+	<div class="form-row place-order log__wrap">
 		<noscript>
 			<?php
 			/* translators: $1 and $2 opening and closing emphasis tags respectively */
@@ -53,7 +53,7 @@ if (! wp_doing_ajax()) {
 
 		<?php do_action('woocommerce_review_order_before_submit'); ?>
 
-		<?php echo apply_filters('woocommerce_order_button_html', '<button type="submit" class="button alt' . esc_attr(wc_wp_theme_get_element_class_name('button') ? ' ' . wc_wp_theme_get_element_class_name('button') : '') . '" name="woocommerce_checkout_place_order" id="place_order" value="' . esc_attr($order_button_text) . '" data-value="' . esc_attr($order_button_text) . '">' . esc_html($order_button_text) . '</button>'); // @codingStandardsIgnoreLine
+		<?php echo apply_filters('woocommerce_order_button_html', '<div class="log__btn"><button type="submit" class="button alt btn' . esc_attr(wc_wp_theme_get_element_class_name('button') ? ' ' . wc_wp_theme_get_element_class_name('button') : '') . '" name="woocommerce_checkout_place_order" id="place_order" value="' . esc_attr($order_button_text) . '" data-value="' . esc_attr($order_button_text) . '">' . esc_html($order_button_text) . '</button></div>'); // @codingStandardsIgnoreLine
 		?>
 
 		<?php do_action('woocommerce_review_order_after_submit'); ?>

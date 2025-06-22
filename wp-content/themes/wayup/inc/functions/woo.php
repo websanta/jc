@@ -585,10 +585,16 @@ function wayup_make_phone_field_required($fields)
 	return $fields;
 }
 
-remove_action('woocommerce_checkout_terms_and_conditions', 'wc_checkout_privacy_policy_text', 20);
-
 add_filter('woocommerce_checkout_after_customer_details', 'wayup_add_field_required_notification');
 function wayup_add_field_required_notification()
 {
 	echo '<p class="log__line"><span>*</span>Поля обязательные для заполнения</p>';
 }
+
+// Удаляем вывод надписи: "Your personal data will be used to process your order..."
+remove_action('woocommerce_checkout_terms_and_conditions', 'wc_checkout_privacy_policy_text', 20);
+
+// Изменение надписи "Согласие с политикой конфиденциальности"
+add_filter('woocommerce_get_terms_and_conditions_checkbox_text', function () {
+	return __('I have read and agree to the', 'wayup') . ' <a href="' . home_url() . '/refund_returns/">' . __('Refund and Returns Policy', 'wayup') . '</a> ' . __('and', 'wayup') . ' <a href="' . home_url() . '/privacy-policy/">' . __('Privacy Policy', 'wayup') . '</a>';
+});
