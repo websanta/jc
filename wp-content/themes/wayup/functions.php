@@ -182,6 +182,7 @@ require get_template_directory() . '/inc/widgets/widget-customsearch.php';
 
 // Виджеты WooCommerce
 require get_template_directory() . '/inc/widgets/widget-filter-woo.php';
+require get_template_directory() . '/inc/widgets/widget-categories-woo.php';
 
 /**
  * Enqueue scripts and styles.
