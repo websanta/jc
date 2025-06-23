@@ -6,6 +6,26 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	}
 	add_action('after_setup_theme', 'wayup_add_woocommerce_support');
 
+	// Добавляем динамическое изменение количества товаров в иконке корзины в шапке
+	add_filter('woocommerce_add_to_cart_fragments', 'wayup_header_add_to_cart_fragment');
+	function wayup_header_add_to_cart_fragment($fragments)
+	{
+		global $woocommerce;
+
+		ob_start();
+
+		echo '
+		<a href="' . esc_url(wc_get_cart_url()) . '" class="heading__bag">
+			<svg width="17" height="20">
+				<use xlink:href="#bag"/>
+			</svg>
+			<span class="heading__bag-count">' . esc_attr($woocommerce->cart->cart_contents_count) . '</span>
+		</a>';
+
+		$fragments['a.heading__bag'] = ob_get_clean();
+		return $fragments;
+	}
+
 	// Убираем старый сайдбар и заменяем его персональным
 	remove_action('woocommerce_sidebar', 'woocommerce_get_sidebar', 10);
 	add_action('woocommerce_sidebar', function () {
@@ -597,4 +617,9 @@ remove_action('woocommerce_checkout_terms_and_conditions', 'wc_checkout_privacy_
 // Изменение надписи "Согласие с политикой конфиденциальности"
 add_filter('woocommerce_get_terms_and_conditions_checkbox_text', function () {
 	return __('I have read and agree to the', 'wayup') . ' <a href="' . home_url() . '/refund_returns/">' . __('Refund and Returns Policy', 'wayup') . '</a> ' . __('and', 'wayup') . ' <a href="' . home_url() . '/privacy-policy/">' . __('Privacy Policy', 'wayup') . '</a>';
+});
+
+// Изменение текста кнопки "Оформить заказ"
+add_filter('woocommerce_order_button_text', function () {
+	return 'Оформить заказ';
 });

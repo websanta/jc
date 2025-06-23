@@ -1,4 +1,5 @@
 <?php
+
 /**
  * "Order received" message.
  *
@@ -17,7 +18,7 @@
  * @var WC_Order|false $order
  */
 
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 ?>
 
 <p class="woocommerce-notice woocommerce-notice--success woocommerce-thankyou-order-received">
@@ -30,9 +31,12 @@ defined( 'ABSPATH' ) || exit;
 	 * @param string         $message The message.
 	 * @param WC_Order|false $order   The order created during checkout, or false if order data is not available.
 	 */
+	add_filter('woocommerce_price_format', function () {
+		return '%1$s%2$s';
+	});
 	$message = apply_filters(
 		'woocommerce_thankyou_order_received_text',
-		esc_html( __( 'Thank you. Your order has been received.', 'woocommerce' ) ),
+		esc_html(__('Thank you. Your order has been received.', 'woocommerce')),
 		$order
 	);
 

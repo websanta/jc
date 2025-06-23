@@ -499,9 +499,8 @@ button {
   margin-top: 5px;
 }
 
-.heading__bag:after {
+.heading__bag-count {
   position: absolute;
-  content: '2';
   color: #fff;
   font-size: 9px;
   width: 14px;
@@ -7428,9 +7427,17 @@ a.added_to_cart {
 
 /* ------------------- Страница оформления заказа ------------------- */
 
-/* Стилизация формы входа в аакаунт */
+/* Стилизация формы входа в аккаунт */
 .pay .woocommerce-form-login-toggle {
   margin-bottom: 20px;
+}
+
+.pay .woocommerce-form-login label span {
+  font-size: 23px;
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  color: #f33251;
 }
 
 .pay .woocommerce-form-login-toggle .showlogin {
@@ -7643,6 +7650,43 @@ form.woocommerce-form-login .lost_password {
 
 .woocommerce-checkout .woocommerce-checkout-payment label span a:hover {
   color: #aaa;
+}
+
+/* Меняем размер кнопки "Оформить заказ" */
+.woocommerce-checkout .woocommerce-checkout-payment .btn {
+  width: 210px;
+}
+
+.woocommerce-checkout .woocommerce-checkout-payment .btn::before {
+  width: 222px;
+}
+
+/* ------------------- Страница "Заказ принят" ------------------- */
+
+.woocommerce-order p.woocommerce-thankyou-order-received {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.woocommerce-order h2 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.woocommerce-order-overview li {
+  border: 1px solid #e3e3e3;
+  padding: 5px 10px;
+  width: 400px;
+}
+
+.woocommerce-order-overview li strong {
+  font-weight: bold;
+}
+
+.woocommerce-order-details th,
+.woocommerce-order-details td {
+  border: 1px solid #e3e3e3;
+  padding: 5px 10px;
 }
 
 /*------------------------------------------------------ By WebSanta end ------------------------------------------------------*/
