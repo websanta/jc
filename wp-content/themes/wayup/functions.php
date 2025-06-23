@@ -180,6 +180,9 @@ require get_template_directory() . '/inc/widgets/widget-customcategory.php';
 require get_template_directory() . '/inc/widgets/widget-subscribe.php';
 require get_template_directory() . '/inc/widgets/widget-customsearch.php';
 
+// Виджеты WooCommerce
+require get_template_directory() . '/inc/widgets/widget-filter-woo.php';
+
 /**
  * Enqueue scripts and styles.
  */

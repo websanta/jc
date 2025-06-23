@@ -5,27 +5,8 @@ if (!is_active_sidebar('woocommerce')) {
 ?>
 
 <aside class="sidebar">
-	<div class="widget widget_search">
-		<?php echo get_search_form(); ?>
-	</div>
 	<?php dynamic_sidebar('woocommerce'); ?>
-	<div class="widget widget_search">
-		<form role="search" method="get" id="searchform1" action="#">
 
-			<input class="text-search" type="search" value="" placeholder="Поиск по каталогу">
-			<input type="submit" class="submit-search" value="" />
-
-		</form>
-	</div>
-
-	<div class="sortby">
-		<h5 class="sortby__title">Сортировать по цене</h5>
-		<div id="slider-range"></div>
-		<p class="sortby__price">
-			<label for="amount">Цена：</label>
-			<input type="text" id="price">
-		</p>
-	</div>
 	<div class="categories side-nav log">
 		<h5 class="categories__title">Категории товаров</h5>
 		<div id="st-accordion" class="st-accordion">
