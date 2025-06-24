@@ -1,6 +1,6 @@
 <?php
 
-class Wayup_Filter_Woo_Widget extends WP_Widget
+class Wayup_Price_Woo_Widget extends WP_Widget
 {
 
 	/**
@@ -11,17 +11,17 @@ class Wayup_Filter_Woo_Widget extends WP_Widget
 
 		/* Widget settings. */
 		$widget_ops = array(
-			'classname' => 'wayup_filter_woo_widget',
+			'classname' => 'wayup_price_woo_widget',
 			'description' => 'Виджет фильтра товаров по цене'
 		);
 		/* Widget control settings. */
 		$control_ops = array(
 			// 'width'		=> 500,
 			// 'height'	=> 450,
-			'id_base'	=> 'wayup_filter_woo_widget'
+			'id_base'	=> 'wayup_price_woo_widget'
 		);
 		/* Create the widget. */
-		parent::__construct('wayup_filter_woo_widget', 'Wayup Woo | Фильтр по цене', $widget_ops, $control_ops);
+		parent::__construct('wayup_price_woo_widget', 'Wayup Woo | Фильтр по цене', $widget_ops, $control_ops);
 	}
 
 	/**
@@ -31,6 +31,14 @@ class Wayup_Filter_Woo_Widget extends WP_Widget
 	 */
 	public function widget($args, $instance)
 	{
+		if (! is_shop() && ! is_product_taxonomy()) {
+			return;
+		}
+
+		if (! WC()->query->get_main_query()->post_count) {
+			return;
+		}
+
 		extract($args);
 
 		$title = $instance['title'];
@@ -129,7 +137,7 @@ class Wayup_Filter_Woo_Widget extends WP_Widget
 
 	?>
 		<p>
-			<label for="<?php echo $this->get_field_id('title'); ?>">Заголовок</label>
+			<label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Rating', 'wayup') ?></label>
 			<input type="text" class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" value="<?php echo $instance['title']; ?>" />
 		</p>
 

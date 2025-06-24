@@ -21,10 +21,10 @@ function wayup_widgets_init()
         'name'          => esc_html__('Shop Pages', 'wayup'),
         'id'            => 'woocommerce',
         'description'   => esc_html__('Add widgets here.', 'wayup'),
-        'before_widget' => '<div id="%1$s" class="widget subscr %2$s">',
+        'before_widget' => '<div id="%1$s" class="widget %2$s">',
         'after_widget'  => '</div>',
-        'before_title'  => '<div class="subscr__title"><svg width="19" height="19"><use xlink:href="#mail"></use></svg>',
-        'after_title'   => '</div>',
+        'before_title'  => '',
+        'after_title'   => '',
     ));
 }
 add_action('widgets_init', 'wayup_widgets_init');
@@ -35,13 +35,15 @@ add_action('widgets_init', 'wayup_widgets_init');
  */
 function wayup_init_widgets()
 {
+    // Regular sidebar widgets
     register_widget('Wayup_About_Widget');
     register_widget('Wayup_Category_Widget');
     register_widget('Wayup_Subscribe_Widget');
     register_widget('Wayup_Customsearch_Widget');
-    register_widget('Wayup_Filter_Woo_Widget');
+    // WooCommerce sidebar widgets
+    register_widget('Wayup_Price_Woo_Widget');
     register_widget('Wayup_Categories_Woo_Widget');
-    // register_widget('Wayup_Rating_Widget');
+    register_widget('Wayup_Rating_Woo_Widget');
 }
 add_action('widgets_init', 'wayup_init_widgets');
 

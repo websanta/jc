@@ -31,6 +31,14 @@ class Wayup_Categories_Woo_Widget extends WP_Widget
 	 */
 	public function widget($args, $instance)
 	{
+		if (! is_shop() && ! is_product_taxonomy()) {
+			return;
+		}
+
+		if (! WC()->query->get_main_query()->post_count) {
+			return;
+		}
+
 		extract($args);
 
 		$title = $instance['title'];
@@ -115,7 +123,7 @@ class Wayup_Categories_Woo_Widget extends WP_Widget
 
 	?>
 		<p>
-			<label for="<?php echo $this->get_field_id('title'); ?>">Заголовок</label>
+			<label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Rating', 'wayup') ?></label>
 			<input type="text" class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" value="<?php echo $instance['title']; ?>" />
 		</p>
 

@@ -7291,6 +7291,17 @@ a.added_to_cart {
   margin-left: 0;
 }
 
+/* Стилизация числа товаров в виджете фильтра по товарам */
+.shop .wc-layered-nav-rating a {
+  display: flex;
+  align-items: flex-start;
+}
+
+.shop .wc-layered-nav-rating span:nth-child(2) {
+  margin-left: 10px;
+  font-size: 15px;
+}
+
 /* ------------------- Страница товара ------------------- */
 
 .before_single_product_img {

@@ -32,6 +32,12 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		get_sidebar('woocommerce');
 	});
 
+	// Перемещаем свой виджет фильтрации товаров по рейтингу в раздел WooCommerce
+	add_filter('woocommerce_widgets', function ($widgets) {
+		$widgets[] = 'My_Custom_WC_Widget'; // название класса твоего виджета
+		return $widgets;
+	});
+
 	// Удаляем дефолтные стили WooCommerce
 	add_filter('woocommerce_enqueue_styles', '__return_empty_array');
 	// Удаление вывода обёртки WooCommerce
@@ -190,8 +196,8 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 	add_action('woocommerce_single_product_summary', 'wayup_template_single_excerpt', 6);
 
 	// Заменяем вывод звёздочек рейтинга на свой с SVG
-	add_filter('woocommerce_product_get_rating_html', 'custom_svg_star_rating_output', 10, 2);
-	function custom_svg_star_rating_output($html, $rating)
+	add_filter('woocommerce_product_get_rating_html', 'wayup_svg_star_rating_output', 10, 2);
+	function wayup_svg_star_rating_output($html, $rating)
 	{
 		if ($rating <= 0) {
 			return ''; // если нет рейтинга, ничего не выводим
@@ -203,7 +209,7 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 
 		ob_start();
 	?>
-		<div class="svg-stars" title="<?php echo esc_attr(sprintf(__('Rated %s out of 5', 'woocommerce'), $rating)); ?>">
+		<div class="svg-stars" title="<?php echo esc_attr(sprintf(__('Rated %s out of 5', 'wayup'), $rating)); ?>">
 			<?php
 			// Вставка полной звезды
 			for ($i = 0; $i < $full_stars; $i++) {
@@ -223,7 +229,6 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 				echo '<svg class="star empty" viewBox="0 0 24 24"><use href="#star-icon" /></svg>';
 			}
 			?>
-			<!-- Иконка звезды — можно вынести в отдельный файл и подключать как спрайт -->
 			<svg style="display:none;">
 				<symbol id="star-icon" viewBox="0 0 24 24">
 					<path d="M12 2l2.9 6.9L22 10l-5 4.9 1.2 7.1L12 18l-6.2 4 1.2-7.1L2 10l7.1-1.1L12 2z" />
