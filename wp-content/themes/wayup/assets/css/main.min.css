@@ -768,7 +768,8 @@ button {
   max-width: 350px;
 }
 
-.text-search {
+.text-search,
+.shop .wp-block-search__input {
   width: 100%;
   height: 40px;
   background-color: #fff;
@@ -782,15 +783,18 @@ button {
   transition: all .3s ease;
 }
 
-.text-search:focus {
+.text-search:focus,
+.shop .wp-block-search__input:focus {
   box-shadow: 0 5px 15px #cedae4;
 }
 
-.text-search:focus ~ .submit-search {
+.text-search:focus ~ .submit-search,
+.shop .wp-block-search__input:focus ~ .wp-block-search__button {
   box-shadow: none;
 }
 
-.submit-search {
+.submit-search,
+.shop .wp-block-search__button {
   width: 34px;
   height: 33px;
   background: url(../img/search.svg) 7px 6px no-repeat, -webkit-linear-gradient(120deg, #00a2ff 0%, #0cf 100%);
@@ -806,7 +810,8 @@ button {
   transition: all .3s ease;
 }
 
-.submit-search:hover {
+.submit-search:hover,
+.shop .wp-block-search__button:hover {
   box-shadow: none;
 }
 
@@ -7291,10 +7296,16 @@ a.added_to_cart {
   margin-left: 0;
 }
 
+/* Стилизация формы поиска по товарам */
+.shop .wp-block-search__label {
+  display: none;
+}
+
 /* Стилизация числа товаров в виджете фильтра по товарам */
 .shop .wc-layered-nav-rating a {
   display: flex;
   align-items: flex-start;
+  margin-bottom: 5px;
 }
 
 .shop .wc-layered-nav-rating span:nth-child(2) {

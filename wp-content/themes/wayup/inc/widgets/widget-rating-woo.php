@@ -136,6 +136,7 @@ class Wayup_Rating_Woo_Widget extends WC_Widget
 			', esc_attr($class), esc_url($link), $rating_html, $count_html); // WPCS: XSS ok.
 		}
 
+		// echo '<button id="reset-filters" class="button btn">Сбросить фильтры</button>';
 		echo '</ul>';
 
 		// Отключаем, поскольку не используем widget_start()
