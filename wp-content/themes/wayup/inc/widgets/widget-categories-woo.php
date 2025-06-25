@@ -62,7 +62,7 @@ class Wayup_Categories_Woo_Widget extends WP_Widget
 					foreach ($parent_categories as $parent_category) {
 						if ($parent_category->name !== 'Uncategorized') {
 					?>
-							<li>
+							<li class="wayup_filter_check">
 								<a href="#"><?php esc_html_e($parent_category->name, 'wayup'); ?></a>
 								<div class="st-content cat-list">
 									<?php

@@ -7168,10 +7168,6 @@ button {
   height: 40px;
 }
 
-.st-accordion ul li:last-child a:after {
-  display: none;
-}
-
 .st-accordion ul li > a {
   font-size: 17px;
   display: block;

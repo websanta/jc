@@ -206,6 +206,11 @@ function wayup_scripts()
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
 		wp_enqueue_script('comment-reply');
 	}
+
+	// Подключение Ajax на странице магазина
+	wp_register_script('wayup_woo_filter', get_template_directory_uri() . '/assets/js/woo_filter.js', array('jquery'), '', true);
+	wp_localize_script('wayup_woo_filter', 'wayup_settings', array('ajax_url' => admin_url('admin-ajax.php')));
+	wp_enqueue_script('wayup_woo_filter');
 }
 add_action('wp_enqueue_scripts', 'wayup_scripts');
 
@@ -427,3 +432,48 @@ function wayup_custom_excerpt($limit)
 
 	return $excerpt;
 }
+
+function wayup_show_products()
+{
+	$query_data = $_GET;
+	$paged = (isset($query_data['paged'])) ? intval($query_data['paged']) : 1;
+	$posts_per_page = get_option('woocommerce_catalog_columns') * get_option('woocommerce_catalog_rows');
+
+	//filter by category id
+	$cats = ($query_data['category']) ? explode(',', $query_data['category']) : false;
+	$tax_query = ($cats) ? array(array(
+		'taxonomy' => 'product_cat',
+		'field' => 'id',
+		'terms' => $cats
+	)) : false;
+
+	$args = array(
+		'post_type' => 'product',
+		'paged' => $paged,
+		'posts_per_page' => $posts_per_page,
+		'tax_query' => $tax_query,
+		// 'meta_query' => array(
+		// 	array(
+		// 		'key' => '_price',
+		// 		'value' => array($query_data['min'], $query_data['max']),
+		// 		'compare' => 'BETWEEN',
+		// 		'type' => 'NUMERIC'
+		// 	),
+		// ),
+	);
+
+	$loop = new WP_Query($args);
+	if ($loop->have_posts()) {
+
+		while ($loop->have_posts()) : $loop->the_post();
+			wc_get_template_part('content', 'product');
+		endwhile;
+	} else {
+		echo __('No products found', 'wayup');
+	}
+	wp_reset_postdata();
+
+	die();
+}
+add_action('wp_ajax_wayup_filter', 'wayup_show_products');
+add_action('wp_ajax_nopriv_wayup_filter', 'wayup_show_products');
