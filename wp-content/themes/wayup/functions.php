@@ -450,16 +450,16 @@ function wayup_show_products()
 	$args = array(
 		'post_type' => 'product',
 		'paged' => $paged,
-		'posts_per_page' => $posts_per_page,
+		'posts_per_page' => -1, //$posts_per_page,
 		'tax_query' => $tax_query,
-		// 'meta_query' => array(
-		// 	array(
-		// 		'key' => '_price',
-		// 		'value' => array($query_data['min'], $query_data['max']),
-		// 		'compare' => 'BETWEEN',
-		// 		'type' => 'NUMERIC'
-		// 	),
-		// ),
+		'meta_query' => array(
+			array(
+				'key' => '_price',
+				'value' => array($query_data['min'], $query_data['max']),
+				'compare' => 'BETWEEN',
+				'type' => 'NUMERIC'
+			),
+		),
 	);
 
 	$loop = new WP_Query($args);

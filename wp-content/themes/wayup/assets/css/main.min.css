@@ -6747,13 +6747,13 @@ button {
 }
 
 .sortby__title {
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .sortby__price {
   font-size: 15px;
   color: #858585;
-  margin-top: 38px;
+  margin-top: 33px;
 }
 
 .sortby__price input {
@@ -7295,6 +7295,20 @@ a.added_to_cart {
 /* Стилизация формы поиска по товарам */
 .shop .wp-block-search__label {
   display: none;
+}
+
+#slider-range-wrapper {
+  border: 1px solid #ccc;
+  padding: 10px 10px 10px 13px;
+}
+
+/* Задание размера полей с ценами */
+#priceMin,
+#priceMax {
+  width: 50px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 5px;
 }
 
 /* Стилизация числа товаров в виджете фильтра по товарам */

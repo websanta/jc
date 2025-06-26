@@ -31,6 +31,11 @@ class Wayup_Price_Woo_Widget extends WP_Widget
 	 */
 	public function widget($args, $instance)
 	{
+		global $woocommerce;
+		add_filter('woocommerce_price_format', function () {
+			return '%1$s%2$s';
+		});
+
 		if (! is_shop() && ! is_product_taxonomy()) {
 			return;
 		}
@@ -52,10 +57,18 @@ class Wayup_Price_Woo_Widget extends WP_Widget
 ?>
 		<div class="sortby wayup_sortby" data-minprice="<?php echo esc_attr($min_price, 'wayup'); ?>" data-maxprice="<?php echo esc_attr($max_price, 'wayup'); ?>">
 			<h5 class="sortby__title"><?php esc_html_e($title, 'wayup'); ?></h5>
-			<div id="slider-range"></div>
+			<div id="slider-range-wrapper">
+				<div id="slider-range"></div>
+			</div>
 			<p class="sortby__price">
-				<label for="price">Цена：</label>
-				<input type="text" id="price">
+				<label for="priceMin">Цена:</label>
+				<span class="field">
+					<?php echo get_woocommerce_currency_symbol(); ?>
+					<input type="text" id="priceMin" class="min_price">
+					<?php echo '&nbsp;&nbsp;-&nbsp;&nbsp;'; ?>
+					<?php echo get_woocommerce_currency_symbol(); ?>
+					<input type="text" id="priceMax" class="max_price">
+				</span>
 			</p>
 		</div>
 	<?php

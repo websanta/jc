@@ -1,28 +1,27 @@
 jQuery(function ($) {
 
 
-    // if($('.wayup_sortby').length){
+    // if ($('.wayup_sortby').length) {
     //     var minprice = $('.wayup_sortby').data('minprice');
     //     var maxprice = $('.wayup_sortby').data('maxprice');
     //     var maximum = maxprice + maxprice * 0.15;
 
-
-    //     $( "#slider-range" ).slider({
+    //     $("#slider-range").slider({
     //         range: true,
     //         min: 0,
     //         max: maximum,
-    //         values: [ minprice, maxprice ],
-    //         step: 5,
-    //         slide: function( event, ui ) {
-    //             $( "#priceMin" ).val( ui.values[ 0 ]);
-    //             $( "#priceMax" ).val( ui.values[ 1 ]);
+    //         values: [minprice, maxprice],
+    //         step: 1,
+    //         slide: function (event, ui) {
+    //             $("#priceMin").val(ui.values[0]);
+    //             $("#priceMax").val(ui.values[1]);
     //         },
-    //         stop: function(event, ui){
+    //         stop: function (event, ui) {
     //             wayup_get_posts();
     //         }
     //     });
-    //     $( "#priceMin" ).val( $( "#slider-range" ).slider( "values", 0 ));
-    //     $( "#priceMax" ).val( $( "#slider-range" ).slider( "values", 1 ));
+    //     $("#priceMin").val($("#slider-range").slider("values", 0));
+    //     $("#priceMax").val($("#slider-range").slider("values", 1));
     // }
 
     function getCats() {
@@ -36,16 +35,30 @@ jQuery(function ($) {
         return cats; //Return all of the selected genres in an array
     }
 
-    // function getPricesMin(){
-    //     var min_price = $( "#priceMin" ).val();
-    //     return min_price;
-    // }
+    function getPricesMin() {
+        var min_price = $("#priceMin").val();
+        return min_price;
+    }
 
-    // function getPriceMax(){
-    //     var max_price = $( "#priceMax" ).val();
-    //     return max_price;
-    // }
+    function getPriceMax() {
+        var max_price = $("#priceMax").val();
+        return max_price;
+    }
 
+    // Срабатывание фильтра по цене
+    $('#slider-range-wrapper').mouseup(function () {
+        wayup_get_posts();
+    });
+
+    $('#priceMin, #priceMax').on('change input', function () {
+        // Задержка для дебаунса (чтобы не спамить AJAX при каждом нажатии клавиши)
+        clearTimeout($(this).data('timer'));
+        $(this).data('timer', setTimeout(function () {
+            wayup_get_posts();
+        }, 700));
+    });
+
+    // Срабатывание фильтра по категориям
     $(".wayup_filter_check input").on('change', function () {
         wayup_get_posts();
     });
@@ -75,8 +88,8 @@ jQuery(function ($) {
             data: {
                 action: 'wayup_filter',
                 category: getCats,
-                // min: getPricesMin,
-                // max: getPriceMax,
+                min: getPricesMin,
+                max: getPriceMax,
                 // paged: paged_value //If paged value is being sent through with function call, store here
             },
             beforeSend: function () {
