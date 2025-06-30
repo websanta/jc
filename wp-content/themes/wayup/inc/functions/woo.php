@@ -26,6 +26,8 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		return $fragments;
 	}
 
+	// ----------------Страница магазина---------------
+
 	// Убираем старый сайдбар и заменяем его персональным
 	remove_action('woocommerce_sidebar', 'woocommerce_get_sidebar', 10);
 	add_action('woocommerce_sidebar', function () {
@@ -38,18 +40,18 @@ if (in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_
 		return $widgets;
 	});
 
-	// Удаляем дефолтные стили WooCommerce
+	// Удаление дефолтные стили WooCommerce
 	add_filter('woocommerce_enqueue_styles', '__return_empty_array');
 	// Удаление вывода обёртки WooCommerce
 	remove_action('woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10);
 	// Удаление хлебных крошек WooCommerce
 	remove_action('woocommerce_before_main_content', 'woocommerce_breadcrumb', 20);
-
 	// Удаление вывода заголовка раздела товаров
 	remove_action('woocommerce_shop_loop_header', 'woocommerce_product_taxonomy_archive_header', 10);
-
 	// Удаление уведомления о сортировке
 	remove_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
+	// Удаление дефолтной пагинации WooCommerce
+	remove_action('woocommerce_after_shop_loop', 'woocommerce_pagination', 10);
 
 	// ----------------Карточка товара---------------
 

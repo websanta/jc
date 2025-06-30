@@ -31,7 +31,7 @@ if ($total <= 1) {
 ?>
 
 <?php if ($total > 1) { ?>
-	<nav class="pagination">
+	<nav id="wc_pagination" class="pagination">
 		<div class="nav-links">
 			<?php
 			// Вывод левой стрелки для первой страницы пагинации
@@ -41,7 +41,7 @@ if ($total <= 1) {
 			<?php
 			$big = 999999999;
 			echo paginate_links(array(
-				'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
+				'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big), 'wayup')),
 				'format'    => '?paged=%#%',
 				'current'   => max(1, get_query_var('paged')),
 				'total'     => $total,

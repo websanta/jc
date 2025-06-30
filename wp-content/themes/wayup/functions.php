@@ -447,32 +447,81 @@ function wayup_show_products()
 		'terms' => $cats
 	)) : false;
 
+	//filter by price
+	$min_price = $query_data['min_price'] ?? 0;
+	$max_price = $query_data['max_price'] ?? 999999;
+	$meta_query = array(array(
+		'key' => '_price',
+		'value' => array($min_price, $max_price),
+		'compare' => 'BETWEEN',
+		'type' => 'NUMERIC'
+	));
+
 	$args = array(
 		'post_type' => 'product',
 		'paged' => $paged,
-		'posts_per_page' => -1, //$posts_per_page,
-		'tax_query' => $tax_query,
-		'meta_query' => array(
-			array(
-				'key' => '_price',
-				'value' => array($query_data['min'], $query_data['max']),
-				'compare' => 'BETWEEN',
-				'type' => 'NUMERIC'
-			),
-		),
+		'posts_per_page' => $posts_per_page,
+		'tax_query' => $tax_query
 	);
+	// Добавляем meta_query только если цены не дефолтные
+	if (($query_data['min_price'] ?? 0) != 0 || ($query_data['max_price'] ?? 999999) != 999999) {
+		$args['meta_query'] = $meta_query;
+	}
+
+	// Если все фильтры сброшены, можно использовать более простой запрос
+	if (!$tax_query && !isset($args['meta_query'])) {
+		$args = array(
+			'post_type' => 'product',
+			'paged' => $paged,
+			'posts_per_page' => $posts_per_page
+		);
+	}
 
 	$loop = new WP_Query($args);
-	if ($loop->have_posts()) {
+	$total = $loop->max_num_pages;
 
+	if ($loop->have_posts()) {
 		while ($loop->have_posts()) : $loop->the_post();
 			wc_get_template_part('content', 'product');
-		endwhile;
+		endwhile; ?>
+
+		<?php if ($total > 1) { ?>
+			<nav class="pagination">
+				<div class="nav-links">
+					<?php
+					// Вывод левой стрелки для первой страницы пагинации
+					if ($paged == 1) { ?>
+						<span class="prev page-numbers"></span>
+					<?php } ?>
+					<?php
+					$base = add_query_arg(array(
+						'category' => $query_data['category'] ?? '',
+						'min' => $query_data['min_price'] ?? '',
+						'max' => $query_data['max_price'] ?? '',
+						'paged' => '%#%'
+					), home_url('/shop/')); // Укажите правильный базовый URL
+					echo paginate_links(array(
+						'base'      => $base,
+						'format'    => '?paged=%#%',
+						'current'   => $paged,
+						'total'     => $total,
+						'prev_text' => '',
+						'next_text' => '',
+					)); ?>
+					<?php
+					// Вывод правой стрелки для последней страницы пагинации
+					if ($paged == $total) { ?>
+						<span class="next page-numbers"></span>
+					<?php } ?>
+				</div>
+			</nav>
+		<?php } ?>
+
+<?php
 	} else {
 		echo __('No products found', 'wayup');
 	}
 	wp_reset_postdata();
-
 	die();
 }
 add_action('wp_ajax_wayup_filter', 'wayup_show_products');
