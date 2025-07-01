@@ -7266,6 +7266,11 @@ button {
   letter-spacing: 0.5px;
 }
 
+/* Кнопка сброса фильтров */
+#reset-filters {
+  margin-top: 25px;
+}
+
 /* Перенос и форматирование кнопки "Просмотр корзины" в карточке товара */
 .products__bottom {
   flex-wrap: wrap;

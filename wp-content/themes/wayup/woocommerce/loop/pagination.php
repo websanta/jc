@@ -19,40 +19,6 @@
 if (! defined('ABSPATH')) {
 	exit;
 }
-
-$total   = isset($total) ? $total : wc_get_loop_prop('total_pages');
-$current = isset($current) ? $current : wc_get_loop_prop('current_page');
-$base    = isset($base) ? $base : esc_url_raw(str_replace(999999999, '%#%', remove_query_arg('add-to-cart', get_pagenum_link(999999999, false))));
-$format  = isset($format) ? $format : '';
-
-if ($total <= 1) {
-	return;
-}
 ?>
 
-<?php if ($total > 1) { ?>
-	<nav id="wc_pagination" class="pagination">
-		<div class="nav-links">
-			<?php
-			// Вывод левой стрелки для первой страницы пагинации
-			if (get_query_var('paged') == 0) { ?>
-				<span class="prev page-numbers"></span>
-			<?php } ?>
-			<?php
-			$big = 999999999;
-			echo paginate_links(array(
-				'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big), 'wayup')),
-				'format'    => '?paged=%#%',
-				'current'   => max(1, get_query_var('paged')),
-				'total'     => $total,
-				'prev_text' => '',
-				'next_text' => '',
-			)); ?>
-			<?php
-			// Вывод правой стрелки для последней страницы пагинации
-			if (get_query_var('paged') == $total) { ?>
-				<span class="next page-numbers"></span>
-			<?php } ?>
-		</div>
-	</nav>
-<?php } ?>
+<div id="wayup_market_pagination" class="wayup_market_pagination"></div>

@@ -110,10 +110,11 @@ class Wayup_Rating_Woo_Widget extends WC_Widget
 			$found = true;
 			$link  = $base_link;
 
+			// Выводим только товары с выбранным рейтингом
 			if (in_array($rating, $rating_filter, true)) {
-				$link_ratings = implode(',', array_diff($rating_filter, array($rating)));
+				$link_ratings = '';
 			} else {
-				$link_ratings = implode(',', array_merge($rating_filter, array($rating)));
+				$link_ratings = $rating;
 			}
 
 			$class       = in_array($rating, $rating_filter, true) ? 'wc-layered-nav-rating chosen' : 'wc-layered-nav-rating';
@@ -135,8 +136,9 @@ class Wayup_Rating_Woo_Widget extends WC_Widget
 			</li>
 			', esc_attr($class), esc_url($link), $rating_html, $count_html); // WPCS: XSS ok.
 		}
-
-		// echo '<button id="reset-filters" class="button btn">Сбросить фильтры</button>';
+?>
+		<button id="reset-filters" class="button btn"><?php _e('Reset filters', 'wayup') ?></button>
+<?php
 		echo '</ul>';
 
 		// Отключаем, поскольку не используем widget_start()

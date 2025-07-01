@@ -433,6 +433,28 @@ function wayup_custom_excerpt($limit)
 	return $excerpt;
 }
 
+// Получение мин/макс цен из БД (оптимизированный SQL-запрос)
+add_action('wp_ajax_wayup_get_price_range', 'wayup_get_price_range');
+add_action('wp_ajax_nopriv_wayup_get_price_range', 'wayup_get_price_range');
+function wayup_get_price_range()
+{
+	global $wpdb;
+
+	$results = $wpdb->get_row("
+        SELECT
+            MIN(CAST(meta_value AS DECIMAL(10,0))) as min_price,
+            MAX(CAST(meta_value AS DECIMAL(10,0))) as max_price
+        FROM {$wpdb->postmeta}
+        WHERE meta_key = '_price' AND meta_value != ''
+    ");
+
+	wp_send_json_success(array(
+		'min' => $results->min_price,
+		'max' => $results->max_price
+	));
+}
+
+// Функция показа продуктов на AJAX
 function wayup_show_products()
 {
 	$query_data = $_GET;
@@ -478,49 +500,62 @@ function wayup_show_products()
 	}
 
 	$loop = new WP_Query($args);
-	$total = $loop->max_num_pages;
 
+	// Генерируем HTML товаров
+	ob_start();
+	// Вывод товаров
+	$total = $loop->max_num_pages;
 	if ($loop->have_posts()) {
 		while ($loop->have_posts()) : $loop->the_post();
 			wc_get_template_part('content', 'product');
-		endwhile; ?>
-
-		<?php if ($total > 1) { ?>
-			<nav class="pagination">
-				<div class="nav-links">
-					<?php
-					// Вывод левой стрелки для первой страницы пагинации
-					if ($paged == 1) { ?>
-						<span class="prev page-numbers"></span>
-					<?php } ?>
-					<?php
-					$base = add_query_arg(array(
-						'category' => $query_data['category'] ?? '',
-						'min' => $query_data['min_price'] ?? '',
-						'max' => $query_data['max_price'] ?? '',
-						'paged' => '%#%'
-					), home_url('/shop/')); // Укажите правильный базовый URL
-					echo paginate_links(array(
-						'base'      => $base,
-						'format'    => '?paged=%#%',
-						'current'   => $paged,
-						'total'     => $total,
-						'prev_text' => '',
-						'next_text' => '',
-					)); ?>
-					<?php
-					// Вывод правой стрелки для последней страницы пагинации
-					if ($paged == $total) { ?>
-						<span class="next page-numbers"></span>
-					<?php } ?>
-				</div>
-			</nav>
-		<?php } ?>
-
-<?php
+		endwhile;
 	} else {
 		echo __('No products found', 'wayup');
 	}
+	$products_html = ob_get_clean();
+
+	// Генерируем HTML пагинации
+	ob_start();
+	// Вывод пагинации
+	if ($total > 1) { ?>
+		<nav class="pagination">
+			<div class="nav-links">
+				<?php
+				// Вывод левой стрелки для первой страницы пагинации
+				if ($paged == 1) { ?>
+					<span class="prev page-numbers"></span>
+				<?php } ?>
+				<?php
+				$base = add_query_arg(array(
+					'category' => $query_data['category'] ?? '',
+					'min' => $query_data['min_price'] ?? '',
+					'max' => $query_data['max_price'] ?? '',
+					'paged' => '%#%'
+				), home_url('/shop/')); // Укажите правильный базовый URL
+				echo paginate_links(array(
+					'base'      => $base,
+					'format'    => '?paged=%#%',
+					'current'   => $paged,
+					'total'     => $total,
+					'prev_text' => '',
+					'next_text' => '',
+				)); ?>
+				<?php
+				// Вывод правой стрелки для последней страницы пагинации
+				if ($paged == $total) { ?>
+					<span class="next page-numbers"></span>
+				<?php } ?>
+			</div>
+		</nav>
+<?php }
+	$pagination_html = ob_get_clean();
+
+	// Возвращаем JSON с обоими блоками
+	wp_send_json_success(array(
+		'products'   => $products_html,
+		'pagination' => $pagination_html,
+	));
+
 	wp_reset_postdata();
 	die();
 }

@@ -93,6 +93,71 @@ jQuery(function ($) {
         updateFilters();
     });
 
+    // Кнопка "Сбросить фильтры"
+    $("#reset-filters").on('click', function (e) {
+        e.preventDefault();
+
+        var ajax_url = wayup_settings.ajax_url;
+
+        // Запрос к серверу для получения мин/макс цен
+        fetch(ajax_url, {
+            method: 'POST',
+            url: ajax_url,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+                action: 'wayup_get_price_range',
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const min = data.data.min;
+                    const max = data.data.max;
+
+                    // Сбрасываем поля ввода цены
+                    document.getElementById('priceMin').value = min;
+                    document.getElementById('priceMax').value = max;
+
+                    // Сбрасываем слайдер
+                    $("#slider-range").slider({
+                        min: 0,
+                        max: max,
+                        values: [min, max]
+                    });
+
+                    // Сбрасываем выбор категории
+                    const checkboxes = document.querySelectorAll('.wayup_filter_check input[type="checkbox"]');
+                    checkboxes.forEach(checkbox => {
+                        checkbox.checked = false;
+                    });
+
+                    // Формируем новый URL с параметрами
+                    const url = new URL(window.location.href);
+                    const params = new URLSearchParams(url.search);
+
+                    // Обновляем параметры
+                    params.set('min_price', min);
+                    params.set('max_price', max);
+                    params.delete('category');
+                    params.delete('rating_filter');
+                    params.set('paged', 1);
+
+                    // Удаляем параметры с пустыми значениями
+                    ['category', 'min_price', 'max_price'].forEach(param => {
+                        if (!params.get(param)) params.delete(param);
+                    });
+
+                    // Обновляем URL без перезагрузки страницы
+                    history.pushState({}, '', `?${params.toString()}`);
+
+                    // Запускаем AJAX-запрос со сброшенными параметрами
+                    wayup_get_posts();
+                }
+            });
+    });
+
     // Работа пагинации
     $(document).on("click", ".page-numbers", function (e) {
         e.preventDefault();
@@ -107,7 +172,7 @@ jQuery(function ($) {
     function wayup_get_posts(paged) {
         const url = new URL(window.location.href);
         const params = url.searchParams;
-        var ajax_url = wayup_settings.ajax_url; //Get ajax url (added through wp_localize_script)
+        var ajax_url = wayup_settings.ajax_url;
 
         if (paged == null) {
             params.set('paged', 1);
@@ -120,10 +185,6 @@ jQuery(function ($) {
             url: ajax_url,
             data: {
                 action: 'wayup_filter',
-                // category: getCats,
-                // min: getPricesMin,
-                // max: getPriceMax,
-                // paged: paged_value
                 category: params.get('category') || '',
                 min_price: params.get('min_price') || 0,
                 max_price: params.get('max_price') || 10000,
@@ -132,9 +193,9 @@ jQuery(function ($) {
             beforeSend: function () {
                 $('#products').html('ждите');
             },
-            success: function (data) {
-                //Hide loader here
-                $('#products').html(data);
+            success: function (response) {
+                $('#products').html(response.data.products);
+                $('#wayup_market_pagination').html(response.data.pagination);
                 // Обновляем URL в адресной строке
                 if (url !== undefined) {
                     history.pushState(null, null, url.href);
