@@ -137,6 +137,10 @@ jQuery(function ($) {
 
         params.set('rating', rating);
 
+        // Highlight the selected rating
+        $('.shop .rating a').removeClass('active');
+        $(this).addClass('active');
+
         // Обновляем URL без перезагрузки страницы
         history.pushState({}, '', `?${params.toString()}`);
 
@@ -197,12 +201,15 @@ jQuery(function ($) {
                     params.set('paged', 1);
 
                     // Удаляем параметры с пустыми значениями
-                    ['category', 'min_price', 'max_price'].forEach(param => {
+                    ['category', 'min_price', 'max_price', 'rating'].forEach(param => {
                         if (!params.get(param)) params.delete(param);
                     });
 
                     // Refresh title of chosen sorting option in frontend
                     $('.sort-menu span a').text('по популярности');
+
+                    // Dehighlight the rating filter
+                    $('.shop .rating a').removeClass('active');
 
                     // Обновляем URL без перезагрузки страницы
                     history.pushState({}, '', `?${params.toString()}`);

@@ -7266,6 +7266,10 @@ button {
   letter-spacing: 0.5px;
 }
 
+.shop .rating a.active .star-rating .star.filled {
+  fill: red;
+}
+
 /* Кнопка сброса фильтров */
 #reset-filters {
   margin-top: 25px;

@@ -505,8 +505,6 @@ function wayup_show_products()
 		$meta_query = false;
 	};
 
-	error_log('Meta Query Value: ' . print_r($meta_query, true));
-
 	$args = array(
 		'post_type' => 'product',
 		'paged' => $paged,
