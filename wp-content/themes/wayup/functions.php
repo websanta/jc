@@ -208,9 +208,11 @@ function wayup_scripts()
 	}
 
 	// Подключение Ajax на странице магазина
-	wp_register_script('wayup_woo_filter', get_template_directory_uri() . '/assets/js/woo_filter.js', array('jquery'), '', true);
-	wp_localize_script('wayup_woo_filter', 'wayup_settings', array('ajax_url' => admin_url('admin-ajax.php')));
-	wp_enqueue_script('wayup_woo_filter');
+	if (is_shop()) {
+		wp_register_script('wayup_woo_filter', get_template_directory_uri() . '/assets/js/woo_filter.js', array('jquery'), '', true);
+		wp_localize_script('wayup_woo_filter', 'wayup_settings', array('ajax_url' => admin_url('admin-ajax.php')));
+		wp_enqueue_script('wayup_woo_filter');
+	}
 }
 add_action('wp_enqueue_scripts', 'wayup_scripts');
 
