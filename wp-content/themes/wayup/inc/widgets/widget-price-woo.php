@@ -144,7 +144,7 @@ class Wayup_Price_Woo_Widget extends WP_Widget
 	{
 		//default widget settings.
 		$defaults = array(
-			'title' => __('Sort by price', 'wayup')
+			'title' => __('Filter by price', 'wayup')
 		);
 		$instance = wp_parse_args((array) $instance, $defaults);
 

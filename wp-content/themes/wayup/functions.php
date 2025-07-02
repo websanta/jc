@@ -462,8 +462,6 @@ function wayup_show_products()
 	$posts_per_page = get_option('woocommerce_catalog_columns') * get_option('woocommerce_catalog_rows');
 	$orderby_rc = (isset($query_data['orderby'])) ? $query_data['orderby'] : 'popularity';
 
-	// error_log('Meta Key Value: ' . print_r($meta_key, true));
-
 	//filter by category id
 	$cats = ($query_data['category']) ? explode(',', $query_data['category']) : false;
 	$tax_query = ($cats) ? array(array(
@@ -475,21 +473,39 @@ function wayup_show_products()
 	//filter by price
 	$min_price = $query_data['min_price'] ?? 0;
 	$max_price = $query_data['max_price'] ?? 999999;
-	$meta_query = array(array(
+	$meta_query_price = array(array(
 		'key' => '_price',
 		'value' => array($min_price, $max_price),
 		'compare' => 'BETWEEN',
 		'type' => 'NUMERIC'
 	));
 
-	//filter by rating
-	// $rating = ($query_data['rating']) ? intval($query_data['rating']) : false;
-	// $meta_query = ($rating) ? array(array(
-	// 	'key' => '_wc_average_rating',
-	// 	'value' => $rating,
-	// 	'compare' => '>=',
-	// 	'type' => 'NUMERIC'
-	// )) : false;
+	// filter by rating
+	$rating = ($query_data['rating']) ? intval($query_data['rating']) : false;
+	$meta_query_rating = ($rating) ? array(array(
+		'key' => '_wc_average_rating',
+		'value' => $rating,
+		'compare' => '=',
+		'type' => 'NUMERIC'
+	)) : false;
+
+	if (isset($meta_query_price) && isset($meta_query_rating)) {
+		$meta_query = array(
+			'relation' => 'AND',
+			$meta_query_price,
+			$meta_query_rating
+		);
+	} else if (isset($meta_query_price) || isset($meta_query_rating)) {
+		$meta_query = array(
+			'relation' => 'OR',
+			$meta_query_price,
+			$meta_query_rating
+		);
+	} else {
+		$meta_query = false;
+	};
+
+	error_log('Meta Query Value: ' . print_r($meta_query, true));
 
 	$args = array(
 		'post_type' => 'product',

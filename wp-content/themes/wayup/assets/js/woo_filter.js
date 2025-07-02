@@ -44,7 +44,7 @@ jQuery(function ($) {
         params.set('paged', paged);
 
         // Удаляем параметры с пустыми значениями
-        ['category', 'min_price', 'max_price'].forEach(param => {
+        ['category', 'min_price', 'max_price', 'rating'].forEach(param => {
             if (!params.get(param)) params.delete(param);
         });
 
@@ -78,6 +78,9 @@ jQuery(function ($) {
 
         // Обновляем параметры GET-запроса
         params.set('orderby', 'popularity');
+        params.delete('category');
+        params.delete('rating');
+        params.set('paged', 1);
         // Refresh title of chosen sorting option in frontend
         $('.sort-menu span a').text('по популярности');
 
@@ -120,6 +123,24 @@ jQuery(function ($) {
 
     // Срабатывание фильтра по категориям
     $(".wayup_filter_check input").on('change', function () {
+        updateFilters();
+    });
+
+    // Срабатывание фильтра по рейтингу
+    $('.shop .rating a').on('click', function (e) {
+        e.preventDefault();
+
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+        var link_url = new URL(this.href);
+        var rating = link_url.searchParams.get('rating_filter') || '';
+
+        params.set('rating', rating);
+
+        // Обновляем URL без перезагрузки страницы
+        history.pushState({}, '', `?${params.toString()}`);
+
+        // Запускаем AJAX-запрос с новыми параметрами
         updateFilters();
     });
 
@@ -172,7 +193,7 @@ jQuery(function ($) {
                     params.set('min_price', min);
                     params.set('max_price', max);
                     params.delete('category');
-                    params.delete('rating_filter');
+                    params.delete('rating');
                     params.set('paged', 1);
 
                     // Удаляем параметры с пустыми значениями
@@ -221,6 +242,7 @@ jQuery(function ($) {
                 action: 'wayup_filter',
                 orderby: params.get('orderby') || 'popularity',
                 category: params.get('category') || '',
+                rating: params.get('rating') || '',
                 min_price: params.get('min_price') || 0,
                 max_price: params.get('max_price') || 10000,
                 paged: paged
