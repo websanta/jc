@@ -72,7 +72,37 @@ jQuery(function ($) {
     }
 
     $(document).ready(function () {
+        // Формируем новый URL с параметрами
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+
+        // Обновляем параметры GET-запроса
+        params.set('orderby', 'popularity');
+        // Refresh title of chosen sorting option in frontend
+        $('.sort-menu span a').text('по популярности');
+
+        // Обновляем URL без перезагрузки страницы
+        history.pushState({}, '', `?${params.toString()}`);
+
         updateFilters();
+    });
+
+    // Сортировка товаров на странице магазина
+    $('.sort-menu li').on('click', function () {
+        // Создаем объект URL
+        const url = new URL(window.location.href);
+        const params = new URLSearchParams(url.search);
+
+        params.set('orderby', $(this).find('a').attr('data-value'));
+
+        // Refresh title of chosen sorting option in frontend
+        $('.sort-menu span a').text($(this).find('a').text());
+
+        // Обновляем URL без перезагрузки страницы
+        history.pushState({}, '', `?${params.toString()}`);
+
+        // Запускаем AJAX-запрос с новыми параметрами
+        wayup_get_posts();
     });
 
     // Срабатывание фильтра по цене
@@ -137,7 +167,8 @@ jQuery(function ($) {
                     const url = new URL(window.location.href);
                     const params = new URLSearchParams(url.search);
 
-                    // Обновляем параметры
+                    // Обновляем параметры GET-запроса
+                    params.set('orderby', 'popularity');
                     params.set('min_price', min);
                     params.set('max_price', max);
                     params.delete('category');
@@ -148,6 +179,9 @@ jQuery(function ($) {
                     ['category', 'min_price', 'max_price'].forEach(param => {
                         if (!params.get(param)) params.delete(param);
                     });
+
+                    // Refresh title of chosen sorting option in frontend
+                    $('.sort-menu span a').text('по популярности');
 
                     // Обновляем URL без перезагрузки страницы
                     history.pushState({}, '', `?${params.toString()}`);
@@ -185,6 +219,7 @@ jQuery(function ($) {
             url: ajax_url,
             data: {
                 action: 'wayup_filter',
+                orderby: params.get('orderby') || 'popularity',
                 category: params.get('category') || '',
                 min_price: params.get('min_price') || 0,
                 max_price: params.get('max_price') || 10000,

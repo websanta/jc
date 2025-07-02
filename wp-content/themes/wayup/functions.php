@@ -460,6 +460,9 @@ function wayup_show_products()
 	$query_data = $_GET;
 	$paged = (isset($query_data['paged'])) ? intval($query_data['paged']) : 1;
 	$posts_per_page = get_option('woocommerce_catalog_columns') * get_option('woocommerce_catalog_rows');
+	$orderby_rc = (isset($query_data['orderby'])) ? $query_data['orderby'] : 'popularity';
+
+	// error_log('Meta Key Value: ' . print_r($meta_key, true));
 
 	//filter by category id
 	$cats = ($query_data['category']) ? explode(',', $query_data['category']) : false;
@@ -479,12 +482,49 @@ function wayup_show_products()
 		'type' => 'NUMERIC'
 	));
 
+	//filter by rating
+	// $rating = ($query_data['rating']) ? intval($query_data['rating']) : false;
+	// $meta_query = ($rating) ? array(array(
+	// 	'key' => '_wc_average_rating',
+	// 	'value' => $rating,
+	// 	'compare' => '>=',
+	// 	'type' => 'NUMERIC'
+	// )) : false;
+
 	$args = array(
 		'post_type' => 'product',
 		'paged' => $paged,
 		'posts_per_page' => $posts_per_page,
 		'tax_query' => $tax_query
 	);
+	// Transformation of the sorting parameter
+	switch ($orderby_rc) {
+		case 'rating':
+			$args['meta_key'] = '_wc_average_rating';
+			$args['orderby'] = 'meta_value_num';
+			$args['order'] = 'DESC';
+			break;
+		case 'date':
+			$args['orderby'] = 'date';
+			$args['order'] = 'DESC';
+			break;
+		case 'price':
+			$args['meta_key'] = '_price';
+			$args['orderby'] = 'meta_value_num';
+			$args['order'] = 'ASC';
+			break;
+		case 'price-desc':
+			$args['meta_key'] = '_price';
+			$args['orderby'] = 'meta_value_num';
+			$args['order'] = 'DESC';
+			break;
+		default:
+			// By popularity
+			$args['meta_key'] = 'total_sales';
+			$args['orderby'] = 'meta_value_num';
+			$args['order'] = 'DESC';
+			break;
+	}
 	// Добавляем meta_query только если цены не дефолтные
 	if (($query_data['min_price'] ?? 0) != 0 || ($query_data['max_price'] ?? 999999) != 999999) {
 		$args['meta_query'] = $meta_query;
@@ -495,7 +535,9 @@ function wayup_show_products()
 		$args = array(
 			'post_type' => 'product',
 			'paged' => $paged,
-			'posts_per_page' => $posts_per_page
+			'posts_per_page' => $posts_per_page,
+			'orderby' => 'total_sales',
+			'order' => 'DESC'
 		);
 	}
 
