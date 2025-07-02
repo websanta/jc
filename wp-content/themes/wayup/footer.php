@@ -153,21 +153,41 @@ global $wayup_options;
 						</li>
 					</ul>
 				</div>
-				<div class="control__wrap">
-					<a href="#enter" class="control__enter popup-link-1">
-						<svg class="control__icon" width="19" height="17">
-							<use xlink:href="#login" />
-						</svg>
-						Вход
-					</a>
-					<a style="display: none;" href="cabinet.html" class="control__enter control__enter_cab">
-						<svg class="control__icon" width="16" height="16">
-							<use xlink:href="#user" />
-						</svg>
-						Личный кабинет
-					</a>
-					<a href="#reg" class="control__reg noise popup-link-2">Регистрация</a>
-				</div>
+
+				<!-- Auth block -->
+				<?php
+				if ('yes' === get_option('woocommerce_enable_myaccount_registration')) {
+					if (is_user_logged_in()) { ?>
+						<div class="control__wrap">
+							<?php if (!is_page(get_option('woocommerce_myaccount_page_id'))) { ?>
+								<a href="<?php echo wc_get_page_permalink('myaccount'); ?>" class="control__enter">
+									<svg class="control__icon" width="19" height="17">
+										<use xlink:href="#login" />
+									</svg>
+									Личный кабинет
+								</a>
+							<?php } ?>
+							<a href="<?php echo wp_logout_url(home_url()); ?>" class="control__reg noise">Выйти</a>
+						</div>
+					<?php } else { ?>
+						<div class="control__wrap">
+							<a href="#enter" class="control__enter popup-link-1">
+								<svg class="control__icon" width="19" height="17">
+									<use xlink:href="#login" />
+								</svg>
+								Вход
+							</a>
+							<a style="display: none;" href="cabinet.html" class="control__enter control__enter_cab">
+								<svg class="control__icon" width="16" height="16">
+									<use xlink:href="#user" />
+								</svg>
+								Личный кабинет
+							</a>
+							<a href="#reg" class="control__reg noise popup-link-2">Регистрация</a>
+						</div>
+				<?php }
+				} ?>
+
 			</div>
 		</div>
 		<?php if (!empty($wayup_options['footer_copyrights'])) { ?>
@@ -179,9 +199,16 @@ global $wayup_options;
 <?php wp_footer(); ?>
 
 <!-- MODAL WINDOWS-->
-<?php if (is_singular('product')) {
+<?php
+if (is_singular('product')) {
 	get_template_part('template-parts/order-popup');
-} ?>
+}
+
+// Auth modal windows - if WooCommerce auth is active
+if ('yes' === get_option('woocommerce_enable_myaccount_registration')) {
+	get_template_part('template-parts/auth');
+}
+?>
 
 </body>
 
