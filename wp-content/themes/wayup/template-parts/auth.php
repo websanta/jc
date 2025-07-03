@@ -71,84 +71,22 @@
 	<div class="forget">
 		<p class="forget__title modal-subtitle"><?php esc_html_e('Forgot password?', 'wayup'); ?></p>
 		<p class="forget__text modal-text"><?php esc_html_e('Enter your Email. You will be sent a verification code. After receiving the verification code, you will be able to choose a new password for your account.', 'wayup'); ?></p>
-		<form action="#" id="recover" class="log">
 
-			<span class="modal-сaution"><?php esc_html_e('The password has been sent to your email.', 'wayup'); ?></span>
-			<span class="modal-сaution"><?php esc_html_e('User with such email does not exist', 'wayup'); ?></span>
+		<form action="<?php echo esc_url(home_url('/my-account')); ?>" method="post" id="recover" class="log">
 
 			<div class="log__group">
-				<label for="email_mod">Email</label>
-				<input id="email_mod" type="email" name="email_mod" class="log__input">
+				<label for="email_mod"><?php esc_html_e('Email', 'wayup'); ?></label>
+				<input id="email_mod" type="email" name="user_login" class="log__input" autocomplete="username" required aria-required="true">
 			</div>
+
 			<div class="log__btn">
-				<input id="pass" type="submit" data-submit value="<?php echo esc_attr__('Send password', 'wayup'); ?>" class="btn" />
+				<?php wp_nonce_field('lost_password', 'woocommerce-lost-password-nonce'); ?>
+				<input type="hidden" name="wc_reset_password" value="true" />
+				<input id="pass" type="submit" value="<?php echo esc_attr__('Reset password', 'wayup'); ?>" class="btn" />
 			</div>
+
 		</form>
-		<a href="#enter" class="popup-link-1 link-more">
-			<svg width="18" height="20">
-				<use xlink:href="#nav-right" />
-			</svg>
-			<?php esc_html_e('back', 'wayup'); ?>
-		</a>
-	</div>
-	<!---------------------- Сonfirmation code ---------------------->
-	<div class="confirm">
-		<p class="confirm__title  modal-subtitle"><?php esc_html_e('Enter the confirmation code', 'wayup'); ?></p>
 
-		<form action="#" id="key" class="log">
-
-			<span class="modal-сaution"><?php esc_html_e('Invalid code', 'wayup'); ?></span>
-
-			<div class="log__group">
-				<label for="confirm_code"><?php esc_html_e('Verification code', 'wayup'); ?></label>
-				<input id="confirm_code" type="text" name="confirm" class="log__input">
-			</div>
-			<div class="log__btn">
-				<input id="confirm" type="submit" data-submit value="<?php echo esc_attr__('Confirm', 'wayup'); ?>" class="btn" />
-			</div>
-		</form>
-		<a href="#enter" class="popup-link-1 link-more">
-			<svg width="18" height="20">
-				<use xlink:href="#nav-right" />
-			</svg>
-			<?php esc_html_e('back', 'wayup'); ?>
-		</a>
-	</div>
-
-	<!---------------------- New password ---------------------->
-	<div class="new-pass">
-		<p class="new-pass__title  modal-subtitle"><?php esc_html_e('Create a new password', 'wayup'); ?></p>
-		<p class="new-pass__text modal-text"><?php esc_html_e('Password must be at least 9 characters long', 'wayup'); ?></p>
-
-		<form action="#" id="create" class="log">
-
-			<span class="modal-сaution"><?php esc_html_e('You have successfully changed your password', 'wayup'); ?></span>
-
-			<div class="log__group show-pass">
-				<label for="new-pass"><?php esc_html_e('New password', 'wayup'); ?></label>
-				<input id="new-pass" type="password" name="password_mod" class="log__input">
-				<span class="log__eye password-eye" data-target="#new-pass">
-					<svg width="34" height="22">
-						<use xlink:href="#eye" />
-					</svg>
-				</span>
-			</div>
-			<div class="log__group show-pass">
-				<label for="confirm-pass"><?php esc_html_e('Confirm password', 'wayup'); ?></label>
-				<input id="confirm-pass" type="password" name="password_mod" class="log__input">
-				<span class="log__eye password-eye" data-target="#confirm-pass">
-					<svg width="34" height="22">
-						<use xlink:href="#eye" />
-					</svg>
-				</span>
-			</div>
-			<div class="log__wrap">
-				<div class="log__btn">
-					<input type="submit" id="conf" data-submit value="<?php echo esc_attr__('Confirm', 'wayup'); ?>" class="btn" />
-				</div>
-				<a href="#enter" class="popup-link-1 log__enter"><?php esc_html_e('Login', 'wayup'); ?></a>
-			</div>
-		</form>
 		<a href="#enter" class="popup-link-1 link-more">
 			<svg width="18" height="20">
 				<use xlink:href="#nav-right" />
@@ -237,16 +175,16 @@
 			<input type="password" class="woocommerce-Input woocommerce-Input--text input-text" name="password" id="reg_password" autocomplete="new-password" required aria-required="true" />
 		</p> -->
 
-		<!-- <p><?php //esc_html_e('A link to set a new password will be sent to your email address.', 'woocommerce'); 
+		<!-- <p><?php //esc_html_e('A link to set a new password will be sent to your email address.', 'woocommerce');
 						?></p>
 
 		<p class="woocommerce-form-row form-row">
-			<?php //wp_nonce_field('woocommerce-register', 'woocommerce-register-nonce'); 
+			<?php //wp_nonce_field('woocommerce-register', 'woocommerce-register-nonce');
 			?>
-			<button type="submit" class="woocommerce-Button woocommerce-button button<?php //echo esc_attr(wc_wp_theme_get_element_class_name('button') ? ' ' . wc_wp_theme_get_element_class_name('button') : ''); 
-																																								?> woocommerce-form-register__submit" name="register" value="<?php //esc_attr_e('Register', 'woocommerce'); 
-																																																																																																																																						?>"><?php //esc_html_e('Register', 'woocommerce'); 
-																																																																																																																																																															?></button>
+			<button type="submit" class="woocommerce-Button woocommerce-button button<?php //echo esc_attr(wc_wp_theme_get_element_class_name('button') ? ' ' . wc_wp_theme_get_element_class_name('button') : '');
+																																								?> woocommerce-form-register__submit" name="register" value="<?php //esc_attr_e('Register', 'woocommerce');
+																																																																							?>"><?php //esc_html_e('Register', 'woocommerce');
+																																																																									?></button>
 		</p> -->
 
 	</form>
