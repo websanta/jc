@@ -7264,6 +7264,13 @@ button {
   display: flex;
 }
 
+/* ------------------- Pup-up Login ------------------- */
+
+#log,
+#regist {
+  margin-bottom: 40px;
+}
+
 /* ------------------- Страница магазина ------------------- */
 .products__detail .price .star-rating {
   color: #ffcc00;
