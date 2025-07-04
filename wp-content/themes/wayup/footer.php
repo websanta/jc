@@ -160,14 +160,14 @@ global $wayup_options;
 					if (is_user_logged_in()) { ?>
 						<div class="control__wrap">
 							<?php if (!is_page(get_option('woocommerce_myaccount_page_id'))) { ?>
-								<a href="<?php echo wc_get_page_permalink('myaccount'); ?>" class="control__enter">
+								<a href="<?php echo wc_get_page_permalink('myaccount') . '/orders'; ?>" class="control__enter">
 									<svg class="control__icon" width="19" height="17">
 										<use xlink:href="#login" />
 									</svg>
-									Личный кабинет
+									<?php esc_html_e('Personal account', 'wayup'); ?>
 								</a>
 							<?php } ?>
-							<a href="<?php echo wp_logout_url(home_url()); ?>" class="control__reg noise">Выйти</a>
+							<a href="<?php echo wp_logout_url(home_url()); ?>" class="control__reg noise"><?php esc_html_e('Log out', 'wayup'); ?></a>
 						</div>
 					<?php } else { ?>
 						<div class="control__wrap">
@@ -175,15 +175,9 @@ global $wayup_options;
 								<svg class="control__icon" width="19" height="17">
 									<use xlink:href="#login" />
 								</svg>
-								Вход
+								<?php esc_html_e('Log in', 'wayup'); ?>
 							</a>
-							<a style="display: none;" href="cabinet.html" class="control__enter control__enter_cab">
-								<svg class="control__icon" width="16" height="16">
-									<use xlink:href="#user" />
-								</svg>
-								Личный кабинет
-							</a>
-							<a href="#reg" class="control__reg noise popup-link-2">Регистрация</a>
+							<a href="#reg" class="control__reg noise popup-link-2"><?php esc_html_e('Register', 'wayup'); ?></a>
 						</div>
 				<?php }
 				} ?>

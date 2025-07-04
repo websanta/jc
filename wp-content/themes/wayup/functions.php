@@ -675,3 +675,16 @@ function wayup_woocommerce_save_account_details($user_id)
 {
 	update_user_meta($user_id, 'billing_phone', sanitize_text_field($_POST['billing_phone']));
 }
+
+// Removing unused sections from MuAccount Page
+add_filter('woocommerce_account_menu_items', 'wayup_remove_my_account_links');
+function wayup_remove_my_account_links($menu_links)
+{
+	unset($menu_links['dashboard']); // Главная
+	unset($menu_links['downloads']); // Файлы
+	unset($menu_links['payment-methods']); // Способ оплаты
+
+	return $menu_links;
+}
+
+add_filter('woocommerce_cart_needs_shipping_address', '__return_false');

@@ -105,8 +105,8 @@
 	<form id="regist" class="log" method="post">
 		<div class="log__group">
 			<div class="log__group">
-				<label for="billing_first_name"><?php esc_html_e('Name', 'wayup'); ?></label>
-				<input id="billing_first_name" type="text" name="billing_first_name" class="log__input" autocomplete="username" value="<?php echo (! empty($_POST['billing_first_name'])) ? esc_attr(wp_unslash($_POST['billing_first_name'])) : ''; ?>" required aria-required="true">
+				<label for="billing_first_name_popup_reg"><?php esc_html_e('Name', 'wayup'); ?></label>
+				<input id="billing_first_name_popup_reg" type="text" name="billing_first_name" class="log__input" autocomplete="username" value="<?php echo (! empty($_POST['billing_first_name'])) ? esc_attr(wp_unslash($_POST['billing_first_name'])) : ''; ?>" required aria-required="true">
 			</div>
 
 			<div class="log__group">
@@ -115,8 +115,8 @@
 			</div>
 
 			<div class="log__group">
-				<label for="billing_phone"><?php esc_html_e('Phone', 'wayup'); ?></label>
-				<input id="billing_phone" type="tel" name="billing_phone" class="log__input" value="<?php echo (! empty($_POST['billing_phone'])) ? esc_attr(wp_unslash($_POST['billing_phone'])) : ''; ?>" required aria-required="true">
+				<label for="billing_phone_popup_reg"><?php esc_html_e('Phone', 'wayup'); ?></label>
+				<input id="billing_phone_popup_reg" type="tel" name="billing_phone" class="log__input" value="<?php echo (! empty($_POST['billing_phone'])) ? esc_attr(wp_unslash($_POST['billing_phone'])) : ''; ?>" required aria-required="true">
 			</div>
 
 			<div class="log__group show-pass">

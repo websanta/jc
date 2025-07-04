@@ -32,23 +32,19 @@ do_action('woocommerce_before_edit_account_form');
 
 	<div class="avatar">
 		<div class="avatar__img">
-			<img src="<?php
-								echo esc_url($avatar_url);
-								?>" alt="<?php echo esc_attr('Personal photo', 'wayup'); ?>">
-			<a href="#" title="<?php echo esc_attr('Delete Avatar', 'wayup'); ?>" class="avatar__delete"></a>
-			<!-- <p>
-				<label for="account_avatar">Аватар</label>
-				<input type="file" name="account_avatar" id="account_avatar" accept="image/*">
-			</p> -->
+			<img src="<?php echo esc_url(get_avatar_url(get_current_user_id(), array('size' => 200))); ?>" alt="<?php echo esc_attr('Personal photo', 'wayup'); ?>">
+			<a href="https://gravatar.com/" title="<?php echo esc_attr('Change avatar', 'wayup'); ?>" class="avatar__delete"></a>
 		</div>
 		<div class="avatar__load">
-			<button type="button">
-				<svg>
-					<use xlink:href="#camera" />
-				</svg>
-				<?php esc_html_e('Change avatar', 'wayup'); ?>
-			</button>
-			<input id="avatar-img" type="file" name="photo">
+			<a href="https://gravatar.com/" title="<?php echo esc_attr('Change avatar', 'wayup'); ?>">
+				<button id="avatar-btn" type="button">
+					<svg>
+						<use xlink:href="#camera" />
+					</svg>
+					<?php esc_html_e('Change avatar', 'wayup'); ?>
+				</button>
+			</a>
+			<!-- <input id="avatar-img" type="file" name="photo"> -->
 		</div>
 	</div>
 

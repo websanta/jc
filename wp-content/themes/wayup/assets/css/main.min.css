@@ -2458,7 +2458,8 @@ button {
 }
 
 .log label,
-.woocommerce-checkout label {
+.woocommerce-checkout label,
+.woocommerce-address-fields label {
   display: inline-block;
   margin: 0 0 7px;
   position: relative;
@@ -2476,7 +2477,8 @@ button {
   color: #f33251;
 }
 
-.woocommerce-checkout .col2-set label span {
+.woocommerce-checkout .col2-set label span,
+.woocommerce-address-fields label span:not(.optional) {
   font-size: 23px;
   position: absolute;
   top: -4px;
@@ -2501,7 +2503,8 @@ button {
 }
 
 .log__input,
-.pay .input-text {
+.pay .input-text,
+.cabinet .input-text {
   display: block;
   width: 100%;
   /* max-width: 460px; */
@@ -7298,6 +7301,37 @@ button {
 .cabinet .woocommerce-notices-wrapper>.woocommerce-message {
   padding: 10px;
   margin-bottom: 10px;
+}
+
+#avatar-btn {
+  cursor: pointer;
+}
+
+.woocommerce-MyAccount-content a {
+  font-weight: bold;
+}
+
+.woocommerce-MyAccount-content a:hover {
+  color: #26afff;
+  transition: all .25s ease .1s;
+}
+
+/* ------------------- MyOrders SubPage ------------------- */
+.woocommerce-orders-table th,
+.woocommerce-orders-table td {
+  border: 1px solid #e3e3e3;
+  padding: 5px 10px;
+}
+
+/* ------------------- MyAddress SubPage ------------------- */
+.woocommerce-address-fields__field-wrapper {
+  width: 50%;
+  margin-bottom: 40px;
+}
+
+.cabinet .form-row,
+.address__edit_title {
+  margin-bottom: 20px;
 }
 
 /* ------------------- Страница магазина ------------------- */
