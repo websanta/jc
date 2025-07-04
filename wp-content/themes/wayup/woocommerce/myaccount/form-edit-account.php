@@ -26,127 +26,102 @@ defined('ABSPATH') || exit;
 do_action('woocommerce_before_edit_account_form');
 ?>
 
-<form action="#" id="displayMessage" class="cabinet__form">
+<form action="" method="post" enctype="multipart/form-data" id="displayMessage" class="cabinet__form">
+
+	<?php do_action('woocommerce_edit_account_form_start'); ?>
+
 	<div class="avatar">
 		<div class="avatar__img">
-			<img src="img/avatar.jpg" alt="Личное фото">
-			<a href="#" title="Удалить аватарку" class="avatar__delete"></a>
+			<img src="<?php
+								echo esc_url($avatar_url);
+								?>" alt="<?php echo esc_attr('Personal photo', 'wayup'); ?>">
+			<a href="#" title="<?php echo esc_attr('Delete Avatar', 'wayup'); ?>" class="avatar__delete"></a>
+			<!-- <p>
+				<label for="account_avatar">Аватар</label>
+				<input type="file" name="account_avatar" id="account_avatar" accept="image/*">
+			</p> -->
 		</div>
 		<div class="avatar__load">
 			<button type="button">
 				<svg>
 					<use xlink:href="#camera" />
 				</svg>
-				Сменить аватарку
+				<?php esc_html_e('Change avatar', 'wayup'); ?>
 			</button>
 			<input id="avatar-img" type="file" name="photo">
 		</div>
 	</div>
+
 	<div class="edit">
-		<a href="#" class="exit">
-			<svg class="exit__icon" width="17" height="15">
-				<use xlink:href="#login" />
-			</svg>
-			Выход
-		</a>
-		<span class="modal-сaution">Личные данные успешно изменены</span>
+		<span class="modal-сaution"><?php esc_html_e('Personal data successfully changed', 'wayup'); ?></span>
 		<div class="edit__block">
 			<div class="edit__group">
-				<label>Имя</label>
-				<input type="text" name="name1" class="edit__input">
+				<label for="account_first_name"><?php esc_html_e('First name', 'wayup'); ?></label>
+				<input id="account_first_name" type="text" name="account_first_name" class="edit__input" autocomplete="given-name" value="<?php echo esc_attr($user->first_name); ?>" aria-required="true">
 			</div>
 			<div class="edit__group">
-				<label>Email</label>
-				<input type="email" name="email1" class="edit__input">
+				<label for="account_last_name"><?php esc_html_e('Last name', 'wayup'); ?></label>
+				<input id="account_last_name" type="text" name="account_last_name" class="edit__input" autocomplete="family-name" value="<?php echo esc_attr($user->last_name); ?>">
 			</div>
 			<div class="edit__group">
-				<label>Телефон</label>
-				<input type="tel" name="tel1" class="edit__input">
+				<label for="account_display_name"><?php esc_html_e('Display name', 'wayup'); ?></label>
+				<input id="account_display_name" type="text" name="account_display_name" class="edit__input" aria-describedby="account_display_name_description" value="<?php echo esc_attr($user->display_name); ?>" aria-required="true">
 			</div>
+			<div class="edit__group">
+				<label for="account_email"><?php esc_html_e('Email', 'wayup'); ?></label>
+				<input id="account_email" type="email" name="account_email" class="edit__input" autocomplete="email" value="<?php echo esc_attr($user->user_email); ?>" aria-required="true">
+			</div>
+			<div class="edit__group">
+				<label for="account_phone"><?php esc_html_e('Phone', 'wayup'); ?></label>
+				<input id="account_phone" type="tel" name="billing_phone" class="edit__input" value="<?php echo esc_attr(get_user_meta(get_current_user_id(), 'billing_phone', true)); ?>">
+			</div>
+
+			<?php do_action('woocommerce_edit_account_form_fields'); ?>
+
 			<div class="edit__group show-pass">
-				<label>Новый пароль</label>
-				<input id="edit-pass" type="password" name="password1" class="edit__input">
+				<label for="password_current"><?php esc_html_e('Current password', 'wayup'); ?></label>
+				<input id="password_current" type="password" name="password_current" class="edit__input" autocomplete="off">
 				<span class="edit__eye password-eye" data-target="#edit-pass">
 					<svg width="34" height="22">
 						<use xlink:href="#eye" />
 					</svg>
 				</span>
 			</div>
-			<div class="edit__btn">
-				<input type="submit" id="save-edit" data-submit value="Сохранить" class="btn" />
+
+			<div class="edit__group show-pass">
+				<label for="password_1"><?php esc_html_e('New password', 'wayup'); ?></label>
+				<input id="password_1" type="password" name="password_1" class="edit__input" autocomplete="off">
+				<span class="edit__eye password-eye" data-target="#edit-pass">
+					<svg width="34" height="22">
+						<use xlink:href="#eye" />
+					</svg>
+				</span>
 			</div>
+
+			<div class="edit__group show-pass">
+				<label for="password_2"><?php esc_html_e('Confirm new password', 'wayup'); ?></label>
+				<input id="password_2" type="password" name="password_2" class="edit__input" autocomplete="off">
+				<span class="edit__eye password-eye" data-target="#edit-pass">
+					<svg width="34" height="22">
+						<use xlink:href="#eye" />
+					</svg>
+				</span>
+			</div>
+
+			<?php do_action('woocommerce_edit_account_form'); ?>
+
+			<div class="edit__btn">
+				<?php wp_nonce_field('save_account_details', 'save-account-details-nonce'); ?>
+				<input type="submit" id="save-edit" name="save_account_details" value="<?php echo esc_attr('Save', 'wayup'); ?>" class="btn" />
+				<input type="hidden" name="action" value="save_account_details" />
+			</div>
+			<?php //do_action('woocommerce_save_account_details', get_current_user_id());
+			?>
+			<?php do_action('woocommerce_edit_account_form_end'); ?>
+
 		</div>
 	</div>
-</form>
 
-<form class="woocommerce-EditAccountForm edit-account" action="" method="post" <?php do_action('woocommerce_edit_account_form_tag'); ?>>
-
-	<?php do_action('woocommerce_edit_account_form_start'); ?>
-
-	<p class="woocommerce-form-row woocommerce-form-row--first form-row form-row-first">
-		<label for="account_first_name"><?php esc_html_e('First name', 'woocommerce'); ?>&nbsp;<span class="required" aria-hidden="true">*</span></label>
-		<input type="text" class="woocommerce-Input woocommerce-Input--text input-text" name="account_first_name" id="account_first_name" autocomplete="given-name" value="<?php echo esc_attr($user->first_name); ?>" aria-required="true" />
-	</p>
-	<p class="woocommerce-form-row woocommerce-form-row--last form-row form-row-last">
-		<label for="account_last_name"><?php esc_html_e('Last name', 'woocommerce'); ?>&nbsp;<span class="required" aria-hidden="true">*</span></label>
-		<input type="text" class="woocommerce-Input woocommerce-Input--text input-text" name="account_last_name" id="account_last_name" autocomplete="family-name" value="<?php echo esc_attr($user->last_name); ?>" aria-required="true" />
-	</p>
-	<div class="clear"></div>
-
-	<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-		<label for="account_display_name"><?php esc_html_e('Display name', 'woocommerce'); ?>&nbsp;<span class="required" aria-hidden="true">*</span></label>
-		<input type="text" class="woocommerce-Input woocommerce-Input--text input-text" name="account_display_name" id="account_display_name" aria-describedby="account_display_name_description" value="<?php echo esc_attr($user->display_name); ?>" aria-required="true" /> <span id="account_display_name_description"><em><?php esc_html_e('This will be how your name will be displayed in the account section and in reviews', 'woocommerce'); ?></em></span>
-	</p>
-	<div class="clear"></div>
-
-	<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-		<label for="account_email"><?php esc_html_e('Email address', 'woocommerce'); ?>&nbsp;<span class="required" aria-hidden="true">*</span></label>
-		<input type="email" class="woocommerce-Input woocommerce-Input--email input-text" name="account_email" id="account_email" autocomplete="email" value="<?php echo esc_attr($user->user_email); ?>" aria-required="true" />
-	</p>
-
-	<?php
-	/**
-	 * Hook where additional fields should be rendered.
-	 *
-	 * @since 8.7.0
-	 */
-	do_action('woocommerce_edit_account_form_fields');
-	?>
-
-	<fieldset>
-		<legend><?php esc_html_e('Password change', 'woocommerce'); ?></legend>
-
-		<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-			<label for="password_current"><?php esc_html_e('Current password (leave blank to leave unchanged)', 'woocommerce'); ?></label>
-			<input type="password" class="woocommerce-Input woocommerce-Input--password input-text" name="password_current" id="password_current" autocomplete="off" />
-		</p>
-		<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-			<label for="password_1"><?php esc_html_e('New password (leave blank to leave unchanged)', 'woocommerce'); ?></label>
-			<input type="password" class="woocommerce-Input woocommerce-Input--password input-text" name="password_1" id="password_1" autocomplete="off" />
-		</p>
-		<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-			<label for="password_2"><?php esc_html_e('Confirm new password', 'woocommerce'); ?></label>
-			<input type="password" class="woocommerce-Input woocommerce-Input--password input-text" name="password_2" id="password_2" autocomplete="off" />
-		</p>
-	</fieldset>
-	<div class="clear"></div>
-
-	<?php
-	/**
-	 * My Account edit account form.
-	 *
-	 * @since 2.6.0
-	 */
-	do_action('woocommerce_edit_account_form');
-	?>
-
-	<p>
-		<?php wp_nonce_field('save_account_details', 'save-account-details-nonce'); ?>
-		<button type="submit" class="woocommerce-Button button<?php echo esc_attr(wc_wp_theme_get_element_class_name('button') ? ' ' . wc_wp_theme_get_element_class_name('button') : ''); ?>" name="save_account_details" value="<?php esc_attr_e('Save changes', 'woocommerce'); ?>"><?php esc_html_e('Save changes', 'woocommerce'); ?></button>
-		<input type="hidden" name="action" value="save_account_details" />
-	</p>
-
-	<?php do_action('woocommerce_edit_account_form_end'); ?>
 </form>
 
 <?php do_action('woocommerce_after_edit_account_form'); ?>

@@ -668,3 +668,10 @@ function wayup_user_register($user_id)
 		update_user_meta($user_id, 'billing_first_name', sanitize_text_field($_POST['billing_first_name']));
 	}
 }
+
+// Updating user phone
+add_action('woocommerce_save_account_details', 'wayup_woocommerce_save_account_details');
+function wayup_woocommerce_save_account_details($user_id)
+{
+	update_user_meta($user_id, 'billing_phone', sanitize_text_field($_POST['billing_phone']));
+}

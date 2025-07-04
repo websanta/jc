@@ -7271,6 +7271,35 @@ button {
   margin-bottom: 40px;
 }
 
+/* ------------------- MyAccount Page ------------------- */
+.menu__myaccount {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0 0 20px 0;
+  font-size: 16px;
+}
+
+.menu__myaccount li {
+  padding: 10px 20px;
+}
+
+.menu__myaccount a:hover {
+  background: #eee;
+  border-radius: 5px;
+  color: #26afff;
+  transition: all .25s ease .1s;
+}
+
+.cabinet .woocommerce-error {
+  margin: 20px 0;
+}
+
+.cabinet .woocommerce-notices-wrapper>.woocommerce-message {
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
 /* ------------------- Страница магазина ------------------- */
 .products__detail .price .star-rating {
   color: #ffcc00;
