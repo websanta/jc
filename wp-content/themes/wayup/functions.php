@@ -108,6 +108,7 @@ function wayup_setup()
 	add_image_size('testimonial-vertical-thumb', 225, 332, true);
 	add_image_size('feature-thumb', 438, 455, true);
 	add_image_size('news-thumb', 733, 476, true);
+	// add_image_size('horizontal-crop', 600, 300, array('top', 'center'));
 }
 add_action('after_setup_theme', 'wayup_setup');
 
@@ -200,7 +201,7 @@ function wayup_scripts()
 	// wp_enqueue_script('goodshare', 'https://cdn.jsdelivr.net/npm/goodshare.js@4/goodshare.min.js', array(), '', true);
 
 	wp_enqueue_script('wayup-common', get_template_directory_uri() . '/assets/js/common.min.js', array(), '1.0', true);
-	wp_enqueue_script('wayup-vendor', get_template_directory_uri() . '/assets/js/vendor.min.js', array(), '1.0', true);
+	wp_enqueue_script('wayup-vendor', get_template_directory_uri() . '/assets/js/vendor.min.js', array('jquery'), '1.0', true);
 	wp_enqueue_script('wayup-svg-sprite', get_template_directory_uri() . '/assets/img/svg-sprite/svg-sprite.js', array(), '', false);
 
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
@@ -688,3 +689,17 @@ function wayup_remove_my_account_links($menu_links)
 }
 
 add_filter('woocommerce_cart_needs_shipping_address', '__return_false');
+
+// Расширенный поиск по метаполям
+add_filter('posts_search', 'custom_search_query', 10, 2);
+function custom_search_query($search, $wp_query)
+{
+	if (! empty($search) && $wp_query->is_search) {
+		global $wpdb;
+
+		$search = " AND ({$wpdb->posts}.post_title LIKE '%{$wp_query->query_vars['s']}%'";
+		$search .= " OR {$wpdb->posts}.post_content LIKE '%{$wp_query->query_vars['s']}%'";
+		$search .= " OR EXISTS (SELECT * FROM {$wpdb->postmeta} WHERE post_id = {$wpdb->posts}.ID AND meta_value LIKE '%{$wp_query->query_vars['s']}%'))";
+	}
+	return $search;
+}

@@ -13,7 +13,7 @@ global $wayup_options;
 		<div class="help__block">
 			<h2 class="help__title secondary-title"><span>Кому мы</span> помогаем</h2>
 			<p class="help__descr">Мы фокусируемся на юридических вопросах, актуальных для успешного современного бизнеса</p>
-			<a href="contacts.html#callback" class="help__btn btn popup-link">Получить консультацию</a>
+			<a href="<?php echo esc_url(get_permalink(get_page_by_path('contacts')->ID), 'wayup'); ?>" class="help__btn btn popup-link">Получить консультацию</a>
 		</div>
 		<ul class="help__list">
 			<li class="help__item">
@@ -45,7 +45,7 @@ global $wayup_options;
 				<p>Мы придерживаемся принципа, что первоклассный юрисконсульт должен быть доступен для компаний всех размеров, у нас инновационный подход к традиционной культуре юридической фирмы.</p>
 				<p>Будь то новое бизнес-предприятие, инвестиционный раунд, стратегическое партнерство или сложный корпоративный спор, <span>мы здесь, чтобы помочь вам построить и поддержать свою мечту.</span></p>
 			</div>
-			<a href="about.html" class="choice__btn noise">
+			<a href="<?php echo esc_url(get_permalink(get_page_by_path('about')->ID), 'wayup'); ?>" class="choice__btn noise">
 				Читать больше о компании
 				<svg width="18" height="20">
 					<use xlink:href="#nav-right" />
@@ -61,7 +61,7 @@ global $wayup_options;
 	<div class="wrapper">
 		<div class="connect__wrap">
 			<h3 class="connect__title">Свяжитесь с нами, чтобы узнать, как&nbsp;мы можем помочь вашему бизнесу</h3>
-			<a href="contacts.html#callback" class="connect__btn btn-white popup-link">Связаться с нами</a>
+			<a href="<?php echo esc_url(get_permalink(get_page_by_path('contacts')->ID), 'wayup'); ?>" class="connect__btn btn-white popup-link">Связаться с нами</a>
 		</div>
 		<div class="connect__img"></div>
 	</div>

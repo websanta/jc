@@ -67,11 +67,13 @@ function wayup_get_breadcrumbs()
             echo $before . get_the_time('F') . $after;
         } elseif (is_year()) {
             echo $before . get_the_time('Y') . $after;
+        } elseif (is_shop()) {
+            echo $before . get_the_title(wc_get_page_id('shop')) . $after;
         } elseif (is_single() && !is_attachment()) {
             if (get_post_type() == 'product') {
                 $post_type = get_post_type_object(get_post_type());
-                $slug = $post_type->rewrite;
-                printf($link, $home_link . '/' . $slug['slug'] . '/', 'Магазин');
+                $slug = basename(wc_get_page_permalink('shop'));
+                printf($link, $home_link . $slug . '/', 'Магазин');
                 if ($show_current == 1) echo $delimiter . $before . $short_name_product . $after;
             } else if (get_post_type() != 'post') {
                 $post_type = get_post_type_object(get_post_type());

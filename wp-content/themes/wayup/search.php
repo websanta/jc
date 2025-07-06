@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The template for displaying search results pages
  *
@@ -10,44 +11,50 @@
 get_header();
 ?>
 
-	<main id="primary" class="site-main">
-
-		<?php if ( have_posts() ) : ?>
-
-			<header class="page-header">
-				<h1 class="page-title">
-					<?php
-					/* translators: %s: search query. */
-					printf( esc_html__( 'Search Results for: %s', 'wayup' ), '<span>' . get_search_query() . '</span>' );
-					?>
-				</h1>
-			</header><!-- .page-header -->
-
+<main id="primary" class="site-main">
+	<div class="search__main wrapper">
+		<h1 class="page-title">
 			<?php
-			/* Start the Loop */
-			while ( have_posts() ) :
-				the_post();
+			printf(
+				esc_html__('Результаты поиска: %s', 'wayup'),
+				'<span>' . get_search_query() . '</span>'
+			);
+			?>
+		</h1>
 
-				/**
-				 * Run the loop for the search to output the results.
-				 * If you want to overload this in a child theme then include a file
-				 * called content-search.php and that will be used instead.
-				 */
-				get_template_part( 'template-parts/content', 'search' );
+		<?php if (have_posts()) : ?>
+			<div class="search-results">
+				<?php
+				// Модифицируем запрос для включения кастомных типов
+				function extend_search($query)
+				{
+					if ($query->is_search && ! is_admin()) {
+						$query->set('post_type', array('post', 'page', 'product', 'custom_post_type')); // Укажите нужные типы
+					}
+					return $query;
+				}
+				add_filter('pre_get_posts', 'extend_search');
 
-			endwhile;
+				// Цикл вывода результатов
+				while (have_posts()) : the_post();
+					get_template_part('template-parts/content', 'search');
+				endwhile;
 
-			the_posts_navigation();
-
-		else :
-
-			get_template_part( 'template-parts/content', 'none' );
-
-		endif;
-		?>
-
-	</main><!-- #main -->
+				// Пагинация
+				the_posts_pagination(array(
+					'prev_text' => '«',
+					'next_text' => '»',
+				));
+				?>
+			</div>
+		<?php else : ?>
+			<div class="no-results">
+				<p><?php esc_html_e('Ничего не найдено.', 'textdomain'); ?></p>
+				<?php get_search_form(); ?>
+			</div>
+		<?php endif; ?>
+	</div>
+</main>
 
 <?php
-get_sidebar();
 get_footer();

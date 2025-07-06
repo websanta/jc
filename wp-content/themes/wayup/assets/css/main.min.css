@@ -1060,9 +1060,9 @@ button {
   margin: 0 auto 50px;
 }
 
-.offer__btn:before {
+/* .offer__btn:before {
   content: 'Бесплатная консультация';
-}
+} */
 
 .offer__video {
   display: -webkit-box;
@@ -1240,9 +1240,9 @@ button {
   margin-left: auto;
 }
 
-.help__btn:before {
+/* .help__btn:before {
   content: 'Получить консультацию';
-}
+} */
 
 .help__icon {
   height: 50px;
@@ -1401,9 +1401,9 @@ button {
   margin-top: 37px;
 }
 
-.connect__btn:before {
+/* .connect__btn:before {
   content: 'Связаться с нами';
-}
+} */
 
 .connect__wrap {
   margin: -59px 30px 0 14.3%;
@@ -1816,7 +1816,7 @@ button {
 
 .services__btn:before {
   width: 182px;
-  content: 'Все услуги';
+  /* content: 'Все услуги'; */
 }
 
 .services__list {
@@ -1945,7 +1945,7 @@ button {
 
 .services__order:before {
   padding-top: 3px;
-  content: 'Подробнее';
+  /* content: 'Подробнее'; */
   color: rgba(255, 255, 255, 0.7);
   width: 154px !important;
   border: 2px solid #fff;
@@ -2057,7 +2057,7 @@ button {
 .news .btn:before {
   width: 182px;
   padding-top: 3px;
-  content: 'Все новости';
+  /* content: 'Все новости'; */
   color: #26afff;
 }
 
@@ -3003,7 +3003,7 @@ button {
   margin-left: -30px;
 }
 
-.inner-page .tabs__wrap {
+.services .tabs__wrap {
   margin: 13px 0 0;
 }
 
@@ -3011,7 +3011,8 @@ button {
   margin-right: 33px;
 }
 
-.inner-page .services {
+.inner-page .services,
+.inner-page .features {
   padding: 80px 0 120px;
 }
 
@@ -3026,6 +3027,20 @@ button {
 
 .inner-page .services__item {
   margin: 45px 40px;
+}
+
+/* Page Features */
+.feature .inner__img {
+  display: grid;
+  place-items: center;
+}
+
+.feature .inner__img img {
+  max-width: 70%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: top center;
 }
 
 /* Page inner */
@@ -3169,7 +3184,7 @@ button {
 }
 
 .inner__btn:before {
-  content: 'Заказать';
+  /* content: 'Заказать'; */
   width: 154px;
 }
 
@@ -7267,11 +7282,166 @@ button {
   display: flex;
 }
 
+/* Moving Search X button */
+input[type="search"],
+.shop .wp-block-search__input {
+  padding-right: 50px;
+}
+
+/* ------------------- Pup-up Call Me ------------------- */
+
+.callme-form .log__group {
+padding-bottom: 0;
+}
+
+.callme-form .log__btn {
+  margin-top: 0;
+}
+
 /* ------------------- Pup-up Login ------------------- */
 
 #log,
 #regist {
   margin-bottom: 40px;
+}
+
+/* ------------------- Serach results page ------------------- */
+.search__main.wrapper,
+.search__main-none.wrapper {
+  margin-top: 92px;
+  margin-bottom: 105px;
+}
+
+.search__main.wrapper header,
+.search__main-none.wrapper header {
+  margin-bottom: 20px;
+}
+
+/* Основные стили карточки результата */
+.search-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--accent-color, #3f51b5);
+}
+
+.search-item:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Заголовок */
+.entry-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.entry-title a {
+  color: #222;
+  text-decoration: none;
+  background: linear-gradient(to right, currentColor 0%, currentColor 100%);
+  background-size: 0 2px;
+  background-position: 0 95%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.entry-title a:hover {
+  color: var(--accent-color, #3f51b5);
+  background-size: 100% 2px;
+}
+
+/* Мета-информация */
+.entry-meta {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.entry-meta::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, #eee, transparent);
+}
+
+/* Тип записи */
+.post-type-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #f5f5f5;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-color, #3f51b5);
+}
+
+/* Краткое описание */
+.entry-summary {
+  color: #444;
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.entry-summary p {
+  margin: 0;
+}
+
+/* Выделение совпадений в тексте */
+.search-highlight {
+  background-color: rgba(255, 235, 59, 0.3);
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .search-item {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .entry-title {
+    font-size: 1.3rem;
+  }
+}
+
+/* Анимация появления */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-item {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Для разных типов записей */
+.search-item.post {
+  border-left-color: #4CAF50;
+}
+
+.search-item.page {
+  border-left-color: #2196F3;
+}
+
+.search-item.product {
+  border-left-color: #FF5722;
 }
 
 /* ------------------- MyAccount Page ------------------- */

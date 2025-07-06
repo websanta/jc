@@ -72,10 +72,10 @@
 						$label = '<span>Tw</span>';
 						$class = 'social__icon_tw';
 						$svg = '
-							<svg width="18" height="15">
-								<use xlink:href="#twitter"/>
-							</svg>
-						';
+								<svg width="18" height="15">
+									<use xlink:href="#twitter"/>
+								</svg>
+							';
 					} else if ($social == 'IG link') {
 						$label = '';
 						$class = 'social__icon_inst';
@@ -108,16 +108,6 @@
 						<span class="heading__bag-count"><?php echo esc_html($woocommerce->cart->cart_contents_count); ?></span>
 					</a>
 				<?php } ?>
-				<div class="language">
-					<ul>
-						<li class="lang-item active">
-							<a href="#">Ru</a>
-						</li>
-						<li class="lang-item">
-							<a href="#">En</a>
-						</li>
-					</ul>
-				</div>
 			</div>
 
 			<!-- Auth block -->
@@ -158,7 +148,7 @@
 
 			<div class="navigation__wrap">
 				<?php if (!empty($wayup_options['header_phone'])) { ?>
-					<a href="tel:<?php esc_html_e($wayup_options['header_phone'], 'wayup'); ?>" class="call popup-link-1">
+					<a href="#call" class="call popup-link-1">
 						<div class="call__icon btn">
 							<svg width="22" height="22">
 								<use xlink:href="#phone-solid" />
