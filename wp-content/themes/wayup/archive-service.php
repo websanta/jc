@@ -25,7 +25,7 @@ global $wayup_options;
 			<p class="tabs__descr">
 				<?php
 				if (!empty($wayup_options['servicearchivedesc'])) {
-					echo $wayup_options['servicearchivedesc'];
+					esc_html_e($wayup_options['servicearchivedesc'], 'wayup');
 				}
 				?>
 			</p>
@@ -95,8 +95,8 @@ global $wayup_options;
 							<li class="services__item services__item_<?php esc_attr_e($service_icon_style, 'wayup'); ?>">
 								<h3 class="services__heading"><?php the_title(); ?></h3>
 								<p class="services__descr"><?php the_excerpt(); ?></p>
-								<p class="services__price"><?php echo $wayup_options['servicecurrency'];
-																						echo $price; ?></p>
+								<p class="services__price"><?php esc_html_e($wayup_options['servicecurrency'], 'wayup');
+																						esc_html_e($price, 'wayup'); ?></p>
 								<a href="<?php the_permalink(); ?>" class="services__order btn">Подробнее</a>
 								<div class="services__bg services__bg_<?php esc_attr_e($service_icon_style, 'wayup'); ?>"></div>
 							</li>

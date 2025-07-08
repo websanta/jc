@@ -12,16 +12,15 @@ class Wayup_Price_Woo_Widget extends WP_Widget
 		/* Widget settings. */
 		$widget_ops = array(
 			'classname' => 'wayup_price_woo_widget',
-			'description' => 'Виджет фильтра товаров по цене'
+			'description' => esc_html__('Product filter widget by price', 'wayup')
 		);
 		/* Widget control settings. */
 		$control_ops = array(
-			// 'width'		=> 500,
-			// 'height'	=> 450,
 			'id_base'	=> 'wayup_price_woo_widget'
 		);
+		$header = esc_html__('Wayup Woo | Filter by price', 'wayup');
 		/* Create the widget. */
-		parent::__construct('wayup_price_woo_widget', 'Wayup Woo | Фильтр по цене', $widget_ops, $control_ops);
+		parent::__construct('wayup_price_woo_widget', $header, $widget_ops, $control_ops);
 	}
 
 	/**
@@ -150,8 +149,8 @@ class Wayup_Price_Woo_Widget extends WP_Widget
 
 	?>
 		<p>
-			<label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Rating', 'wayup') ?></label>
-			<input type="text" class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" value="<?php echo $instance['title']; ?>" />
+			<label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Rating', 'wayup') ?></label>
+			<input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" value="<?php echo esc_attr($instance['title']); ?>" />
 		</p>
 
 <?php

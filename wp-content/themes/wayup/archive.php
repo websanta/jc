@@ -24,7 +24,7 @@ global $wp_query;
 									$news_categories = wp_get_post_terms(get_the_ID(), 'news-category');
 									foreach ($news_categories as $category) {
 									?>
-										<li><a href="<?php echo get_term_link($category); ?>"><?php echo $category->name; ?></a></li>
+										<li><a href="<?php esc_url(get_term_link($category), 'wayup'); ?>"><?php esc_html_e($category->name, 'wayup'); ?></a></li>
 									<?php
 									}
 									?>
@@ -35,7 +35,7 @@ global $wp_query;
 									<svg width="13" height="13">
 										<use xlink:href="#time" />
 									</svg>
-									<p class="add-time__date"><?php echo get_the_date(); ?></p>
+									<p class="add-time__date"><?php esc_html_e(get_the_date(), 'wayup'); ?></p>
 								</div>
 								<div class="rate"></div>
 								<div class="share">

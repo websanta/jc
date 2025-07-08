@@ -123,8 +123,8 @@ class Wayup_Categories_Woo_Widget extends WP_Widget
 
 	?>
 		<p>
-			<label for="<?php echo $this->get_field_id('title'); ?>"><?php _e('Rating', 'wayup') ?></label>
-			<input type="text" class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" value="<?php echo $instance['title']; ?>" />
+			<label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php _e('Rating', 'wayup') ?></label>
+			<input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" value="<?php echo esc_attr($instance['title']); ?>" />
 		</p>
 
 <?php

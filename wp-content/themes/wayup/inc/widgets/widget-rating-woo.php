@@ -92,8 +92,7 @@ class Wayup_Rating_Woo_Widget extends WC_Widget
 		$base_link     = remove_query_arg('paged', $this->get_current_page_url());
 
 		// Не используем, поскольку дублирует заголовок с не с нужной разметкой
-		// $this->widget_start($args, $instance);
-		echo $args['before_widget'];
+		echo wp_kses_post($args['before_widget']);
 
 		// Заголовок виджета
 		if (!empty($instance['title'])) {
@@ -142,8 +141,7 @@ class Wayup_Rating_Woo_Widget extends WC_Widget
 		echo '</ul>';
 
 		// Отключаем, поскольку не используем widget_start()
-		// $this->widget_end($args);
-		echo $args['after_widget'];
+		echo wp_kses_post($args['after_widget']);
 
 		if (! $found) {
 			ob_end_clean();

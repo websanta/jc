@@ -22,7 +22,7 @@ get_header('shop'); ?>
 
 <!-- Market -->
 <section class="inner shop">
-	<div class="shop-top" style="background: #fff url(<?php echo $wayup_options['woo-bg']['url']; ?>) no-repeat center top/ cover;">
+	<div class="shop-top" style="background: #fff url(<?php echo esc_attr($wayup_options['woo-bg']['url']); ?>) no-repeat center top/ cover;">
 		<div class="wrapper">
 			<h1 class="shop-top__title">
 				<?php esc_html_e($wayup_options['wootitle1'], 'wayup'); ?><br><span><?php esc_html_e($wayup_options['wootitle2'], 'wayup'); ?></span>

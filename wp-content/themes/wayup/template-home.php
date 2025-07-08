@@ -267,9 +267,9 @@ global $wayup_options;
 					<li class="services__item services__item_<?php esc_attr_e($service_icon_style, 'wayup'); ?>">
 						<h3 class="services__heading"><?php the_title(); ?></h3>
 						<p class="services__descr"><?php the_excerpt(); ?></p>
-						<p class="services__price"><?php echo $wayup_options['servicecurrency'];
-																				echo $price; ?></p>
-						<a href="<?php the_permalink(); ?>" class="services__order btn">Подробнее</a>
+						<p class="services__price"><?php esc_html_e($wayup_options['servicecurrency'], 'wayup');
+																				esc_html_e($price, 'wayup'); ?></p>
+						<a href="<?php the_permalink(); ?>" class="services__order btn"><?php esc_html_e('View more', 'wayup'); ?></a>
 						<div class="services__bg services__bg_<?php esc_attr_e($service_icon_style, 'wayup'); ?>"></div>
 					</li>
 			<?php
@@ -284,7 +284,7 @@ global $wayup_options;
 <!-- News -->
 <section class="news">
 	<div class="wrapper">
-		<h2 class="news__title secondary-title"><span>Актуальные</span><br>новости</h2>
+		<h2 class="news__title secondary-title"><span><?php esc_html_e('Actual', 'wayup'); ?></span><br><?php esc_html_e('news', 'wayup'); ?></h2>
 		<div class="news__slider">
 			<?php
 			$args = array(
@@ -306,7 +306,7 @@ global $wayup_options;
 							<h5 class="news__heading"><?php the_title(); ?></h5>
 							<p class="news__text"><?php echo wayup_custom_excerpt(16); ?></p>
 							<a href="<?php the_permalink(); ?>" class="news__link link-more">
-								Читать больше
+								<?php esc_html_e('Read more', 'wayup'); ?>
 								<svg width="18" height="20">
 									<use xlink:href="#nav-right" />
 								</svg>
@@ -325,7 +325,7 @@ global $wayup_options;
 			?>
 		</div>
 
-		<a href="<?php echo get_post_type_archive_link('news'); ?>" class="news__btn btn">Все новости</a>
+		<a href="<?php echo get_post_type_archive_link('news'); ?>" class="news__btn btn"><?php esc_html_e('All news', 'wayup'); ?></a>
 	</div>
 </section><!-- End news -->
 

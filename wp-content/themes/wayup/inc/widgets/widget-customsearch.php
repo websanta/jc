@@ -12,7 +12,7 @@ class Wayup_Customsearch_Widget extends WP_Widget
         /* Widget settings. */
         $widget_ops = array(
             'classname' => 'wayup_customsearch_widget',
-            'description' => 'Виджет который выводит персональный поиск'
+            'description' => esc_html__('Widget that displays personalized search', 'wayup')
         );
         /* Widget control settings. */
         $control_ops = array(
@@ -20,8 +20,9 @@ class Wayup_Customsearch_Widget extends WP_Widget
             'height'    => 450,
             'id_base'    => 'wayup_customwidget_widget'
         );
+        $header = esc_html__('Wayup | Personal search', 'wayup');
         /* Create the widget. */
-        parent::__construct('wayup_customwidget_widget', 'Wayup | Персональный поиск', $widget_ops, $control_ops);
+        parent::__construct('wayup_customwidget_widget', $header, $widget_ops, $control_ops);
     }
 
     /**
@@ -43,8 +44,8 @@ class Wayup_Customsearch_Widget extends WP_Widget
         <div class="widget widget_search">
             <form role="search" method="get" id="searchform" action="<?php echo home_url("/"); ?>">
 
-                <input class="text-search" type="search" name="s" value="" placeholder="<?php echo $custom_placeholder; ?>">
-                <input type="hidden" name="post_type" value="<?php echo $custom_post_type; ?>" />
+                <input class="text-search" type="search" name="s" value="" placeholder="<?php echo esc_attr($custom_placeholder); ?>">
+                <input type="hidden" name="post_type" value="<?php echo esc_attr($custom_post_type); ?>" />
                 <input type="submit" class="submit-search" value="" />
 
             </form>
@@ -86,12 +87,12 @@ class Wayup_Customsearch_Widget extends WP_Widget
 
     ?>
         <p>
-            <label for="<?php echo $this->get_field_id('custom_placeholder'); ?>">Заголовок</label>
-            <input type="text" class="widefat" id="<?php echo $this->get_field_id('custom_placeholder'); ?>" name="<?php echo $this->get_field_name('custom_placeholder'); ?>" value="<?php echo $instance['custom_placeholder']; ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('custom_placeholder')); ?>"><?php esc_html_e('Header', 'wayup'); ?></label>
+            <input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('custom_placeholder')); ?>" name="<?php echo esc_attr($this->get_field_name('custom_placeholder')); ?>" value="<?php echo esc_attr($instance['custom_placeholder']); ?>" />
         </p>
         <p>
-            <label for="<?php echo $this->get_field_id('custom_post_type'); ?>">Заголовок</label>
-            <input type="text" class="widefat" id="<?php echo $this->get_field_id('custom_post_type'); ?>" name="<?php echo $this->get_field_name('custom_post_type'); ?>" value="<?php echo $instance['custom_post_type']; ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('custom_post_type')); ?>"><?php esc_html_e('Header', 'wayup'); ?></label>
+            <input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('custom_post_type')); ?>" name="<?php echo esc_attr($this->get_field_name('custom_post_type')); ?>" value="<?php echo esc_attr($instance['custom_post_type']); ?>" />
         </p>
 
 <?php

@@ -38,13 +38,12 @@ class Wayup_Category_Widget extends WP_Widget
 
         // Display Widget
 ?>
-
         <div class="widget categories side-nav">
             <h5 class="categories__title">
                 <svg width="19" height="19">
                     <use xlink:href="#content-post" />
                 </svg>
-                <?php echo $title; ?>
+                <?php esc_html_e($title, 'wayup'); ?>
             </h5>
             <ul>
 
@@ -53,11 +52,10 @@ class Wayup_Category_Widget extends WP_Widget
                     'hide_empty' => false,
                 ));
 
-
                 foreach ($news_cats as $cat) { ?>
                     <li>
-                        <a href="<?php echo get_term_link($cat); ?>"><?php echo $cat->name; ?></a>
-                        <span><?php echo $cat->count; ?></span>
+                        <a href="<?php echo esc_url(get_term_link($cat)); ?>"><?php esc_html_e($cat->name, 'wayup'); ?></a>
+                        <span><?php esc_html_e($cat->count, 'wayup'); ?></span>
                     </li>
                 <?php
                 } ?>
@@ -91,14 +89,14 @@ class Wayup_Category_Widget extends WP_Widget
     {
         //default widget settings.
         $defaults = array(
-            'title'        => 'Категории новостей',
+            'title'        => esc_html__('Категории новостей', 'wayup')
         );
         $instance = wp_parse_args((array) $instance, $defaults);
 
     ?>
         <p>
-            <label for="<?php echo $this->get_field_id('title'); ?>">Заголовок</label>
-            <input type="text" class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" value="<?php echo $instance['title']; ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Header', 'wayup'); ?></label>
+            <input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" value="<?php echo esc_attr($instance['title']); ?>" />
         </p>
 
 <?php

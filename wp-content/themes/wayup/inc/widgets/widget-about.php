@@ -2,8 +2,6 @@
 
 class Wayup_About_Widget extends WP_Widget
 {
-    // public $image_field = 'image';
-
     /**
      * General Setup
      */
@@ -37,35 +35,18 @@ class Wayup_About_Widget extends WP_Widget
         $link_more = $instance['link_more'];
         $link_anchor = $instance['link_anchor'];
         $link_img = $instance['link_img'];
-
-        /* Our variables from the widget settings. */
-        // $image_id = $instance[$this->image_field];
-
-        // $image = new Aletheme_WidgetImageField($this, $image_id);
-
-        // var_dump($image);
-        // echo '<br><br>';
-        // var_dump($this->widget_options['description']);
-        // var_dump($image->get_image_src());
-
-        // Display Widget
 ?>
-        <!-- <div class="widget banner" style="background: url(<?php echo 'Я тут';
-                                                                print_r($link_img); // echo $image->get_image_src();
-                                                                ?>) no-repeat center top/ cover;"> -->
+
         <div class="widget banner" style="background: url(<?php if (!empty($link_img)) {
-                                                                echo $link_img;
+                                                                echo esc_url($link_img);
                                                             } ?>) no-repeat center top/ cover;">
-            <!-- Заглушка: фоновый баннер для виджета about грузится из хардкода, поскольку скрипт загрузки картинки из админки widgets.js работает некорректно -->
-            <!-- <div class="widget banner" style="background: url(<?php // echo get_template_directory_uri() . '/assets/img/banner.jpg';
-                                                                    ?>) no-repeat center top/ cover;"> -->
-            <?php /* Display the widget title if one was input (before and after defined by themes). */
+            <?php
             if ($title)
                 echo '<h4 class="banner__title">' . esc_html__($title, 'wayup') . '</h4>';
             ?>
             <p class="banner__text"><?php echo wp_kses_post($text); ?></p>
             <?php if ($link_more) { ?>
-                <a href="<?php echo $link_more; ?>" class="banner__btn <?php if ($link_anchor !== 'Купить') { ?>btn<?php } ?>"><?php echo $link_anchor; ?></a>
+                <a href="<?php echo esc_url($link_more); ?>" class="banner__btn <?php if ($link_anchor !== 'Купить') { ?>btn<?php } ?>"><?php esc_html_e($link_anchor, 'wayup'); ?></a>
             <?php } ?>
         </div>
     <?php
@@ -86,7 +67,6 @@ class Wayup_About_Widget extends WP_Widget
         $instance['link_more'] = strip_tags($new_instance['link_more']);
         $instance['link_anchor'] = strip_tags($new_instance['link_anchor']);
         $instance['link_img'] = strip_tags($new_instance['link_img']);
-        // $instance[$this->image_field] = (int) $new_instance[$this->image_field];
         return $instance;
     }
 
@@ -106,34 +86,27 @@ class Wayup_About_Widget extends WP_Widget
         );
         $instance = wp_parse_args((array) $instance, $defaults);
 
-        // $image_id   = isset($instance[$this->image_field]) ? (int) $instance[$this->image_field] : 0;
-        // $image      = new Aletheme_WidgetImageField($this, $image_id);
     ?>
         <p>
-            <label for="<?php echo $this->get_field_id('title'); ?>">Заголовок</label>
-            <input type="text" class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" value="<?php echo $instance['title']; ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Header', 'wayup') ?></label>
+            <input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('title')); ?>" name="<?php echo esc_attr($this->get_field_name('title')); ?>" value="<?php echo esc_attr($instance['title']); ?>" />
         </p>
         <p>
-            <label for="<?php echo $this->get_field_id('text'); ?>">Описание</label>
-            <textarea class="widefat" cols="100" rows="5" id="<?php echo $this->get_field_id('text'); ?>" name="<?php echo $this->get_field_name('text'); ?>"><?php echo $instance['text']; ?></textarea>
+            <label for="<?php echo esc_attr($this->get_field_id('text')); ?>"><?php esc_html_e('Description', 'wayup') ?></label>
+            <textarea class="widefat" cols="100" rows="5" id="<?php echo esc_attr($this->get_field_id('text')); ?>" name="<?php echo esc_attr($this->get_field_name('text')); ?>"><?php echo esc_attr($instance['text']); ?></textarea>
         </p>
         <p>
-            <label for="<?php echo $this->get_field_id('link_more'); ?>">Ссылка</label>
-            <input type="text" class="widefat" id="<?php echo $this->get_field_id('link_more'); ?>" name="<?php echo $this->get_field_name('link_more'); ?>" value="<?php echo $instance['link_more']; ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('link_more')); ?>"><?php esc_html_e('Link', 'wayup') ?></label>
+            <input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('link_more')); ?>" name="<?php echo esc_attr($this->get_field_name('link_more')); ?>" value="<?php echo esc_attr($instance['link_more']); ?>" />
         </p>
         <p>
-            <label for="<?php echo $this->get_field_id('link_anchor'); ?>">Текст кнопки</label>
-            <input type="text" class="widefat" id="<?php echo $this->get_field_id('link_anchor'); ?>" name="<?php echo $this->get_field_name('link_anchor'); ?>" value="<?php echo $instance['link_anchor']; ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('link_anchor')); ?>"><?php esc_html_e('Button text', 'wayup') ?></label>
+            <input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('link_anchor')); ?>" name="<?php echo esc_attr($this->get_field_name('link_anchor')); ?>" value="<?php echo esc_attr($instance['link_anchor']); ?>" />
         </p>
         <p>
-            <label for="<?php echo $this->get_field_id('link_img'); ?>">Ссылка на фоновое изображение</label>
-            <input type="text" class="widefat" id="<?php echo $this->get_field_id('link_img'); ?>" name="<?php echo $this->get_field_name('link_img'); ?>" value="<?php echo $instance['link_img']; ?>" />
+            <label for="<?php echo esc_attr($this->get_field_id('link_img')); ?>"><?php esc_html_e('Link to background image', 'wayup') ?></label>
+            <input type="text" class="widefat" id="<?php echo esc_attr($this->get_field_id('link_img')); ?>" name="<?php echo esc_attr($this->get_field_name('link_img')); ?>" value="<?php echo esc_attr($instance['link_img']); ?>" />
         </p>
-        <!-- <p>
-            <label>Image: </label>
-            <?php // echo $image->get_widget_field();
-            ?>
-        </p> -->
 
 <?php
     }

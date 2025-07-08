@@ -4813,7 +4813,7 @@ button {
 
 .banner__btn:before {
   width: 154px;
-  content: 'Подробнее';
+  /* content: 'Подробнее'; */
 }
 
 .subscr {

@@ -16,8 +16,8 @@ global $wayup_options;
 				<div class="inner__img blue-noise">
 					<?php echo get_the_post_thumbnail(get_the_ID(), 'full') ?>
 					<p class="inner__short"><?php echo wayup_get_attachment(get_post_thumbnail_id(get_the_ID()))['description']; ?></p>
-					<span class="inner__price"><?php echo $wayup_options['servicecurrency'];
-																			echo $price; ?></span>
+					<span class="inner__price"><?php esc_html_e($wayup_options['servicecurrency'], 'wayup');
+																			esc_html_e($price, 'wayup'); ?></span>
 				</div>
 				<div class="inner__text">
 					<?php the_content(); ?>

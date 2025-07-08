@@ -42,7 +42,7 @@
 	}
 	?>
 	<!-- Header -->
-	<header class="header <?php esc_attr_e($class_header, 'wayup'); ?>" <?php echo $style_for_header; ?>>
+	<header class="header <?php esc_attr_e($class_header, 'wayup'); ?>" <?php echo wp_kses_post($style_for_header); ?>>
 
 		<div class="heading">
 			<ul class="social">
@@ -193,7 +193,7 @@
 						foreach ($slider as $slide) { ?>
 							<div class="offer__slide">
 								<p class="offer__text"><?php esc_html_e($slide['title'], 'wayup'); ?></p>
-								<?php echo $slide['description']; ?>
+								<?php echo wp_kses_post($slide['description']); ?>
 								<a href="<?php echo esc_url($slide['url'], 'wayup'); ?>" class="offer__btn btn popup-link"><?php esc_html_e('Бесплатная консультация', 'wayup'); ?></a>
 							</div>
 						<?php } ?>
@@ -221,17 +221,17 @@
 						if (is_single()) {
 							$current_post_type = get_post_type(get_the_ID());
 							$post_type_object = get_post_type_object($current_post_type);
-							echo $post_type_object->labels->singular_name;
+							esc_html_e($post_type_object->labels->singular_name, 'wayup');
 						} else if (is_tax()) {
 							$current_post_type = get_post_type(get_the_ID());
 							$post_type_object = get_post_type_object($current_post_type);
-							echo $post_type_object->labels->name;
+							esc_html_e($post_type_object->labels->name, 'wayup');
 						} else {
 							wp_title('');
 						}
 						?>
 					</h1>
-					<?php echo wayup_get_breadcrumbs(); ?>
+					<?php esc_html_e(wayup_get_breadcrumbs(), 'wayup'); ?>
 				</div>
 			</div>
 		<?php } ?>

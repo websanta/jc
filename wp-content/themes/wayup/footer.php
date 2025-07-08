@@ -53,16 +53,16 @@ global $wayup_options;
 				?>
 					<?php if (!empty($link)) { ?>
 						<li class="social__item">
-							<?php echo $label ?>
+							<?php echo $label; ?>
 							<a class="social__icon <?php esc_attr_e($class, 'wayup') ?>" target='_blank' href="<?php echo esc_url($link, 'wayup') ?>">
-								<?php echo $svg ?>
+								<?php echo $svg; ?>
 							</a>
 						</li>
 					<?php } ?>
 				<?php } ?>
 			</ul>
 			<?php if (!empty($wayup_options['footer_info'])) { ?>
-				<div class="footer__special"><?php echo $wayup_options['footer_info']; ?></div>
+				<div class="footer__special"><?php esc_html_e($wayup_options['footer_info'], 'wayup'); ?></div>
 			<?php } ?>
 		</div>
 		<nav class="guide">
@@ -132,12 +132,7 @@ global $wayup_options;
 			<?php if (!empty($wayup_options['footer_subscribe_title'])) { ?>
 				<p class="subscribe__title"><?php esc_html_e($wayup_options['footer_subscribe_title'], 'wayup'); ?></p>
 			<?php } ?>
-			<?php //if (!empty($wayup_options['footer_subscribe_shortcode'])) {
-			?>
-			<!-- <p class="subscribe__form"><?php //do_shortcode($wayup_options['footer_subscribe_shortcode'], 'wayup');
-																			?></p> -->
-			<?php //}
-			?>
+
 			<form action="#" class="subscribe__form" id="popupSubscribe">
 				<input type="text" name="email" class="subscribe__input" autocomplete="email" placeholder="Ваш email">
 				<button class="subscribe__btn btn" data-submit>Подписаться</button>
@@ -175,7 +170,7 @@ global $wayup_options;
 			</div>
 		</div>
 		<?php if (!empty($wayup_options['footer_copyrights'])) { ?>
-			<div class="footer__copy"><?php echo $wayup_options['footer_copyrights']; ?></div>
+			<div class="footer__copy"><?php _e($wayup_options['footer_copyrights'], 'wayup'); ?></div>
 		<?php } ?>
 	</div>
 </footer><!-- End footer -->
