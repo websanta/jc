@@ -108,7 +108,7 @@ do_action('woocommerce_before_edit_account_form');
 
 			<div class="edit__btn">
 				<?php wp_nonce_field('save_account_details', 'save-account-details-nonce'); ?>
-				<input type="submit" id="save-edit" name="save_account_details" value="<?php echo esc_attr('Save', 'wayup'); ?>" class="btn" />
+				<input type="submit" id="save-edit" name="save_account_details" value="<?php esc_attr_e('Save', 'wayup'); ?>" class="btn" />
 				<input type="hidden" name="action" value="save_account_details" />
 			</div>
 			<?php //do_action('woocommerce_save_account_details', get_current_user_id());

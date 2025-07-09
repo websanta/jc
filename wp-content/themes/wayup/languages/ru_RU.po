@@ -1,0 +1,1447 @@
+# Copyright (C) 2020 Automattic
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wayup 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/_s\n"
+"POT-Creation-Date: 2025-07-09 23:09+0300\n"
+"PO-Revision-Date: 2025-07-09 23:10+0300\n"
+"Last-Translator: \n"
+"Language-Team: WebSanta.ru\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Generator: Poedit 3.6\n"
+"X-Domain: _s\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: "
+"gettext;gettext:1;dgettext:2;dcgettext:2;ngettext:1,2;dngettext:2,3;dcngettext:2,3;pgettext:1c,2;npgettext:1c,2,3;dcpgettext_expr:2c,3;_:1;__:1;_e:1;_c:1;_n:1,2;_nc:1,2;__ngettext:1,2;__ngettext_noop:1,2;__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:1,2,3c;_nx:1,2,4c;_n_noop:1,2;_nx_noop:1,2,3c;_n_js:1,2;_nx_js:1,2,3c;esc_html__;esc_html_e;esc_html__:1;esc_html_e:1;esc_html_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_attr__:1;esc_attr_e:1;comments_number_link:2,3;t:1;st:1;trans:1;transChoice:1,2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: comments.php:35
+#, php-format
+msgid "One thought on &ldquo;%1$s&rdquo;"
+msgstr ""
+
+#: comments.php:41
+#, php-format
+msgctxt "comments title"
+msgid "%1$s thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: comments.php:68
+msgid "Comments are closed."
+msgstr "Комментарии закрыты."
+
+#: footer.php:152 header.php:123
+msgid "Personal account"
+msgstr "Личный кабинет"
+
+#: footer.php:155 header.php:126
+msgid "Log out"
+msgstr "Выход"
+
+#: footer.php:163 header.php:134
+msgid "Log in"
+msgstr "Вход"
+
+#: footer.php:165 header.php:136 template-parts/auth.php:136
+msgid "Register"
+msgstr "Регистрация"
+
+#: functions.php:54
+msgid "Header navigation"
+msgstr "Навигация в шапке"
+
+#: functions.php:55
+msgid "Footer navigation 1"
+msgstr "Навигация в подвале 1"
+
+#: functions.php:56
+msgid "Footer navigation 2"
+msgstr "Навигация в подвале 2"
+
+#: functions.php:314
+msgid "Новости"
+msgstr ""
+
+#: functions.php:315
+msgid "Новость"
+msgstr ""
+
+#: functions.php:357
+msgid "Service Type"
+msgstr "Тип услуги"
+
+#: functions.php:367
+#, fuzzy
+#| msgid "Product categories"
+msgid "News Categories"
+msgstr "Фильтр по категориям"
+
+#: functions.php:377
+msgid "Case Type"
+msgstr "Тип кейса"
+
+#: functions.php:571
+msgid "No products found"
+msgstr "Товары не найдены"
+
+#: functions.php:633 template-parts/auth.php:108
+#: woocommerce/single-product-reviews.php:83
+msgid "Name"
+msgstr "Имя"
+
+#: functions.php:638 inc/functions/woo.php:357 template-parts/auth.php:118
+#: woocommerce/myaccount/form-edit-account.php:71
+msgid "Phone"
+msgstr "Телефон"
+
+#: functions.php:651 functions.php:654
+msgid "ERROR"
+msgstr "Ошибка"
+
+#: functions.php:651
+msgid "You must include a phone."
+msgstr "Вставьте номер телефона."
+
+#: functions.php:654
+msgid "You must include a name."
+msgstr "Вставьте имя."
+
+#: header.php:167
+msgid "Show navigation"
+msgstr "Показать меню"
+
+#: header.php:168
+msgid "Hide navigation"
+msgstr "Скрыть меню"
+
+#: header.php:197
+msgid "Бесплатная консультация"
+msgstr ""
+
+#: inc/breadcrumbs.php:8
+msgid "Home"
+msgstr "Главная"
+
+#: inc/breadcrumbs.php:9
+msgid "Archive"
+msgstr "Каталог"
+
+#: inc/breadcrumbs.php:10
+msgid "Search results"
+msgstr "Результаты поиска"
+
+#: inc/breadcrumbs.php:11
+msgid "Tag"
+msgstr "Метка"
+
+#: inc/breadcrumbs.php:12
+msgid "Author"
+msgstr "Автор"
+
+#: inc/breadcrumbs.php:13
+msgid "Error 404"
+msgstr "Ошибка 404"
+
+#: inc/breadcrumbs.php:145
+msgid "Page"
+msgstr "Страница"
+
+#: inc/functions/woo.php:167
+msgid "Артикул:"
+msgstr ""
+
+#: inc/functions/woo.php:168
+msgid "N/A"
+msgstr ""
+
+#: inc/functions/woo.php:214
+#, php-format
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: inc/functions/woo.php:362
+msgid "Social link"
+msgstr ""
+
+#: inc/functions/woo.php:391 template-parts/order-popup.php:19
+msgid "Submit"
+msgstr "Отправить"
+
+#: inc/functions/woo.php:418
+msgid "Ошибка: Пожалуйста, введите корректный номер телефона."
+msgstr ""
+
+#: inc/functions/woo.php:422
+msgid "Ошибка: Пожалуйста, введите корректную ссылку."
+msgstr ""
+
+#: inc/functions/woo.php:554
+msgid "Company name"
+msgstr "Название компании"
+
+#: inc/functions/woo.php:575
+msgid "Street, house, flat"
+msgstr "Улица, дом, квартира"
+
+#: inc/functions/woo.php:578
+msgid "Country"
+msgstr "Страна"
+
+#: inc/functions/woo.php:581
+msgid "City"
+msgstr "Город"
+
+#: inc/functions/woo.php:584
+msgid "State"
+msgstr "Область"
+
+#: inc/functions/woo.php:587 woocommerce/checkout/form-shipping.php:57
+#: woocommerce/single-product/tabs/additional-information.php:22
+msgid "Additional information"
+msgstr "Дополнительная информация"
+
+#: inc/functions/woo.php:590
+msgid "Сomments to order"
+msgstr "Комментарии к заказу"
+
+#: inc/functions/woo.php:593
+msgid "For example, shipping notes"
+msgstr "Например, детали доставки"
+
+#: inc/functions/woo.php:596
+msgid "Information about order"
+msgstr "Информация о заказе"
+
+#: inc/functions/woo.php:599 woocommerce/cart/cart.php:30
+msgid "Price"
+msgstr "Цена"
+
+#: inc/functions/woo.php:602
+msgid "Grand total"
+msgstr "Общий итог"
+
+#: inc/functions/woo.php:626
+msgid "I have read and agree to the"
+msgstr "Я прочитал и согласен"
+
+#: inc/functions/woo.php:626
+msgid "Refund and Returns Policy"
+msgstr "Политика возврата"
+
+#: inc/functions/woo.php:626
+msgid "and"
+msgstr "и"
+
+#: inc/functions/woo.php:626
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
+#: inc/options-panel-redux.php:91 inc/options-panel-redux.php:94
+msgid "RDX Settings"
+msgstr "Настройки Redux"
+
+#: inc/options-panel-redux.php:231
+msgid "Documentation"
+msgstr "Документация"
+
+#: inc/options-panel-redux.php:237
+msgid "Support"
+msgstr "Поддержка"
+
+#: inc/options-panel-redux.php:273
+#, php-format
+msgid ""
+"Did you know that Redux sets a global variable for you? To access any of "
+"your saved options from within your code you can use your global variable: $"
+"%1$s"
+msgstr ""
+"Знаете ли вы, что Redux создаёт для вас глобальную переменную? Чтобы "
+"получить доступ к любым сохранённым параметрам из кода, вы можете "
+"использовать глобальную переменную: $%1$s"
+
+#: inc/options-panel-redux.php:275
+msgid ""
+"This text is displayed above the options panel. It isn't required, but more "
+"info is always better! The intro_text field accepts all HTML."
+msgstr ""
+"Этот текст отображается над панелью параметров. Он не обязателен, но чем "
+"больше информации, тем лучше! Поле intro_text принимает любой HTML-код."
+
+#: inc/options-panel-redux.php:279
+msgid ""
+"This text is displayed below the options panel. It isn't required, but more "
+"info is always better! The footer_text field accepts all HTML."
+msgstr ""
+"Этот текст отображается под панелью параметров. Он не обязателен, но чем "
+"больше информации, тем лучше! Поле footer_text принимает любой HTML-код."
+
+#: inc/options-panel-redux.php:293
+msgid "Theme Information 1"
+msgstr "Информация о теме 1"
+
+#: inc/options-panel-redux.php:294 inc/options-panel-redux.php:299
+msgid "This is the tab content, HTML is allowed."
+msgstr "Это содержимое вкладки, HTML разрешен."
+
+#: inc/options-panel-redux.php:298
+msgid "Theme Information 2"
+msgstr "Информация о теме 2"
+
+#: inc/options-panel-redux.php:305
+msgid "This is the sidebar content, HTML is allowed."
+msgstr "Это содержимое боковой панели, HTML разрешен."
+
+#: inc/options-panel-redux.php:321
+msgid "Global settings"
+msgstr "Глобальные настройки"
+
+#: inc/options-panel-redux.php:323
+msgid "Options for Header and Footer"
+msgstr "Опции для Шапки и Подвала"
+
+#: inc/options-panel-redux.php:332
+msgid "Social Profiles"
+msgstr "Профили в соцсетях"
+
+#: inc/options-panel-redux.php:336
+msgid "Add links profiles for Social"
+msgstr "Добавить ссылки на профили в социальных сетях"
+
+#: inc/options-panel-redux.php:341
+msgid "Social Links"
+msgstr "Ссылки на соцсети"
+
+#: inc/options-panel-redux.php:342
+msgid "Insert links for your social profiles"
+msgstr "Вставьте ссылки на профили в социальных сетях"
+
+#: inc/options-panel-redux.php:343
+msgid "Leave the field empty if you don't have a link"
+msgstr "Оставьте поле пустым, если у вас нет ссылки"
+
+#: inc/options-panel-redux.php:359
+msgid "Contact Data"
+msgstr "Контактные данные"
+
+#: inc/options-panel-redux.php:363
+msgid "Add Contact Data for Header and Footer"
+msgstr "Добавить контактные данные для Шапки и Подвала"
+
+#: inc/options-panel-redux.php:368
+msgid "Header Data"
+msgstr "Настройки Шапки"
+
+#: inc/options-panel-redux.php:374
+msgid "Header Phone Label"
+msgstr "Ярлык телефон в Шапке"
+
+#: inc/options-panel-redux.php:375
+msgid "Insert the Label"
+msgstr "Вставьте значение"
+
+#: inc/options-panel-redux.php:381
+msgid "Header Phone"
+msgstr "Телефон в Шапке"
+
+#: inc/options-panel-redux.php:382
+msgid "Insert Phone Number"
+msgstr "Вставьте номер телефона"
+
+#: inc/options-panel-redux.php:393
+msgid "Footer Data"
+msgstr "Данные для Подвала"
+
+#: inc/options-panel-redux.php:399
+msgid "Footer Info"
+msgstr "Информация для Подвала"
+
+#: inc/options-panel-redux.php:400
+msgid "Info after Social Icons"
+msgstr "Информация после иконок соцсетей"
+
+#: inc/options-panel-redux.php:413
+#: woocommerce/myaccount/form-edit-address.php:31
+msgid "Address"
+msgstr "Адрес"
+
+#: inc/options-panel-redux.php:414
+msgid "Type here your Address"
+msgstr "Введите свой адрес"
+
+#: inc/options-panel-redux.php:415
+msgid "Your Address"
+msgstr "Ваш адрес"
+
+#: inc/options-panel-redux.php:421
+msgid "Contact Phone"
+msgstr "Контактный телефон"
+
+#: inc/options-panel-redux.php:422
+msgid "Add your Phones"
+msgstr "Добавьте номера телефонов"
+
+#: inc/options-panel-redux.php:423
+msgid "Add or remove items"
+msgstr "Добавить или удалить элементы"
+
+#: inc/options-panel-redux.php:429
+msgid "Wrong email"
+msgstr "Неверный email"
+
+#: inc/options-panel-redux.php:430 template-parts/auth.php:78
+#: template-parts/auth.php:113 woocommerce/myaccount/form-edit-account.php:67
+#: woocommerce/single-product-reviews.php:90
+msgid "Email"
+msgstr ""
+
+#: inc/options-panel-redux.php:431
+msgid "Type here your email"
+msgstr "Введите свой email"
+
+#: inc/options-panel-redux.php:432
+msgid "Your email"
+msgstr "Ваш email"
+
+#: inc/options-panel-redux.php:438
+msgid "Copyrights"
+msgstr "Авторские права"
+
+#: inc/options-panel-redux.php:457
+msgid "Footer Section Headers"
+msgstr "Заголовки секций в Подвале"
+
+#: inc/options-panel-redux.php:463
+msgid "First Section Title"
+msgstr "Заголовок первой секции"
+
+#: inc/options-panel-redux.php:469
+msgid "Second Section Title"
+msgstr "Заголовок второй секции"
+
+#: inc/options-panel-redux.php:475
+msgid "Third Section Title"
+msgstr "Заголовок третьей секции"
+
+#: inc/options-panel-redux.php:487
+msgid "Footer Subscribe Form"
+msgstr "Форма подписки в Подвале"
+
+#: inc/options-panel-redux.php:493
+msgid "Subscribe Form Title"
+msgstr "Заголовок формы подписки"
+
+#: inc/options-panel-redux.php:499
+msgid "Shortcode for Subscribe Plugin"
+msgstr "Шоркод для плагина подписки"
+
+#: inc/options-panel-redux.php:513
+msgid "Home Header"
+msgstr "Заголовок Главной"
+
+#: inc/options-panel-redux.php:517
+msgid "Add Data and Media files for Home Header"
+msgstr "Добавьте данные и медиафайлы для заголовка Главной"
+
+#: inc/options-panel-redux.php:523
+msgid "Background for Home Header"
+msgstr "Фон для шапки Главной страницы"
+
+#: inc/options-panel-redux.php:525
+msgid "Recommended size 1920 x 998"
+msgstr "Рекомендованный размер  1920 x 998"
+
+#: inc/options-panel-redux.php:534
+msgid "Set the video duration"
+msgstr "Установите длительность видео"
+
+#: inc/options-panel-redux.php:540
+msgid "Set the video link"
+msgstr "Установить ссылку для видео"
+
+#: inc/options-panel-redux.php:543
+msgid "Link&nbspfrom&nbspYouTube"
+msgstr ""
+
+#: inc/options-panel-redux.php:544
+msgid "Use&nbspthe&nbspsimple&nbsplink&nbspon&nbspyoutube&nbspvideo"
+msgstr ""
+
+#: inc/options-panel-redux.php:550
+msgid "Set the video title"
+msgstr "Задать заголовок для видео"
+
+#: inc/options-panel-redux.php:556
+msgid "Slides Options"
+msgstr "Настройки слайдов"
+
+#: inc/options-panel-redux.php:557 inc/options-panel-redux.php:759
+msgid "Unlimited slides with drag and drop sorting."
+msgstr "Неограниченное количество слайдов с сортировкой путем перетаскивания."
+
+#: inc/options-panel-redux.php:558
+msgid ""
+"This field will store all slides values into a multidimensional array to use "
+"into a foreach loop."
+msgstr ""
+"Это поле сохранит все значения слайдов в многомерном массиве для "
+"использования в цикле foreach."
+
+#: inc/options-panel-redux.php:560 inc/options-panel-redux.php:762
+msgid "This is a title"
+msgstr "Это заголовок"
+
+#: inc/options-panel-redux.php:561 inc/options-panel-redux.php:763
+msgid "Description Here"
+msgstr "Описание"
+
+#: inc/options-panel-redux.php:562
+msgid "Give us a link!"
+msgstr "Дайте нам ссылку!"
+
+#: inc/options-panel-redux.php:572
+msgid "Post Types"
+msgstr "Типы записей"
+
+#: inc/options-panel-redux.php:574
+msgid "Options for Custom Post Types"
+msgstr "Опции для пользовательских типов записей"
+
+#: inc/options-panel-redux.php:583
+msgid "Testimonials"
+msgstr "Отзывы"
+
+#: inc/options-panel-redux.php:587
+msgid "Add Data for Testimonials Page"
+msgstr "Добавьте данные для страницы Отзывы"
+
+#: inc/options-panel-redux.php:592 inc/options-panel-redux.php:598
+msgid "Specify the label"
+msgstr "Укажите надпись"
+
+#: inc/options-panel-redux.php:604
+msgid "Specify the Number of Testimonials per Page"
+msgstr "Укажите количество отзывов на странице"
+
+#: inc/options-panel-redux.php:611
+msgid "Specify the Form Shortcode"
+msgstr "Укажите шорткод формы"
+
+#: inc/options-panel-redux.php:612
+msgid "Setup the Contact Form 7 plugin and Specify the Form Shortcode here"
+msgstr "Настройте плагин Contact Form 7 и укажите здесь шорткод формы"
+
+#: inc/options-panel-redux.php:622
+msgid "Services"
+msgstr "Услуги"
+
+#: inc/options-panel-redux.php:626
+msgid "Add Data for Service Page"
+msgstr "Добавить данные для страницы Услуги"
+
+#: inc/options-panel-redux.php:631
+msgid "Specify the Currency"
+msgstr "Укажите валюту"
+
+#: inc/options-panel-redux.php:637
+msgid "Heading for Cases Page Slider"
+msgstr "Заголовок слайдера страницы Кейсы"
+
+#: inc/options-panel-redux.php:643
+msgid "First part of Heading"
+msgstr "Первая часть заголовка"
+
+#: inc/options-panel-redux.php:649
+msgid "Second part of Heading"
+msgstr "Первая часть заголовка"
+
+#: inc/options-panel-redux.php:655
+msgid "Description of Archive Page"
+msgstr "Описание страницы каталога"
+
+#: inc/options-panel-redux.php:706
+msgid "New collection 2025"
+msgstr "Новая коллекция 2025"
+
+#: inc/options-panel-redux.php:712
+msgid "For real man"
+msgstr "Для настоящих мужчин"
+
+#: inc/options-panel-redux.php:717
+msgid "Link on Collection"
+msgstr "Ссылка на коллекцию"
+
+#: inc/options-panel-redux.php:724
+msgid "Background for Header"
+msgstr "Фон для Шапки"
+
+#: inc/options-panel-redux.php:726
+msgid "Upload the Picture"
+msgstr "Загрузить изображение"
+
+#: inc/options-panel-redux.php:738
+msgid "Static Pages"
+msgstr "Статические страницы"
+
+#: inc/options-panel-redux.php:740
+msgid "Options for Static Pages"
+msgstr "Опции для статических страниц"
+
+#: inc/options-panel-redux.php:749
+msgid "About Page"
+msgstr "Страница О компании"
+
+#: inc/options-panel-redux.php:753
+msgid "Add Data for About Page"
+msgstr "Добавить данные для страницы О компании"
+
+#: inc/options-panel-redux.php:758
+msgid "Our Team Slides"
+msgstr "Слайды раздела \"Наша команда\""
+
+#: inc/options-panel-redux.php:760
+msgid "This field will store all slides values"
+msgstr "Это поле будет хранить все значения слайдов"
+
+#: inc/options-panel-redux.php:764
+msgid "Paste a link to profile in Social"
+msgstr "Вставить ссылку на профиль в социальной сети"
+
+#: inc/options-panel-redux.php:1137
+msgid "Section via hook"
+msgstr "Секция через hook"
+
+#: inc/options-panel-redux.php:1138
+msgid ""
+"This is a section created by adding a filter to the sections array. Can be "
+"used by child themes to add/remove sections from the options."
+msgstr ""
+"Этот раздел создан путём добавления фильтра к массиву разделов. Может "
+"использоваться дочерними темами для добавления/удаления разделов из "
+"параметров."
+
+#: inc/options-panel-redux.php:1177
+msgid "Testing filter hook!"
+msgstr "Тестирование filter hook!"
+
+#: inc/template-tags.php:30
+#, php-format
+msgctxt "post date"
+msgid "Posted on %s"
+msgstr "Опубликовано на %s"
+
+#: inc/template-tags.php:46
+#, php-format
+msgctxt "post author"
+msgid "by %s"
+msgstr ""
+
+#: inc/template-tags.php:63
+msgid ", "
+msgstr ""
+
+#: inc/template-tags.php:66
+#, php-format
+msgid "Posted in %1$s"
+msgstr "Опубликовано в %1$s"
+
+#: inc/template-tags.php:70
+msgctxt "list item separator"
+msgid ", "
+msgstr ""
+
+#: inc/template-tags.php:73
+#, php-format
+msgid "Tagged %1$s"
+msgstr "Помечено %1$s"
+
+#: inc/template-tags.php:83
+#, php-format
+msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
+msgstr "Оставьте комментарии<span class=\"screen-reader-text\"> на %s</span>"
+
+#: inc/template-tags.php:100 template-parts/content-page.php:40
+#, php-format
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr "Редактировать <span class=\"screen-reader-text\">%s</span>"
+
+#: inc/widgets/widget-about.php:91 inc/widgets/widget-customcategory.php:98
+#: inc/widgets/widget-customsearch.php:90
+#: inc/widgets/widget-customsearch.php:94 inc/widgets/widget-subscribe.php:86
+msgid "Header"
+msgstr "Заголовок"
+
+#: inc/widgets/widget-about.php:95
+#: woocommerce/single-product/tabs/description.php:23
+msgid "Description"
+msgstr "Описание"
+
+#: inc/widgets/widget-about.php:99
+msgid "Link"
+msgstr "Ссылка"
+
+#: inc/widgets/widget-about.php:103
+msgid "Button text"
+msgstr "Текст кнопки"
+
+#: inc/widgets/widget-about.php:107
+msgid "Link to background image"
+msgstr "Ссылка на фоновое изображение"
+
+#: inc/widgets/widget-categories-woo.php:120
+msgid "Product categories"
+msgstr "Фильтр по категориям"
+
+#: inc/widgets/widget-categories-woo.php:126
+#: inc/widgets/widget-price-woo.php:152 inc/widgets/widget-rating-woo.php:15
+msgid "Rating"
+msgstr "Фильтр по рейтингу"
+
+#: inc/widgets/widget-customcategory.php:92
+msgid "Категории новостей"
+msgstr ""
+
+#: inc/widgets/widget-customsearch.php:15
+msgid "Widget that displays personalized search"
+msgstr "Виджет, отображающий персонализированный поиск"
+
+#: inc/widgets/widget-customsearch.php:23
+msgid "Wayup | Personal search"
+msgstr "Wayup | Персональный поиск"
+
+#: inc/widgets/widget-price-woo.php:15
+msgid "Product filter widget by price"
+msgstr "Фильтр товаров по цене"
+
+#: inc/widgets/widget-price-woo.php:21
+msgid "Wayup Woo | Filter by price"
+msgstr "Wayup Woo | Фильтр по цене"
+
+#: inc/widgets/widget-price-woo.php:146
+msgid "Filter by price"
+msgstr "Фильтр по цене"
+
+#: inc/widgets/widget-rating-woo.php:9
+msgid "Display a list of star ratings to filter products in your store."
+msgstr ""
+"Отображение списка значений рейтинга для фильтрации товаров в вашем магазине."
+
+#: inc/widgets/widget-rating-woo.php:11
+msgid "Wayup Woo | Filter Products by Rating"
+msgstr "Wayup Woo | Фильтр товаров по рейтингу"
+
+#: inc/widgets/widget-rating-woo.php:16
+msgid "Title"
+msgstr "Заголовок"
+
+#: inc/widgets/widget-rating-woo.php:139
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+#: inc/widgets/widget-subscribe.php:15
+msgid "Widget that displays the Subscription block"
+msgstr "Виджет, который отображает блок Подписки"
+
+#: inc/widgets/widget-subscribe.php:23
+msgid "Wayup | Subscribe"
+msgstr "Wayup | Подписаться"
+
+#: inc/widgets/widget-subscribe.php:79
+msgid "Subscribe to the newsletter"
+msgstr "Подпишитесь на рассылку новостей"
+
+#: inc/widgets/widget-subscribe.php:90
+msgid "Shortcode"
+msgstr "Шорткод"
+
+#: inc/widgets/widgets.php:11
+msgid "Sidebar"
+msgstr "Сайдбар"
+
+#: inc/widgets/widgets.php:13 inc/widgets/widgets.php:23
+msgid "Add widgets here."
+msgstr "Добавьте виджеты."
+
+#: inc/widgets/widgets.php:21
+msgid "Shop Pages"
+msgstr "Страницы магазина"
+
+#: search.php:19
+#, php-format
+msgid "Результаты поиска: %s"
+msgstr ""
+
+#: search.php:52
+msgid "Ничего не найдено."
+msgstr ""
+
+#: single-feature.php:33 single-service.php:37
+msgid "See our last cases"
+msgstr "Взгляните на наши последние кейсы"
+
+#: single-feature.php:52 single-service.php:56 template-home.php:309
+msgid "Read more"
+msgstr "Читать больше"
+
+#: taxonomy-news-category.php:10
+msgid "Категория"
+msgstr ""
+
+#: template-about.php:179 template-home.php:63
+msgid "Contact us to find out how we can help your business"
+msgstr "Свяжитесь с нами, чтобы узнать, как мы можем помочь вашему бизнесу"
+
+#: template-home.php:272
+msgid "View more"
+msgstr "Подробнее"
+
+#: template-home.php:287
+msgid "Actual"
+msgstr "Актуальное"
+
+#: template-home.php:287
+msgid "news"
+msgstr "новости"
+
+#: template-home.php:328
+msgid "All news"
+msgstr "Все новости"
+
+#: template-parts/auth.php:3
+msgid "Login to your account"
+msgstr "Войти в личный кабинет"
+
+#: template-parts/auth.php:4
+msgid "Don't have an account yet?"
+msgstr "Еще нет учетной записи?"
+
+#: template-parts/auth.php:4
+msgid "Register now"
+msgstr "Зарегистрироваться сейчас"
+
+#: template-parts/auth.php:4
+msgid ", it will take no more than a minute"
+msgstr ", это не займёт более минуты"
+
+#: template-parts/auth.php:12
+msgid "Email or Login"
+msgstr "Email или Имя пользователя"
+
+#: template-parts/auth.php:17 template-parts/auth.php:123
+#: woocommerce/auth/form-login.php:44 woocommerce/global/form-login.php:41
+msgid "Password"
+msgstr "Пароль"
+
+#: template-parts/auth.php:29 template-parts/auth.php:140
+#: woocommerce/global/form-login.php:51
+msgid "Remember me"
+msgstr "Запомнить меня"
+
+#: template-parts/auth.php:31 template-parts/auth.php:72
+msgid "Forgot password?"
+msgstr "Забыли пароль?"
+
+#: template-parts/auth.php:36 template-parts/auth.php:103
+#: woocommerce/auth/form-login.php:49 woocommerce/global/form-login.php:55
+msgid "Login"
+msgstr "Войти"
+
+#: template-parts/auth.php:42 template-parts/auth.php:193
+msgid "Or sign in with"
+msgstr "Или войдите через"
+
+#: template-parts/auth.php:73
+msgid ""
+"Enter your Email. You will be sent a verification code. After receiving the "
+"verification code, you will be able to choose a new password for your "
+"account."
+msgstr ""
+"Введите свой адрес электронной почты. Вам будет отправлен код подтверждения. "
+"Получив его, вы сможете выбрать новый пароль для своей учётной записи."
+
+#: template-parts/auth.php:85
+msgid "Reset password"
+msgstr "Сбросить пароль"
+
+#: template-parts/auth.php:94
+msgid "back"
+msgstr "назад"
+
+#: template-parts/auth.php:102
+msgid "Registering a new account"
+msgstr "Регистрация новой учётной записи"
+
+#: template-parts/auth.php:103
+msgid "Already have an account?"
+msgstr "У вас уже есть аккаунт?"
+
+#: template-parts/callme.php:2
+msgid "Send a request"
+msgstr "Отправить запрос"
+
+#: template-parts/callme.php:3
+msgid "We will contact you as soon as possible!"
+msgstr "Мы свяжемся с вами как можно скорее!"
+
+#: template-parts/content-none.php:16
+msgid "Nothing Found"
+msgstr "Ничего не найдено"
+
+#: template-parts/content-none.php:26
+#, php-format
+msgid ""
+"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+"Готовы опубликовать свой первый пост? <a href=\"%1$s\">Начните здесь</a>."
+
+#: template-parts/content-none.php:39
+msgid ""
+"Sorry, but nothing matched your search terms. Please try again with some "
+"different keywords."
+msgstr ""
+"Извините, по вашему запросу ничего не найдено. Попробуйте ещё раз, используя "
+"другие ключевые слова."
+
+#: template-parts/content-none.php:43
+msgid ""
+"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
+"searching can help."
+msgstr "Похоже, мы не можем найти то, что вы ищете. Возможно, поиск поможет."
+
+#: template-parts/content-page.php:26 template-parts/content.php:54
+msgid "Pages:"
+msgstr "Страницы:"
+
+#: template-parts/content.php:41
+#, php-format
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr "Продолжить чтение<span class=\"screen-reader-text\"> \"%s\"</span>"
+
+#: woocommerce/auth/form-grant-access.php:26 woocommerce/auth/form-login.php:25
+#, php-format
+msgid "%s would like to connect to your store"
+msgstr "%s хотел бы связаться с вашим магазином"
+
+#: woocommerce/auth/form-grant-access.php:35
+#, php-format
+msgid "This will give \"%1$s\" %2$s access which will allow it to:"
+msgstr "Это предоставит \"%1$s\" %2$s доступ, который позволит ему:"
+
+#: woocommerce/auth/form-grant-access.php:48
+#, php-format
+msgid ""
+"Approving will share credentials with %s. Do not proceed if this looks "
+"suspicious in any way."
+msgstr ""
+"Соглашаюсь с передачей учётных данных, которые будут переданы %s. Не "
+"продолжайте, если это выглядит подозрительно."
+
+#: woocommerce/auth/form-grant-access.php:57
+#, php-format
+msgid "Logged in as %s"
+msgstr "Вы вошли как %s"
+
+#: woocommerce/auth/form-grant-access.php:59
+msgid "Logout"
+msgstr "Выйти"
+
+#: woocommerce/auth/form-grant-access.php:64
+msgid "Approve"
+msgstr "Подтвердить"
+
+#: woocommerce/auth/form-grant-access.php:65
+msgid "Deny"
+msgstr "Отклонить"
+
+#: woocommerce/auth/form-login.php:34
+#, php-format
+msgid ""
+"To connect to %1$s you need to be logged in. Log in to your store below, or "
+"<a href=\"%2$s\">cancel and return to %1$s</a>"
+msgstr ""
+"Чтобы подключиться к %1$s, вам необходимо войти в систему. Войдите в свой "
+"магазин или <a href=\"%2$s\">отмените и вернитесь в %1$s</a>"
+
+#: woocommerce/auth/form-login.php:40
+msgid "Username or email address"
+msgstr "Имя пользователя или email"
+
+#: woocommerce/auth/form-login.php:40 woocommerce/auth/form-login.php:44
+#: woocommerce/global/form-login.php:37 woocommerce/global/form-login.php:41
+msgid "Required"
+msgstr "Обязательный"
+
+#: woocommerce/auth/header.php:27
+msgid "Application authentication request"
+msgstr "Согласие на аутентификации приложения"
+
+#: woocommerce/auth/header.php:36
+msgid "WooCommerce"
+msgstr ""
+
+#: woocommerce/block-notices/error.php:36
+msgid "The following problems were found:"
+msgstr "Были обнаружены следующие проблемы:"
+
+#: woocommerce/brands/shortcodes/brands-a-z.php:55
+msgid "&uarr; Top"
+msgstr "&uarr; Top"
+
+#: woocommerce/cart/cart-totals.php:26 woocommerce/checkout/form-pay.php:30
+msgid "Totals"
+msgstr "Итого"
+
+#: woocommerce/cart/cart-totals.php:31 woocommerce/cart/cart-totals.php:32
+#: woocommerce/cart/cart.php:32 woocommerce/checkout/review-order.php:26
+#: woocommerce/checkout/review-order.php:65
+msgid "Subtotal"
+msgstr "Подытог"
+
+#: woocommerce/cart/cart-totals.php:53 woocommerce/cart/cart-totals.php:54
+msgid "Shipping"
+msgstr "Доставка"
+
+#: woocommerce/cart/cart-totals.php:73
+#, php-format
+msgid "(estimated for %s)"
+msgstr ""
+
+#: woocommerce/cart/cart-totals.php:99 woocommerce/cart/cart-totals.php:100
+#: woocommerce/checkout/review-order.php:113
+msgid "Total"
+msgstr "Всего"
+
+#: woocommerce/cart/cart.php:28 woocommerce/cart/cart.php:86
+#: woocommerce/checkout/form-pay.php:28
+#: woocommerce/checkout/review-order.php:25
+msgid "Product"
+msgstr "Товар"
+
+#: woocommerce/cart/cart.php:31
+msgid "Quantity"
+msgstr "Количество"
+
+#: woocommerce/cart/cart.php:109
+msgid "Available on backorder"
+msgstr "Доступно по предзаказу"
+
+#: woocommerce/cart/cart.php:170
+#, php-format
+msgid "Remove %s from cart"
+msgstr "Удалить %s из корзины"
+
+#: woocommerce/cart/cart.php:193 woocommerce/checkout/form-coupon.php:43
+msgid "Coupon code"
+msgstr "Код купона"
+
+#: woocommerce/cart/cart.php:194 woocommerce/checkout/form-coupon.php:47
+msgid "Apply coupon"
+msgstr "Применить купон"
+
+#: woocommerce/cart/cart.php:198
+msgid "Update cart"
+msgstr "Обновить корзину"
+
+#: woocommerce/cart/proceed-to-checkout-button.php:27
+msgid "Proceed to checkout"
+msgstr "Перейти к оформлению заказа"
+
+#: woocommerce/checkout/cart-errors.php:21
+msgid ""
+"There are some issues with the items in your cart. Please go back to the "
+"cart page and resolve these issues before checking out."
+msgstr ""
+"Возникли проблемы с товарами в вашей корзине. Вернитесь на страницу корзины "
+"и исправьте эти проблемы перед оформлением заказа."
+
+#: woocommerce/checkout/cart-errors.php:25
+msgid "Return to cart"
+msgstr "Вернуться в корзину"
+
+#: woocommerce/checkout/form-billing.php:25
+msgid "Billing &amp; Shipping"
+msgstr "Выставление счетов и доставка"
+
+#: woocommerce/checkout/form-billing.php:29
+msgid "Payment details"
+msgstr "Платежные реквизиты"
+
+#: woocommerce/checkout/form-billing.php:54
+msgid "Create an account?"
+msgstr "Создать учётную запись?"
+
+#: woocommerce/checkout/form-checkout.php:27
+msgid "You must be logged in to checkout."
+msgstr "Для оформления заказа вам необходимо войти в систему."
+
+#: woocommerce/checkout/form-checkout.php:33
+msgid "Checkout"
+msgstr "Оформление заказа"
+
+#: woocommerce/checkout/form-checkout.php:41
+msgid "Billing details"
+msgstr "Реквизиты для выставления счета"
+
+#: woocommerce/checkout/form-checkout.php:80
+msgid "Your order"
+msgstr "Ваш заказ"
+
+#: woocommerce/checkout/form-coupon.php:35
+msgid "Have a coupon?"
+msgstr "Есть купон?"
+
+#: woocommerce/checkout/form-coupon.php:35
+msgid "Enter your coupon code"
+msgstr "Введите код купона"
+
+#: woocommerce/checkout/form-coupon.php:35
+msgid "Click here to enter your code"
+msgstr "Нажмите здесь, чтобы ввести свой код"
+
+#: woocommerce/checkout/form-coupon.php:42
+msgid "Coupon:"
+msgstr "Купон:"
+
+#: woocommerce/checkout/form-login.php:27
+msgid "Returning customer?"
+msgstr "Вы постоянный клиент?"
+
+#: woocommerce/checkout/form-login.php:27
+msgid "Click here to login"
+msgstr "Нажмите здесь, чтобы войти"
+
+#: woocommerce/checkout/form-login.php:33
+msgid ""
+"If you have shopped with us before, please enter your details below. If you "
+"are a new customer, please proceed to the Billing section."
+msgstr ""
+"Если вы уже совершали у нас покупки, пожалуйста, введите свои данные ниже. "
+"Если вы новый клиент, перейдите в раздел «Оплата»."
+
+#: woocommerce/checkout/form-pay.php:29
+msgid "Qty"
+msgstr "Кол-во"
+
+#: woocommerce/checkout/form-pay.php:90
+msgid ""
+"Sorry, it seems that there are no available payment methods for your "
+"location. Please contact us if you require assistance or wish to make "
+"alternate arrangements."
+msgstr ""
+"К сожалению, для вашего региона нет доступных способов оплаты. Свяжитесь с "
+"нами, если вам нужна помощь или вы хотите договориться об альтернативных "
+"вариантах."
+
+#: woocommerce/checkout/form-shipping.php:26
+msgid "Ship to a different address?"
+msgstr "Отправить по другому адресу?"
+
+#: woocommerce/checkout/form-verify-email.php:29
+msgid ""
+"We were unable to verify the email address you provided. Please try again."
+msgstr ""
+"Нам не удалось проверить указанный вами адрес электронной почты. Попробуйте "
+"ещё раз."
+
+#: woocommerce/checkout/form-verify-email.php:36
+#, php-format
+msgid ""
+"To view this page, you must either %1$slogin%2$s or verify the email address "
+"associated with the order."
+msgstr ""
+"Чтобы просмотреть эту страницу, вам необходимо либо %1$sвойти%2$s, либо "
+"подтвердить адрес электронной почты, связанный с заказом."
+
+#: woocommerce/checkout/form-verify-email.php:44
+msgid "Email address"
+msgstr "Адрес электронной почты"
+
+#: woocommerce/checkout/form-verify-email.php:50
+msgid "Verify"
+msgstr "Проверить"
+
+#: woocommerce/checkout/order-receipt.php:25
+#: woocommerce/checkout/thankyou.php:49
+msgid "Order number:"
+msgstr "Номер заказа:"
+
+#: woocommerce/checkout/order-receipt.php:29
+#: woocommerce/checkout/thankyou.php:54
+msgid "Date:"
+msgstr "Дата:"
+
+#: woocommerce/checkout/order-receipt.php:33
+#: woocommerce/checkout/thankyou.php:66
+msgid "Total:"
+msgstr "Всего:"
+
+#: woocommerce/checkout/order-receipt.php:38
+#: woocommerce/checkout/thankyou.php:72
+msgid "Payment method:"
+msgstr "Способ оплаты:"
+
+#: woocommerce/checkout/order-received.php:39
+msgid "Thank you. Your order has been received."
+msgstr "Спасибо. Ваш заказ получен."
+
+#: woocommerce/checkout/payment.php:27
+msgid "Payment method"
+msgstr "Способ оплаты"
+
+#: woocommerce/checkout/payment.php:37
+msgid ""
+"Sorry, it seems that there are no available payment methods. Please contact "
+"us if you require assistance or wish to make alternate arrangements."
+msgstr ""
+"Извините, похоже, доступных способов оплаты нет. Свяжитесь с нами, если вам "
+"нужна помощь или вы хотите договориться об альтернативных вариантах оплаты."
+
+#: woocommerce/checkout/payment.php:37
+msgid "Please fill in your details above to see available payment methods."
+msgstr ""
+"Пожалуйста, заполните ваши данные, чтобы увидеть доступные способы оплаты."
+
+#: woocommerce/checkout/payment.php:47
+#, php-format
+msgid ""
+"Since your browser does not support JavaScript, or it is disabled, please "
+"ensure you click the %1$sUpdate Totals%2$s button before placing your order. "
+"You may be charged more than the amount stated above if you fail to do so."
+msgstr ""
+"Поскольку ваш браузер не поддерживает JavaScript или отключён, перед "
+"оформлением заказа обязательно нажмите кнопку «%1$sОбновить итоги%2$s». В "
+"противном случае с вас может быть списана сумма, превышающая указанную выше."
+
+#: woocommerce/checkout/payment.php:49
+msgid "Update totals"
+msgstr "Обновить итоги"
+
+#: woocommerce/checkout/terms.php:33
+msgid "required"
+msgstr "обязательный"
+
+#: woocommerce/checkout/thankyou.php:33
+msgid ""
+"Unfortunately your order cannot be processed as the originating bank/"
+"merchant has declined your transaction. Please attempt your purchase again."
+msgstr ""
+"К сожалению, ваш заказ не может быть обработан, так как инициатор/торговая "
+"точка отклонили транзакцию. Пожалуйста, повторите попытку."
+
+#: woocommerce/checkout/thankyou.php:36
+msgid "Pay"
+msgstr "Оплата"
+
+#: woocommerce/checkout/thankyou.php:38
+msgid "My account"
+msgstr "Личный кабинет"
+
+#: woocommerce/checkout/thankyou.php:60
+msgid "Email:"
+msgstr ""
+
+#: woocommerce/global/form-login.php:37
+msgid "Username or email"
+msgstr "Имя пользователя или email"
+
+#: woocommerce/global/form-login.php:58
+msgid "Lost your password?"
+msgstr "Забыли пароль?"
+
+#: woocommerce/global/quantity-input.php:39
+msgid "Product quantity"
+msgstr "Количество товара"
+
+#: woocommerce/myaccount/dashboard.php:36
+#, php-format
+msgid "Hello %1$s (not %1$s? <a href=\"%2$s\">Log out</a>)"
+msgstr "Привет, %1$s (не %1$s? <a href=\"%2$s\">Войти</a>)"
+
+#: woocommerce/myaccount/dashboard.php:46
+#, php-format
+msgid ""
+"From your account dashboard you can view your <a href=\"%1$s\">recent "
+"orders</a>, and <a href=\"%3$s\">edit your password and account details</a>."
+msgstr ""
+"В панели управления вашей учетной записью вы можете просматривать свои <a "
+"href=\"%1$s\">последние заказы</a>, а также <a href=\"%3$s\">редактировать "
+"свой пароль и данные учетной записи</a>."
+
+#: woocommerce/myaccount/dashboard.php:49
+#, php-format
+msgid ""
+"From your account dashboard you can view your <a href=\"%1$s\">recent "
+"orders</a>, manage your <a href=\"%2$s\"class=\"myacc_link\">shipping "
+"address</a>, and <a href=\"%3$s\">edit your password and account details</a>."
+msgstr ""
+"В панели управления вашей учетной записью вы можете просматривать свои <a "
+"href=\"%1$s\">последние заказы</a>, управлять своим <a "
+"href=\"%2$s\"class=\"myacc_link\">адресом доставки</a> и <a "
+"href=\"%3$s\">редактировать свой пароль и данные учетной записи</a>."
+
+#: woocommerce/myaccount/form-edit-account.php:44
+msgid "Change avatar"
+msgstr "Изменить аватар"
+
+#: woocommerce/myaccount/form-edit-account.php:52
+msgid "Personal data successfully changed"
+msgstr "Персональные данные успешно изменены"
+
+#: woocommerce/myaccount/form-edit-account.php:55
+msgid "First name"
+msgstr "Имя"
+
+#: woocommerce/myaccount/form-edit-account.php:59
+msgid "Last name"
+msgstr "Фамилия"
+
+#: woocommerce/myaccount/form-edit-account.php:63
+msgid "Display name"
+msgstr "Отображаемое имя"
+
+#: woocommerce/myaccount/form-edit-account.php:78
+msgid "Current password"
+msgstr "Текущий пароль"
+
+#: woocommerce/myaccount/form-edit-account.php:88
+msgid "New password"
+msgstr "Новый пароль"
+
+#: woocommerce/myaccount/form-edit-account.php:98
+msgid "Confirm new password"
+msgstr "Подтвердить новый пароль"
+
+#: woocommerce/myaccount/form-edit-account.php:111
+msgid "Save"
+msgstr "Сохранить"
+
+#: woocommerce/myaccount/form-edit-address.php:21
+#: woocommerce/myaccount/my-address.php:27
+#: woocommerce/myaccount/my-address.php:36
+msgid "Billing address"
+msgstr "Платёжный адрес"
+
+#: woocommerce/myaccount/form-edit-address.php:21
+#: woocommerce/myaccount/my-address.php:28
+msgid "Shipping address"
+msgstr "Адрес доставки"
+
+#: woocommerce/myaccount/form-edit-address.php:48
+msgid "Save address"
+msgstr "Сохранить адрес"
+
+#: woocommerce/myaccount/form-login.php:27
+msgid "You need to log in, using the login form on the right in the header."
+msgstr "Вам необходимо авторизоваться, используя форму входа справа в Шапке."
+
+#: woocommerce/myaccount/my-address.php:48
+msgid "The following address will be used for shipping of your products."
+msgstr "Данный адрес будет использован для доставки вашей продукции."
+
+#: woocommerce/myaccount/my-address.php:71
+#, php-format
+msgid "Edit %s"
+msgstr "Редактировать %s"
+
+#: woocommerce/myaccount/my-address.php:71
+#, php-format
+msgid "Add %s"
+msgstr "Добавить %s"
+
+#: woocommerce/myaccount/my-address.php:72
+msgid " address"
+msgstr "Адрес"
+
+#: woocommerce/myaccount/my-address.php:80
+msgid "You have not set up this type of address yet."
+msgstr "Вы еще не настроили этот тип адреса."
+
+#: woocommerce/myaccount/navigation.php:26
+msgid "Account pages"
+msgstr "Страницы личного кабинета"
+
+#: woocommerce/single-product-reviews.php:54
+msgid "There are no reviews yet."
+msgstr "Отзывов пока нет."
+
+#: woocommerce/single-product-reviews.php:62
+msgid "Leave your review"
+msgstr "Оставьте свой отзыв"
+
+#: woocommerce/single-product-reviews.php:68
+msgid "Add a review"
+msgstr "Добавить отзыв"
+
+#: woocommerce/single-product-reviews.php:68
+#, php-format
+msgid "Be the first to review &ldquo;%s&rdquo;"
+msgstr "Будьте первым, кто оставит отзыв о &ldquo;%s&rdquo;"
+
+#: woocommerce/single-product-reviews.php:70
+#, php-format
+msgid "Leave a Reply to %s"
+msgstr "Оставьте ответ для %s"
+
+#: woocommerce/single-product-reviews.php:111
+#, php-format
+msgid "You must be %1$slogged in%2$s to post a review."
+msgstr "Вы должны быть %1$sзарегистрированы в%2$s, чтобы опубликовать отзыв."
+
+#: woocommerce/single-product-reviews.php:115
+msgid "Your review"
+msgstr "Ваш отзыв"
+
+#: woocommerce/single-product-reviews.php:123
+msgid "Choose product rating"
+msgstr "Выберите рейтинг продукта"
+
+#: woocommerce/single-product-reviews.php:156
+msgid ""
+"Only logged in customers who have purchased this product may leave a review."
+msgstr ""
+"Оставить отзыв могут только зарегистрированные клиенты, купившие этот товар."
+
+#: woocommerce/single-product/add-to-cart/grouped.php:71
+#, php-format
+msgid "Buy one of %1$s on sale for %2$s, original price was %3$s"
+msgstr ""
+"Купите один из %1$s на распродаже за %2$s, первоначальная цена была %3$s"
+
+#: woocommerce/single-product/add-to-cart/grouped.php:79
+#, php-format
+msgid "Buy one of %1$s for %2$s"
+msgstr "Купите один из %1$s за %2$s"
+
+#: woocommerce/single-product/add-to-cart/variable.php:32
+msgid "This product is currently out of stock and unavailable."
+msgstr "Данный товар в настоящее время отсутствует на складе и недоступен."
+
+#: woocommerce/single-product/add-to-cart/variable.php:55
+msgid "Clear options"
+msgstr "Очистить настройки"
+
+#: woocommerce/single-product/add-to-cart/variable.php:55
+msgid "Clear"
+msgstr "Очистить"
+
+#: woocommerce/single-product/add-to-cart/variation.php:22
+msgid ""
+"Sorry, this product is unavailable. Please choose a different combination."
+msgstr "Извините, этот товар недоступен. Выберите другую комбинацию."
+
+#: woocommerce/single-product/product-image.php:54
+msgid "Awaiting product image"
+msgstr "Ожидается изображение продукта"
+
+#: woocommerce/single-product/review-meta.php:28
+msgid "Your review is awaiting approval"
+msgstr "Ваш отзыв ожидает одобрения"

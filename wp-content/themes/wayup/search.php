@@ -42,8 +42,8 @@ get_header();
 
 				// Пагинация
 				the_posts_pagination(array(
-					'prev_text' => '«',
-					'next_text' => '»',
+					'prev_text' => '',
+					'next_text' => '',
 				));
 				?>
 			</div>

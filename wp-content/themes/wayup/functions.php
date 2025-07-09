@@ -269,7 +269,6 @@ add_filter('body_class', 'wayup_custom_body_class', 10, 2);
 
 function wayup_register_custom_post_type()
 {
-
 	register_post_type('testimonials', array(
 		'labels'             => array(
 			'name'                  => 'Отзывы',
@@ -355,7 +354,7 @@ function wayup_register_custom_post_type()
 		'service-type',
 		'service',
 		array(
-			'label' => esc_html__('Service Type'),
+			'label' => esc_html__('Service Type', 'wayup'),
 			'rewrite' => array('slug' => 'service-type'),
 			'hierarchical' => true,
 		)
@@ -365,7 +364,7 @@ function wayup_register_custom_post_type()
 		'news-category',
 		'news',
 		array(
-			'label' => 'Категории новостей',
+			'label' => esc_html__('News Categories', 'wayup'),
 			'rewrite' => array('slug' => 'news-category'),
 			'hierarchical' => true,
 		)

@@ -166,144 +166,6 @@ global $wayup_options;
 			}
 			?>
 
-			<!-- <div class="team__slide">
-				<div class="team__item">
-					<div class="team__img">
-						<img src="img/pers1.jpg" alt="Сергей Михайленко ">
-						<p class="team__pers">Сергей Михайленко </p>
-						<p class="team__position">Старший юрист</p>
-					</div>
-					<div class="description">
-						<p>Сергей помог бесчисленным компаниям справиться с юридическими и нормативными трудностями и стать процветающими источниками дохода и создания рабочих мест в Москве</p>
-						<ul class="social">
-							<li class="social__item">
-								<span>Vk</span>
-								<a class="social__icon social__icon_vk" href="#">
-									<svg width="21" height="18">
-										<use xlink:href="#vk" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<span>Fb</span>
-								<a class="social__icon social__icon_fb" href="#">
-									<svg width="14" height="17">
-										<use xlink:href="#facebook" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<span>Tw</span>
-								<a class="social__icon social__icon_tw" href="#">
-									<svg width="18" height="15">
-										<use xlink:href="#twitter" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<a class="social__icon social__icon_inst" href="#">
-									<svg width="16" height="16">
-										<use xlink:href="#instagram" />
-									</svg>
-								</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div> -->
-
-			<!-- <div class="team__slide">
-				<div class="team__item">
-					<div class="team__img">
-						<img src="img/pers2.jpg" alt="Мария Юмашева">
-						<p class="team__pers">Мария Юмашева</p>
-						<p class="team__position">Старший юрист</p>
-					</div>
-					<div class="description">
-						<p>Сергей помог бесчисленным компаниям справиться с юридическими и нормативными трудностями и стать процветающими источниками дохода и создания рабочих мест в Москве</p>
-						<ul class="social">
-							<li class="social__item">
-								<span>Vk</span>
-								<a class="social__icon social__icon_vk" href="#">
-									<svg width="21" height="18">
-										<use xlink:href="#vk" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<span>Fb</span>
-								<a class="social__icon social__icon_fb" href="#">
-									<svg width="14" height="17">
-										<use xlink:href="#facebook" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<span>Tw</span>
-								<a class="social__icon social__icon_tw" href="#">
-									<svg width="18" height="15">
-										<use xlink:href="#twitter" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<a class="social__icon social__icon_inst" href="#">
-									<svg width="16" height="16">
-										<use xlink:href="#instagram" />
-									</svg>
-								</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div> -->
-
-			<!-- <div class="team__slide">
-				<div class="team__item">
-					<div class="team__img">
-						<img src="img/pers1.jpg" alt="Сергей Михайленко ">
-						<p class="team__pers">Сергей Михайленко </p>
-						<p class="team__position">Старший юрист</p>
-					</div>
-					<div class="description">
-						<p>Сергей помог бесчисленным компаниям справиться с юридическими и нормативными трудностями и стать процветающими источниками дохода и создания рабочих мест в Москве.
-							Сергей помог бесчисленным компаниям справиться с юридическими и нормативными трудностями и </p>
-						<ul class="social">
-							<li class="social__item">
-								<span>Vk</span>
-								<a class="social__icon social__icon_vk" href="#">
-									<svg width="21" height="18">
-										<use xlink:href="#vk" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<span>Fb</span>
-								<a class="social__icon social__icon_fb" href="#">
-									<svg width="14" height="17">
-										<use xlink:href="#facebook" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<span>Tw</span>
-								<a class="social__icon social__icon_tw" href="#">
-									<svg width="18" height="15">
-										<use xlink:href="#twitter" />
-									</svg>
-								</a>
-							</li>
-							<li class="social__item">
-								<a class="social__icon social__icon_inst" href="#">
-									<svg width="16" height="16">
-										<use xlink:href="#instagram" />
-									</svg>
-								</a>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div> -->
 		</div>
 	</div>
 </section>
@@ -314,8 +176,8 @@ global $wayup_options;
 	<div class="connect__decor"></div>
 	<div class="wrapper">
 		<div class="connect__wrap">
-			<h3 class="connect__title">Свяжитесь с нами, чтобы узнать, как&nbsp;мы можем помочь вашему бизнесу</h3>
-			<a href="contacts.html#callback" class="connect__btn btn-white popup-link">Связаться с нами</a>
+			<h3 class="connect__title"><?php esc_html_e('Contact us to find out how we can help your business', 'wayup'); ?></h3>
+			<a href="<?php echo esc_url(get_permalink(get_page_by_path('contacts')->ID), 'wayup'); ?>" class="connect__btn btn-white popup-link">Связаться с нами</a>
 		</div>
 		<div class="connect__img"></div>
 	</div>

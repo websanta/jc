@@ -60,7 +60,7 @@ global $wayup_options;
 	<div class="connect__decor"></div>
 	<div class="wrapper">
 		<div class="connect__wrap">
-			<h3 class="connect__title">Свяжитесь с нами, чтобы узнать, как&nbsp;мы можем помочь вашему бизнесу</h3>
+			<h3 class="connect__title"><?php esc_html_e('Contact us to find out how we can help your business', 'wayup'); ?></h3>
 			<a href="<?php echo esc_url(get_permalink(get_page_by_path('contacts')->ID), 'wayup'); ?>" class="connect__btn btn-white popup-link">Связаться с нами</a>
 		</div>
 		<div class="connect__img"></div>
