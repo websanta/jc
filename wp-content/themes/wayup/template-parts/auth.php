@@ -51,18 +51,6 @@
 
 	<div class="var">
 		<p class="var__text"><?php esc_html_e('Or sign in with', 'wayup'); ?></p>
-		<div id="tg-btn-login-container" style="display:none;">
-			<div id="tg-login-button">
-				<?php
-				if (function_exists('wptelegram_login')) {
-					wptelegram_login(array(
-						'show_user_avatar' => 0,
-						'button_style' => 'medium'
-					));
-				}
-				?>
-			</div>
-		</div>
 		<ul class="var__list">
 			<li>
 				<a href="https://websanta.ru/jc/wp-login.php?loginSocial=google" class="var__link var__link_goo" data-plugin="nsl" data-action="connect" data-redirect="current" data-provider="google" data-popupwidth="600" data-popupheight="600">
@@ -71,7 +59,6 @@
 					</svg>
 				</a>
 			</li>
-			<li id="tg_btn_login_enter"></li>
 			<!-- <li>
 				<a href="#" class="var__link var__link_vk">
 					<svg width="18" height="18">
@@ -184,18 +171,6 @@
 
 	<div class="var">
 		<p class="var__text"><?php esc_html_e('Or sign in with', 'wayup'); ?></p>
-		<div id="tg-btn-register-container" style="display:none;">
-			<div id="tg-register-button">
-				<?php
-				if (function_exists('wptelegram_login')) {
-					wptelegram_login(array(
-						'show_user_avatar' => 0,
-						'button_style' => 'medium'
-					));
-				}
-				?>
-			</div>
-		</div>
 		<ul class="var__list">
 			<li>
 				<a href="https://websanta.ru/jc/wp-login.php?loginSocial=google" class="var__link var__link_goo" data-plugin="nsl" data-action="connect" data-redirect="current" data-provider="google" data-popupwidth="600" data-popupheight="600">
@@ -204,7 +179,16 @@
 					</svg>
 				</a>
 			</li>
-			<li id="tg_btn_register_enter"></li>
+			<li>
+				<?php
+				if (function_exists('wptelegram_login')) {
+					wptelegram_login(array(
+						'show_user_avatar' => 0,
+						'button_style' => 'medium'
+					));
+				}
+				?>
+			</li>
 			<!-- <li>
 				<a href="#" class="var__link var__link_vk">
 					<svg width="18" height="18">
