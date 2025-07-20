@@ -31,22 +31,20 @@
 		<div class="log__btn">
 			<?php wp_nonce_field('woocommerce-login', 'woocommerce-login-nonce'); ?>
 			<input id="entry" name="login" type="submit" class="btn" value="<?php echo esc_attr__('Login', 'wayup'); ?>" />
-			<div id="my-custom-recaptcha"></div>
+			<!-- Google reCAPTCHA -->
+			<div id="loginform-recaptcha"></div>
 			<!-- ЗАГРУЗКА reCAPTCHA API -->
 			<script>
-				function initRecaptcha() {
-					grecaptcha.render('my-custom-recaptcha', {
+				function initLoginRecaptcha() {
+					grecaptcha.render('loginform-recaptcha', {
 						sitekey: '6LddrYcrAAAAAF26OE-b7Z351y-sEXgEK278DB2W',
 						theme: 'light',
 						callback: function() {
-							window.enableSubmit(); // Разблокируем кнопку
+							window.enableSubmit();
 						}
 					});
-					console.log('reCAPTCHA инициализирован!'); // Проверка в консоли
 				}
 			</script>
-
-			<script src="https://www.google.com/recaptcha/api.js?onload=initRecaptcha&render=explicit" async defer></script>
 		</div>
 
 	</form>
@@ -158,6 +156,20 @@
 			<div class="log__btn">
 				<?php wp_nonce_field('woocommerce-register', 'woocommerce-register-nonce'); ?>
 				<input id="do-reg" class="btn" name="register" type="submit" value="<?php echo esc_attr__('Register', 'wayup'); ?>" />
+				<!-- Google reCAPTCHA -->
+				<div id="registerform-recaptcha"></div>
+				<!-- ЗАГРУЗКА reCAPTCHA API -->
+				<script>
+					function initRegisterRecaptcha() {
+						grecaptcha.render('registerform-recaptcha', {
+							sitekey: '6LddrYcrAAAAAF26OE-b7Z351y-sEXgEK278DB2W',
+							theme: 'light',
+							callback: function() {
+								window.enableSubmit();
+							}
+						});
+					}
+				</script>
 			</div>
 			<div class="log__group check">
 				<input id="rem" type="checkbox" name="rememberme" value="forever">

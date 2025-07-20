@@ -7342,7 +7342,8 @@ input[type="search"],
   opacity: 1;
 }
 
-#my-custom-recaptcha {
+#loginform-recaptcha,
+#registerform-recaptcha {
   margin-bottom: 15px;
 }
 

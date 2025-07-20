@@ -214,6 +214,40 @@ function wayup_scripts()
 		wp_localize_script('wayup_woo_filter', 'wayup_settings', array('ajax_url' => admin_url('admin-ajax.php')));
 		wp_enqueue_script('wayup_woo_filter');
 	}
+
+	// Registerinng reCAPTCHA scripts for login & register forms
+	wp_register_script(
+		'google-login-recaptcha',
+		'https://www.google.com/recaptcha/api.js?onload=initLoginRecaptcha&render=explicit',
+		array(),
+		null,
+		array(
+			'strategy'  => 'defer', // или 'async'
+			'in_footer' => true,
+		)
+	);
+	wp_enqueue_script('google-login-recaptcha');
+
+	wp_register_script(
+		'google-register-recaptcha',
+		'https://www.google.com/recaptcha/api.js?onload=initRegisterRecaptcha&render=explicit',
+		array(),
+		null,
+		array(
+			'strategy'  => 'defer', // или 'async'
+			'in_footer' => true,
+		)
+	);
+	wp_enqueue_script('google-register-recaptcha');
+
+	// Добавляем inline-скрипт с callback-функцией
+	// wp_add_inline_script(
+	// 	'google-recaptcha',
+	// 	'function initLoginRecaptcha() {
+	//           console.log("ReCAPTCHA loaded!");
+	//       }',
+	// 	'before' // размещаем ПЕРЕД основным скриптом
+	// );
 }
 add_action('wp_enqueue_scripts', 'wayup_scripts');
 
