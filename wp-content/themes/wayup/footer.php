@@ -176,6 +176,7 @@ global $wayup_options;
 </footer><!-- End footer -->
 
 <?php wp_footer(); ?>
+<!-- <script type="text/javascript" id="hcaptcha-api" src="https://js.hcaptcha.com/1/api.js?onload=hCaptchaOnLoad&amp;render=explicit" async=""></script> -->
 
 <!-- MODAL WINDOWS-->
 <?php

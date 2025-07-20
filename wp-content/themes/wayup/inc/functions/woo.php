@@ -630,3 +630,4 @@ add_filter('woocommerce_get_terms_and_conditions_checkbox_text', function () {
 add_filter('woocommerce_order_button_text', function () {
 	return 'Оформить заказ';
 });
+

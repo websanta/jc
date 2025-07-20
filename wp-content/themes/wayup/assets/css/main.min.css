@@ -788,8 +788,8 @@ button {
   box-shadow: 0 5px 15px #cedae4;
 }
 
-.text-search:focus ~ .submit-search,
-.shop .wp-block-search__input:focus ~ .wp-block-search__button {
+.text-search:focus~.submit-search,
+.shop .wp-block-search__input:focus~.wp-block-search__button {
   box-shadow: none;
 }
 
@@ -853,8 +853,8 @@ button {
   background-color: transparent !important;
 }
 
-.menu__list li:hover > a,
-.menu__list li:hover span > a,
+.menu__list li:hover>a,
+.menu__list li:hover span>a,
 .menu__list li.current-menu-item a {
   color: #26afff;
 }
@@ -863,7 +863,7 @@ button {
   font-weight: 600;
 }
 
-.menu__list > li:before {
+.menu__list>li:before {
   position: absolute;
   content: '';
   background-color: #26afff;
@@ -945,17 +945,17 @@ button {
 
 /*On Hover */
 
-.menu__list li:hover > ul {
+.menu__list li:hover>ul {
   opacity: 1;
 }
 
-.menu__list li:hover > ul li {
+.menu__list li:hover>ul li {
   height: 50px;
   overflow: visible;
   border-bottom: 1px solid #ddd;
 }
 
-.menu__list li:hover > ul li:last-child {
+.menu__list li:hover>ul li:last-child {
   border: none;
 }
 
@@ -968,7 +968,7 @@ button {
 
 /* hide toggle button */
 
-#nav-wrap > a.mobile-btn {
+#nav-wrap>a.mobile-btn {
   display: none;
 }
 
@@ -1027,7 +1027,7 @@ button {
   text-align: center;
 }
 
-.offer__video ~ span {
+.offer__video~span {
   display: none;
 }
 
@@ -2675,8 +2675,8 @@ button {
   top: 0;
 }
 
-.log .check input[type="checkbox"] ~ label:before,
-.log .check input[type="radio"] ~ label:before {
+.log .check input[type="checkbox"]~label:before,
+.log .check input[type="radio"]~label:before {
   content: "";
   position: absolute;
   width: 18px;
@@ -2687,8 +2687,8 @@ button {
   top: 0;
 }
 
-.log .check input[type="checkbox"]:checked ~ label:after,
-.log .check input[type="radio"]:checked ~ label:after {
+.log .check input[type="checkbox"]:checked~label:after,
+.log .check input[type="radio"]:checked~label:after {
   content: '';
   background: url(../img/check.svg) no-repeat center/10px 10px;
   width: 18px;
@@ -2742,10 +2742,10 @@ button {
 .var__link {
   width: 64px;
   display: block;
-  height: 33px;
+  height: 28px;
   border-radius: 16px;
   margin-left: 10px;
-  line-height: 38px;
+  line-height: 33px;
   text-align: center;
 }
 
@@ -4055,11 +4055,11 @@ button {
   white-space: nowrap;
 }
 
-.avatar__load:hover > button {
+.avatar__load:hover>button {
   color: #858585;
 }
 
-.avatar__load:hover > button svg {
+.avatar__load:hover>button svg {
   stroke: #858585;
 }
 
@@ -4140,7 +4140,7 @@ button {
   display: flex;
 }
 
-.inner-page .clients__text.opened .clients__more .close ~ svg {
+.inner-page .clients__text.opened .clients__more .close~svg {
   -webkit-transition: all .3s ease;
   transition: all .3s ease;
   -webkit-transform: scale(-1, 1);
@@ -5138,7 +5138,7 @@ button {
   padding: 30px 50px;
 }
 
-.card .details > li {
+.card .details>li {
   -ms-flex-wrap: wrap;
   flex-wrap: wrap;
   display: -webkit-box;
@@ -5149,11 +5149,11 @@ button {
   align-items: flex-start;
 }
 
-.card .details > li:last-child:after {
+.card .details>li:last-child:after {
   display: none;
 }
 
-.card .details > li:after {
+.card .details>li:after {
   content: '';
   display: block;
   width: 100%;
@@ -5162,7 +5162,7 @@ button {
   margin: 30px 0;
 }
 
-.card .details > li ul {
+.card .details>li ul {
   line-height: 1.55em;
   padding-right: 7em;
 }
@@ -5291,7 +5291,7 @@ button {
   width: 21px;
 }
 
-.card .rating__group:nth-child(1) input[type="radio"] + label {
+.card .rating__group:nth-child(1) input[type="radio"]+label {
   width: 13px;
 }
 
@@ -5299,7 +5299,7 @@ button {
   width: 34px;
 }
 
-.card .rating__group:nth-child(2) input[type="radio"] + label {
+.card .rating__group:nth-child(2) input[type="radio"]+label {
   width: 26px;
 }
 
@@ -5307,7 +5307,7 @@ button {
   width: 47px;
 }
 
-.card .rating__group:nth-child(3) input[type="radio"] + label {
+.card .rating__group:nth-child(3) input[type="radio"]+label {
   width: 39px;
 }
 
@@ -5315,7 +5315,7 @@ button {
   width: 60px;
 }
 
-.card .rating__group:nth-child(4) input[type="radio"] + label {
+.card .rating__group:nth-child(4) input[type="radio"]+label {
   width: 52px;
 }
 
@@ -5323,7 +5323,7 @@ button {
   width: 73px;
 }
 
-.card .rating__group:nth-child(5) input[type="radio"] + label {
+.card .rating__group:nth-child(5) input[type="radio"]+label {
   width: 65px;
 }
 
@@ -5356,7 +5356,7 @@ button {
   display: block;
 }
 
-.card .rating input[type="radio"]:checked + label {
+.card .rating input[type="radio"]:checked+label {
   background: url(../img/star-fill.svg) left center/13px 13px;
 }
 
@@ -5938,7 +5938,7 @@ button {
 
 .cart__action {
   display: flex;
-    align-items: center;
+  align-items: center;
   position: absolute;
   right: 0;
   top: 0;
@@ -6132,7 +6132,7 @@ button {
   max-width: 1130px;
 }
 
-.pay .pay__form > .log__wrap,
+.pay .pay__form>.log__wrap,
 .woocommerce-checkout .woocommerce-checkout-payment .place-order {
   width: 100%;
   margin-top: 45px;
@@ -6316,11 +6316,11 @@ button {
   background: url(../img/operators.jpg) no-repeat left top;
 }
 
-.log__list .check input[type="radio"] ~ label:before {
+.log__list .check input[type="radio"]~label:before {
   top: 2px;
 }
 
-.log__list .check input[type="radio"]:checked ~ label:after {
+.log__list .check input[type="radio"]:checked~label:after {
   top: 2px;
 }
 
@@ -7077,7 +7077,7 @@ button {
   pointer-events: none;
 }
 
-.sort-menu li:hover > a {
+.sort-menu li:hover>a {
   color: #26afff;
   font-weight: 600;
 }
@@ -7087,7 +7087,7 @@ button {
   cursor: pointer;
 }
 
-.sort-menu span > a {
+.sort-menu span>a {
   color: #26afff;
   font-weight: 600;
   margin-left: -9px;
@@ -7186,7 +7186,7 @@ button {
   height: 40px;
 }
 
-.st-accordion ul li > a {
+.st-accordion ul li>a {
   font-size: 17px;
   display: block;
   position: relative;
@@ -7196,7 +7196,7 @@ button {
   transition: color 0.2s ease-in-out;
 }
 
-.st-accordion ul li > a:before {
+.st-accordion ul li>a:before {
   content: '';
   position: absolute;
   background-color: #26afff;
@@ -7209,7 +7209,7 @@ button {
   transition: all 0.3s ease-in-out;
 }
 
-.st-accordion ul li > a:after {
+.st-accordion ul li>a:after {
   width: 0;
   height: 0px;
   border: 5px solid transparent;
@@ -7228,24 +7228,24 @@ button {
   transition: all 0.4s ease-in-out;
 }
 
-.st-accordion ul li > a:hover {
+.st-accordion ul li>a:hover {
   color: #26afff;
 }
 
-.st-accordion ul li > a:hover:before {
+.st-accordion ul li>a:hover:before {
   opacity: 1;
 }
 
-.st-accordion ul li.st-open > a {
+.st-accordion ul li.st-open>a {
   color: #26afff;
   font-weight: 600;
 }
 
-.st-accordion ul li.st-open > a:before {
+.st-accordion ul li.st-open>a:before {
   opacity: 1;
 }
 
-.st-accordion ul li.st-open > a:after {
+.st-accordion ul li.st-open>a:after {
   border-bottom: 5px solid #26afff;
   border-top: none;
 }
@@ -7291,7 +7291,7 @@ input[type="search"],
 /* ------------------- Pup-up Call Me ------------------- */
 
 .callme-form .log__group {
-padding-bottom: 0;
+  padding-bottom: 0;
 }
 
 .callme-form .log__btn {
@@ -7303,6 +7303,47 @@ padding-bottom: 0;
 #log,
 #regist {
   margin-bottom: 40px;
+}
+
+.var__link_goo {
+  margin-right: 15px;
+}
+
+#loginform .log__btn {
+  margin-top: 0;
+  display: flex;
+}
+
+#loginform .btn {
+  margin-bottom: 25px;
+  width: 140px;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+#loginform .log__btn::before {
+  width: 152px;
+}
+
+/* Стили для заблокированной кнопки */
+.btn[disabled] {
+  background-image: none;
+  box-shadow: none;
+  background-color: #cccccc;
+  cursor: auto;
+  opacity: 0.7;
+  border-color: #cccccc;
+}
+
+/* Отключаем псевдоэлементы у disabled кнопки */
+.log__btn:has(> .btn[disabled]):hover::before,
+.log__btn:has(> .btn[disabled])::before {
+  display: none;
+  opacity: 1;
+}
+
+#my-custom-recaptcha {
+  margin-bottom: 15px;
 }
 
 /* ------------------- Serach results page ------------------- */
@@ -7834,6 +7875,7 @@ form.woocommerce-form-login .lost_password {
 #order_comments_field {
   margin-bottom: 20px;
 }
+
 /* Уведомление об обязательных полях */
 .checkout .log__line {
   margin-bottom: 40px;
@@ -8718,7 +8760,7 @@ form.woocommerce-form-login .lost_password {
     padding: 30px;
   }
 
-  .card .details > li ul {
+  .card .details>li ul {
     padding-right: 2em;
   }
 
@@ -8856,7 +8898,7 @@ form.woocommerce-form-login .lost_password {
 
   .heading .social:before {
     height: 86px;
-    margin: -44px 30px  0 0;
+    margin: -44px 30px 0 0;
   }
 
   .heading .social__item:before {
@@ -8894,7 +8936,7 @@ form.woocommerce-form-login .lost_password {
     margin-top: 5px;
   }
 
-  .menu__list > li:before {
+  .menu__list>li:before {
     display: none;
   }
 
@@ -9418,7 +9460,7 @@ form.woocommerce-form-login .lost_password {
     z-index: 100;
   }
 
-  #nav-wrap > a {
+  #nav-wrap>a {
     width: 36px;
     height: 36px;
     text-align: left;
@@ -9434,8 +9476,8 @@ form.woocommerce-form-login .lost_password {
     float: right;
   }
 
-  #nav-wrap > a:before,
-  #nav-wrap > a:after {
+  #nav-wrap>a:before,
+  #nav-wrap>a:after {
     position: absolute;
     border: 1px solid #fff;
     top: 35%;
@@ -9444,14 +9486,14 @@ form.woocommerce-form-login .lost_password {
     content: '';
   }
 
-  #nav-wrap > a:after {
+  #nav-wrap>a:after {
     top: 60%;
   }
 
   /* toggle buttons */
 
-  #nav-wrap:not(:target) > a:first-of-type,
-  #nav-wrap:target > a:last-of-type {
+  #nav-wrap:not(:target)>a:first-of-type,
+  #nav-wrap:target>a:last-of-type {
     display: block;
   }
 
@@ -9472,7 +9514,7 @@ form.woocommerce-form-login .lost_password {
 
   /* display menu panels */
 
-  #nav-wrap:target > ul#nav {
+  #nav-wrap:target>ul#nav {
     display: block;
     padding: 30px 20px 48px 20px;
     background: #fff;
@@ -9490,7 +9532,7 @@ form.woocommerce-form-login .lost_password {
     border-bottom: 1px solid #ccc;
   }
 
-  ul#nav > li {
+  ul#nav>li {
     padding: 10px 0;
   }
 
@@ -9533,7 +9575,7 @@ form.woocommerce-form-login .lost_password {
 
   /*On Hover  */
 
-  #nav li:hover > ul li {
+  #nav li:hover>ul li {
     height: 35px;
     line-height: 33px;
   }
@@ -9648,13 +9690,13 @@ form.woocommerce-form-login .lost_password {
 
 @media screen and (max-width: 768px) {
 
-/* By WebSanta start */
+  /* By WebSanta start */
 
-.pay .col-1 {
-  margin-right: 0;
-}
+  .pay .col-1 {
+    margin-right: 0;
+  }
 
-/* By WebSanta end */
+  /* By WebSanta end */
 
   .navigation .widget_search {
     display: none;
@@ -9880,7 +9922,7 @@ form.woocommerce-form-login .lost_password {
     padding: 30px;
   }
 
-  .card .details > li ul {
+  .card .details>li ul {
     width: 100%;
     padding-right: 0;
   }
@@ -9906,11 +9948,11 @@ form.woocommerce-form-login .lost_password {
 @media screen and (max-width: 710px) {
   /* By WebSanta start */
 
-    .wayup_login_password_wrapper {
-      grid-template-columns: 1fr;
-    }
+  .wayup_login_password_wrapper {
+    grid-template-columns: 1fr;
+  }
 
-    /* By WebSanta end */
+  /* By WebSanta end */
 
   .is-home .clients {
     display: none;

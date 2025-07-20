@@ -237,32 +237,6 @@ function wayup_custom_body_class($classes)
 		$classes[] = 'inner-page';
 	}
 
-	// Страница с последними постами
-	// if (is_home()) {
-	// 	$classes[] = 'bla-bla';
-	// 	echo 'В условии';
-	// }
-
-	// Example condition 2: Add class for single posts
-	// if (is_single()) {
-	// 	$classes[] = 'single-post';
-	// }
-
-	// Add class for pages using a specific template
-	// if (is_page_template('template-contact.php')) {
-	// 	$classes[] = 'template-contact';
-	// }
-
-	// Example condition 4: Add class for logged-in users
-	// if (is_user_logged_in()) {
-	// 	$classes[] = 'logged-in';
-	// }
-
-	// Example condition 5: Add class based on user role
-	// if (current_user_can('administrator')) {
-	// 	$classes[] = 'admin-user';
-	// }
-
 	return $classes;
 }
 add_filter('body_class', 'wayup_custom_body_class', 10, 2);
@@ -701,4 +675,35 @@ function custom_search_query($search, $wp_query)
 		$search .= " OR EXISTS (SELECT * FROM {$wpdb->postmeta} WHERE post_id = {$wpdb->posts}.ID AND meta_value LIKE '%{$wp_query->query_vars['s']}%'))";
 	}
 	return $search;
+}
+
+// Redirect on info Activation page after Registration
+add_filter('woocommerce_registration_redirect', 'custom_redirect_after_registration');
+function custom_redirect_after_registration()
+{
+	return home_url('/activation/');
+}
+
+add_action('wp_ajax_custom_login', 'handle_custom_login'); // Для AJAX
+add_action('wp_ajax_nopriv_custom_login', 'handle_custom_login');
+
+function handle_custom_login()
+{
+	// Проверяем reCAPTCHA
+	if (empty($_POST['g-recaptcha-response'])) {
+		wp_send_json_error(['error' => 'Пройдите проверку reCAPTCHA']);
+	}
+
+	$response = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', [
+		'body' => [
+			'secret'   => 'ВАШ_SECRET_KEY',
+			'response' => $_POST['g-recaptcha-response'],
+			'remoteip' => $_SERVER['REMOTE_ADDR']
+		]
+	]);
+
+	$result = json_decode($response['body']);
+	if (is_wp_error($response) || !$result->success) {
+		wp_send_json_error(['error' => 'Ошибка reCAPTCHA: ' . $result->{'error-codes'}[0]]);
+	}
 }
