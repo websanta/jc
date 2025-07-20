@@ -239,15 +239,6 @@ function wayup_scripts()
 		)
 	);
 	wp_enqueue_script('google-register-recaptcha');
-
-	// Добавляем inline-скрипт с callback-функцией
-	// wp_add_inline_script(
-	// 	'google-recaptcha',
-	// 	'function initLoginRecaptcha() {
-	//           console.log("ReCAPTCHA loaded!");
-	//       }',
-	// 	'before' // размещаем ПЕРЕД основным скриптом
-	// );
 }
 add_action('wp_enqueue_scripts', 'wayup_scripts');
 
