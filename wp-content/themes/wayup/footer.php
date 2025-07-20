@@ -190,10 +190,6 @@ if ('yes' === get_option('woocommerce_enable_myaccount_registration')) {
 	get_template_part('template-parts/auth');
 }
 ?>
-
-<!-- <script src="https://www.google.com/recaptcha/api.js?onload=initLoginRecaptcha&render=explicit" async defer></script> -->
-<!-- <script src="https://www.google.com/recaptcha/api.js?onload=initRegisterRecaptcha&render=explicit" async defer></script> -->
-
 </body>
 
 </html>

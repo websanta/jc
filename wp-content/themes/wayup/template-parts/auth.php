@@ -51,15 +51,8 @@
 
 	<div class="var">
 		<p class="var__text"><?php esc_html_e('Or sign in with', 'wayup'); ?></p>
-		<ul class="var__list">
-			<li>
-				<a href="https://websanta.ru/jc/wp-login.php?loginSocial=google" class="var__link var__link_goo" data-plugin="nsl" data-action="connect" data-redirect="current" data-provider="google" data-popupwidth="600" data-popupheight="600">
-					<svg width="14" height="14">
-						<use xlink:href="#google" />
-					</svg>
-				</a>
-			</li>
-			<li>
+		<div id="tg-btn-login-container" style="display:none;">
+			<div id="tg-login-button">
 				<?php
 				if (function_exists('wptelegram_login')) {
 					wptelegram_login(array(
@@ -68,7 +61,17 @@
 					));
 				}
 				?>
+			</div>
+		</div>
+		<ul class="var__list">
+			<li>
+				<a href="https://websanta.ru/jc/wp-login.php?loginSocial=google" class="var__link var__link_goo" data-plugin="nsl" data-action="connect" data-redirect="current" data-provider="google" data-popupwidth="600" data-popupheight="600">
+					<svg width="14" height="14">
+						<use xlink:href="#google" />
+					</svg>
+				</a>
 			</li>
+			<li id="tg_btn_login_enter"></li>
 			<!-- <li>
 				<a href="#" class="var__link var__link_vk">
 					<svg width="18" height="18">
@@ -153,34 +156,46 @@
 		</div>
 
 		<div class="log__wrap">
-			<div class="log__btn">
-				<?php wp_nonce_field('woocommerce-register', 'woocommerce-register-nonce'); ?>
-				<input id="do-reg" class="btn" name="register" type="submit" value="<?php echo esc_attr__('Register', 'wayup'); ?>" />
-				<!-- Google reCAPTCHA -->
-				<div id="registerform-recaptcha"></div>
-				<!-- ЗАГРУЗКА reCAPTCHA API -->
-				<script>
-					function initRegisterRecaptcha() {
-						grecaptcha.render('registerform-recaptcha', {
-							sitekey: '6LddrYcrAAAAAF26OE-b7Z351y-sEXgEK278DB2W',
-							theme: 'light',
-							callback: function() {
-								window.enableSubmit();
-							}
-						});
-					}
-				</script>
-			</div>
 			<div class="log__group check">
 				<input id="rem" type="checkbox" name="rememberme" value="forever">
 				<label for="rem"><?php esc_html_e('Remember me', 'wayup'); ?></label>
 			</div>
 		</div>
 
+		<div class="log__btn">
+			<?php wp_nonce_field('woocommerce-register', 'woocommerce-register-nonce'); ?>
+			<input id="do-reg" class="btn" name="register" type="submit" value="<?php echo esc_attr__('Register', 'wayup'); ?>" />
+			<!-- Google reCAPTCHA -->
+			<div id="registerform-recaptcha"></div>
+			<!-- ЗАГРУЗКА reCAPTCHA API -->
+			<script>
+				function initRegisterRecaptcha() {
+					grecaptcha.render('registerform-recaptcha', {
+						sitekey: '6LddrYcrAAAAAF26OE-b7Z351y-sEXgEK278DB2W',
+						theme: 'light',
+						callback: function() {
+							window.enableSubmit();
+						}
+					});
+				}
+			</script>
+		</div>
 	</form>
 
 	<div class="var">
 		<p class="var__text"><?php esc_html_e('Or sign in with', 'wayup'); ?></p>
+		<div id="tg-btn-register-container" style="display:none;">
+			<div id="tg-register-button">
+				<?php
+				if (function_exists('wptelegram_login')) {
+					wptelegram_login(array(
+						'show_user_avatar' => 0,
+						'button_style' => 'medium'
+					));
+				}
+				?>
+			</div>
+		</div>
 		<ul class="var__list">
 			<li>
 				<a href="https://websanta.ru/jc/wp-login.php?loginSocial=google" class="var__link var__link_goo" data-plugin="nsl" data-action="connect" data-redirect="current" data-provider="google" data-popupwidth="600" data-popupheight="600">
@@ -189,6 +204,7 @@
 					</svg>
 				</a>
 			</li>
+			<li id="tg_btn_register_enter"></li>
 			<!-- <li>
 				<a href="#" class="var__link var__link_vk">
 					<svg width="18" height="18">
